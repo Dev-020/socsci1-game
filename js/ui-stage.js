@@ -133,7 +133,10 @@ export function startStageUi(app) {
     const titleLayer = el("div", "layer layer-title");
     const startButton = el("button", "abs menu-btn pixel-text", "start");
     startButton.dataset.start = "";
-    titleLayer.append(el("h1", "abs pixel-text game-title", "commuter game"), el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`), startButton);
+    // Game information is its own page, so this is a link styled like start.
+    const infoButton = el("a", "abs menu-btn info-btn pixel-text", "game info");
+    infoButton.href = "info.html";
+    titleLayer.append(el("h1", "abs pixel-text game-title", "commuter game"), el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`), startButton, infoButton);
     // ----- select -----
     const selectLayer = el("div", "layer layer-select");
     selectLayer.append(el("h2", "abs pixel-text select-heading", "select character!"));

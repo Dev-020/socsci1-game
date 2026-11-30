@@ -62,6 +62,7 @@ function renderSelect(): void {
     <p class="muted">Travel ${TOTAL_DISTANCE_KM} km without running out of energy or money.</p>
     <h2>Select a character</h2>
     ${buttons}
+    <p><a href="info.html">Game info</a></p>
     <p class="muted"><a href="changelog.html">v${VERSION} · changelog</a></p>`;
 }
 

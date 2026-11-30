@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Commuter Game · Game Information</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="info.css" />
+  </head>
+  <body>
+    <main id="app" class="info-page">
+      <nav class="nav-bar">
+        <a href="./" class="back-link">← back to game</a>
+      </nav>
+      <header class="page-header">
+        <h1 class="page-title">Game Information</h1>
+        <p class="page-intro">Every character, ride, random event and starting condition in the game, and the people behind the characters.</p>
+      </header>
+
+      <!-- Screen: menu (info.html) -->
+      <section id="screen-menu" class="info-screen" data-screen="menu">
+        <a href="#data" class="menu-card">
+          <h2 class="menu-card-title">Game Data</h2>
+          <p class="menu-card-text">Every character, ride, random event and starting condition, with its stats.</p>
+        </a>
+        <a href="#lore" class="menu-card">
+          <h2 class="menu-card-title">Characters &amp; Lore</h2>
+          <p class="menu-card-text">Who the characters are, and what commuting in Metro Manila is like for them.</p>
+        </a>
+      </section>
+
+      <!-- Screen: game data (info.html#data, or any of its section links) -->
+      <section id="data" class="info-screen" data-screen="data" hidden>
+        <a href="#" class="screen-back">← Game Information</a>
+        <nav class="jump-links" aria-label="Sections">
+          <a href="#terms">Terms</a>
+          <a href="#characters">Characters</a>
+          <a href="#rides">Rides</a>
+          <a href="#events">Random events</a>
+          <a href="#conditions">Starting conditions</a>
+        </nav>
+        <section id="terms" class="info-section">
+          <h2 class="section-title">Terms</h2>
+          <dl class="terms">
+            <dt>Run</dt>
+            <dd>One full playthrough, from picking a character to the ending screen (arrived, burned out or stranded). Starting conditions and ride use limits last for the whole run.</dd>
+            <dt>Turn</dt>
+            <dd>One step inside a run: you're shown rides, pick one, travel, and may get a random event. Rides an event blocks stay blocked for the next turn.</dd>
+          </dl>
+        </section>
+        <section id="characters" class="info-section">
+          <h2 class="section-title">Characters</h2>
+          <div class="card-list" data-fill="characters"></div>
+        </section>
+        <section id="rides" class="info-section">
+          <h2 class="section-title">Rides</h2>
+          <div class="card-list" data-fill="rides"></div>
+        </section>
+        <section id="events" class="info-section">
+          <h2 class="section-title">Random events</h2>
+          <div class="card-list" data-fill="events"></div>
+        </section>
+        <section id="conditions" class="info-section">
+          <h2 class="section-title">Starting conditions</h2>
+          <div class="card-list" data-fill="conditions"></div>
+        </section>
+      </section>
+
+      <!-- Screen: characters and lore (info.html#lore) -->
+      <section id="lore" class="info-screen" data-screen="lore" hidden>
+        <a href="#" class="screen-back">← Game Information</a>
+        <h2 class="section-title">Characters &amp; Lore</h2>
+        <div class="card-list" data-fill="lore"></div>
+      </section>
+    </main>
+    <script type="module" src="js/info.js"></script>
+  </body>
+</html>
