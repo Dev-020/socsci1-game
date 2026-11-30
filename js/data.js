@@ -98,6 +98,7 @@ export const TRANSIT = {
         key: "bus",
         name: "Bus",
         description: "Jeepney but beeger. Suited for long distance travels.",
+        offered: false, // owner's rule in #008: no Bus (Game.availableOptions never adds it)
         distanceKm: 6,
         energyDrain: 12,
         costDiscount: 15,

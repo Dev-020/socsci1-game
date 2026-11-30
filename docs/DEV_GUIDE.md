@@ -116,7 +116,7 @@ Defined in [`src/data.ts`](../src/data.ts), [`src/theme.ts`](../src/theme.ts), a
 
 - **`Character`**: Persona configuration (`money`, `maxEnergy`, `energy`, `discount`, `pwdPenalty`).
 - **`CharacterTheme`**: Persona visual and layout profile (`id`, `name`, `energyBarStyle`, `moneyDisplayStyle`, `badgeLabel`). Colours aren't part of it: each character's palette is a `[data-character]` block in `stage.css`.
-- **`TransitOption`**: Transit profile (`key`, `name`, `description`, `distanceKm`, `energyDrain`, `costDiscount`, `costRegular`, `maxUses`).
+- **`TransitOption`**: Transit profile (`key`, `name`, `description`, `distanceKm`, `energyDrain`, `costDiscount`, `costRegular`, `maxUses`, optional `offered: false` for a ride runs never offer, such as Bus, which the Game Information page hides).
 - **`Offer`**: Specific choice presented to player for that turn (`option`, `km`, `cost`, `drain`, `affordable`, `usesLeft`).
 - **`TurnReport`**: Outcome summary returned by `choose()` (`optionName`, `km`, `cost`, `drain`, `event`).
 - **`RandomEvent`**: Event trigger definition (`name`, `description`, `energyMod`, `moneyMod`, `distanceMod`, `applicableModes`, `disabledModes`).

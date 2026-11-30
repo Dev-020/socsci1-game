@@ -18,6 +18,7 @@ export interface TransitOption {
   costDiscount: number;
   costRegular: number;
   maxUses: number | null; // null = unlimited
+  offered?: false; // false = runs never offer this ride, so the Game Information page hides it
 }
 
 // A list of ride keys. An empty list means every ride.
@@ -155,6 +156,7 @@ export const TRANSIT: Record<string, TransitOption> = {
     key: "bus",
     name: "Bus",
     description: "Jeepney but beeger. Suited for long distance travels.",
+    offered: false, // owner's rule in #008: no Bus (Game.availableOptions never adds it)
     distanceKm: 6,
     energyDrain: 12,
     costDiscount: 15,

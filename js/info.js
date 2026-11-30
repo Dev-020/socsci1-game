@@ -17,8 +17,10 @@ function el(tag, className = "", text) {
 function slug(name) {
     return name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
+// Rides a run can offer. Rides marked offered: false (Bus) appear nowhere on the page.
+const RIDES = Object.values(TRANSIT).filter((ride) => ride.offered !== false);
 function rideNames(keys) {
-    return keys.map((key) => TRANSIT[key].name).join(", ");
+    return RIDES.filter((ride) => keys.includes(ride.key)).map((ride) => ride.name).join(", ");
 }
 // A list of label: value rows.
 function stats(rows) {
@@ -154,7 +156,7 @@ function showScreen(moveFocus) {
         (isSection ? target : screenBox)?.focus({ preventScroll: true });
 }
 fill("characters", CHARACTERS.map(characterCard));
-fill("rides", Object.values(TRANSIT).map(rideCard));
+fill("rides", RIDES.map(rideCard));
 fill("events", EVENTS.map(eventCard));
 fill("conditions", CONDITIONS.map(conditionCard));
 fill("lore", CHARACTERS.map(loreCard));
