@@ -95,7 +95,7 @@ export function energyDrain(option, character, conditions) {
     return Math.max(0, Math.trunc((option.energyDrain * (100 + percent)) / 100) + flat);
 }
 export class Game {
-    constructor(character, seed = SEED ?? randomSeed()) {
+    constructor(character, seed = SEED ?? randomSeed(), script = null) {
         this.distanceLeft = TOTAL_DISTANCE_KM;
         this.turn = 1;
         this.outcome = null;
@@ -106,8 +106,16 @@ export class Game {
         this.snapshot = null;
         this.player = { ...character };
         this.seed = seed;
+        this.script = script;
         // One roll picks one combination out of every combination of options.
-        const picked = pick(CONDITION_SETS, this.roll(Roll.conditions));
+        const picked = script
+            ? CONDITIONS.map((category, index) => {
+                const option = category.options.find((candidate) => candidate.key === script.conditions[index]);
+                if (!option)
+                    throw new Error(`Tutorial condition "${script.conditions[index]}" not in ${category.name}`);
+                return option;
+            })
+            : pick(CONDITION_SETS, this.roll(Roll.conditions));
         this.conditions = picked.map((option, index) => ({ category: CONDITIONS[index], option }));
         let money = character.money;
         let maxEnergy = character.maxEnergy;
@@ -179,7 +187,18 @@ export class Game {
     }
     advance() {
         this.outcome = this.checkOutcome();
-        this.offers = this.outcome ? [] : this.buildOffers(this.offeredOptions());
+        if (this.outcome) {
+            this.offers = [];
+            return;
+        }
+        const scripted = this.scriptedTurn();
+        this.offers = scripted
+            ? this.buildOffers(scripted.rides.map((ride) => TRANSIT[ride.key]), Object.fromEntries(scripted.rides.filter((ride) => ride.km !== undefined).map((ride) => [ride.key, ride.km])))
+            : this.buildOffers(this.offeredOptions());
+    }
+    // This turn's script, if the run has one that covers it.
+    scriptedTurn() {
+        return this.script?.turns[this.turn - 1] ?? null;
     }
     usesOf(option) {
         return this.usage[option.key] ?? 0;
@@ -207,11 +226,12 @@ export class Game {
             return pool;
         return pick(setsOf(pool, OPTIONS_PER_TURN), this.roll(Roll.offerPick));
     }
-    buildOffers(shown) {
+    buildOffers(shown, fixedKm = {}) {
         const kmLeft = Math.max(1, Math.trunc(this.distanceLeft));
         const rolled = {
             motor: randomInt(1, kmLeft, this.roll(Roll.motorKm)),
             car: randomInt(1, kmLeft, this.roll(Roll.carKm)),
+            ...fixedKm,
         };
         const offerFor = (option) => {
             const km = rolled[option.key] ?? Math.min(option.distanceKm, this.distanceLeft);
@@ -234,17 +254,29 @@ export class Game {
         return offers;
     }
     rollEvent(option) {
-        if (this.roll(Roll.eventChance) >= EVENT_PROBABILITY)
+        const event = this.scriptedTurn() ? this.scriptedEvent(option) : this.randomEvent(option);
+        if (!event)
             return null;
-        const matching = EVENTS.filter((event) => ridesInclude(event.applicableModes, option.key));
-        if (matching.length === 0)
-            return null;
-        const event = pick(matching, this.roll(Roll.eventPick));
         const { player } = this;
         player.energy = Math.max(0, Math.min(player.maxEnergy, player.energy + event.energyMod));
         player.money = Math.max(0, player.money + event.moneyMod);
         this.distanceLeft = Math.max(0, this.distanceLeft - event.distanceMod);
         this.disabled.push(...event.disabledModes);
+        return event;
+    }
+    randomEvent(option) {
+        if (this.roll(Roll.eventChance) >= EVENT_PROBABILITY)
+            return null;
+        const matching = EVENTS.filter((event) => ridesInclude(event.applicableModes, option.key));
+        return matching.length === 0 ? null : pick(matching, this.roll(Roll.eventPick));
+    }
+    scriptedEvent(option) {
+        const name = this.scriptedTurn()?.events[option.key];
+        if (name === undefined)
+            return null;
+        const event = EVENTS.find((candidate) => candidate.name === name);
+        if (!event)
+            throw new Error(`Tutorial event "${name}" not in EVENTS`);
         return event;
     }
     checkOutcome() {

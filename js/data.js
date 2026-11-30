@@ -286,3 +286,25 @@ export const EVENTS = [
         disabledModes: [],
     },
 ];
+// The tutorial's run. Checked by AI/tools/check_tutorial.mjs: no pick in the
+// scripted turns can end the run, every ride and event exists and matches,
+// and the Train stays the best value on turn 2.
+export const TUTORIAL = {
+    character: "Student",
+    seed: 20261130,
+    conditions: ["sunny", "average", "comfortable", "happy", "nothing-outstanding"],
+    turns: [
+        {
+            rides: [{ key: "jeep" }, { key: "train" }, { key: "walk" }],
+            events: {},
+        },
+        {
+            rides: [{ key: "train" }, { key: "jeep" }, { key: "walk" }],
+            events: {
+                train: "Station Queue",
+                jeep: "Traffic Congestion",
+                walk: "Road Obstruction / Flood",
+            },
+        },
+    ],
+};

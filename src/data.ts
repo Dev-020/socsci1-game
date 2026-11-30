@@ -55,6 +55,26 @@ export interface RandomEvent {
   disabledModes: RideList; // Rides unavailable for the next turn
 }
 
+// The guided tutorial (#016) plays a scripted run. Its first turns are set
+// here instead of rolled, so the guide's words always match what happens.
+// Only the tutorial passes a script to Game; normal runs never read this.
+export interface ScriptedRide {
+  key: string; // a ride in TRANSIT
+  km?: number; // fixed distance for rides whose distance is rolled (Motorcycle, Car)
+}
+
+export interface ScriptedTurn {
+  rides: ScriptedRide[]; // the rides shown this turn, in order
+  events: Record<string, string>; // ride key -> the event (by name) that follows it; missing = no event
+}
+
+export interface TutorialScript {
+  character: string; // a name in CHARACTERS
+  seed: number; // rolls for every turn the script doesn't cover
+  conditions: string[]; // one option key per category, in CONDITIONS order
+  turns: ScriptedTurn[]; // turn 1, turn 2, ...
+}
+
 export const VERSION = "0.14.0";
 export const TOTAL_DISTANCE_KM = 20;
 export const EVENT_PROBABILITY = 0.35;
@@ -347,3 +367,27 @@ export const EVENTS: RandomEvent[] = [
     disabledModes: [],
   },
 ];
+
+// The tutorial's run. Checked by AI/tools/check_tutorial.mjs: no pick in the
+// scripted turns can end the run, every ride and event exists and matches,
+// and the Train stays the best value on turn 2.
+export const TUTORIAL: TutorialScript = {
+  character: "Student",
+  seed: 20261130,
+  conditions: ["sunny", "average", "comfortable", "happy", "nothing-outstanding"],
+  turns: [
+    {
+      rides: [{ key: "jeep" }, { key: "train" }, { key: "walk" }],
+      events: {},
+    },
+    {
+      rides: [{ key: "train" }, { key: "jeep" }, { key: "walk" }],
+      events: {
+        train: "Station Queue",
+        jeep: "Traffic Congestion",
+        walk: "Road Obstruction / Flood",
+      },
+    },
+  ],
+};
+
