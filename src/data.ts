@@ -12,6 +12,7 @@ export interface Character {
 export interface TransitOption {
   key: string;
   name: string;
+  description: string; // shown on the Game Information page only
   distanceKm: number; // Infinity = distance is rolled each turn
   energyDrain: number;
   costDiscount: number;
@@ -93,6 +94,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   jeep: {
     key: "jeep",
     name: "Jeepney",
+    description: "Ol' Reliable. This can never fail you. Very affordable.",
     distanceKm: 4,
     energyDrain: 15,
     costDiscount: 12,
@@ -102,6 +104,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   train: {
     key: "train",
     name: "Train (LRT/MRT)",
+    description: "Ultimate energy and money saver. You can never go wrong with this",
     distanceKm: 6,
     energyDrain: 10,
     costDiscount: 9,
@@ -111,6 +114,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   motor: {
     key: "motor",
     name: "Motorcycle",
+    description: "Speed through traffic with this. Not guaranteed to be safe at all times",
     distanceKm: Infinity,
     energyDrain: 5,
     costDiscount: 140,
@@ -120,6 +124,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   car: {
     key: "car",
     name: "Private Car / Ride-Hail",
+    description: "P2W option. Guaranteed to get you there in time in the most comfortable way",
     distanceKm: Infinity,
     energyDrain: 3,
     costDiscount: 120,
@@ -129,6 +134,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   walk: {
     key: "walk",
     name: "Walk",
+    description: "When all else fail, you still have your own two legs.",
     distanceKm: 2,
     energyDrain: 25,
     costDiscount: 0,
@@ -138,6 +144,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   tricycle: {
     key: "tricycle",
     name: "Tricycle",
+    description: "Motorcycle but bigger. Not as fast but its slightly more comfortable and affordable.",
     distanceKm: 2,
     energyDrain: 10,
     costDiscount: 16,
@@ -147,6 +154,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   bus: {
     key: "bus",
     name: "Bus",
+    description: "Jeepney but beeger. Suited for long distance travels.",
     distanceKm: 6,
     energyDrain: 12,
     costDiscount: 15,
