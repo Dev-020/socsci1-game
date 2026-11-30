@@ -100,16 +100,11 @@ function eventCard(event: RandomEvent): HTMLElement {
   return box;
 }
 
-// Sorts an option by its effects. Positive: more money or max energy, or a lower
-// energy cost. Negative: less money or max energy, a higher energy cost, or a
-// ride removed. Mixed: both. Neutral: no effect.
+// Sorts an option by its effects, which colours its name tag. Positive (green):
+// more money or max energy, or a lower energy cost. Negative (red): less money or
+// max energy, a higher energy cost, or a ride removed. Mixed (orange): both.
+// Neutral (gray): no effect. The effects line under the name says the same in words.
 type EffectKind = "positive" | "negative" | "mixed" | "neutral";
-const EFFECT_LABELS: Record<EffectKind, string> = {
-  positive: "Positive",
-  negative: "Negative",
-  mixed: "Mixed",
-  neutral: "Neutral",
-};
 
 function effectKind(option: ConditionOption): EffectKind {
   const signs = [
@@ -134,8 +129,7 @@ function conditionCard(category: ConditionCategory): HTMLElement {
   for (const option of category.options) {
     const item = el("li", "option");
     const kind = effectKind(option);
-    const name = el("h4", "option-name", option.name);
-    name.append(" ", el("span", `effect-tag effect-${kind}`, EFFECT_LABELS[kind]));
+    const name = el("h4", `option-name effect-tag effect-${kind}`, option.name);
     item.append(
       name,
       el("p", "card-text", option.description.replace(/\[work\]/g, "work or school")),

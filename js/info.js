@@ -82,12 +82,6 @@ function eventCard(event) {
     ]));
     return box;
 }
-const EFFECT_LABELS = {
-    positive: "Positive",
-    negative: "Negative",
-    mixed: "Mixed",
-    neutral: "Neutral",
-};
 function effectKind(option) {
     const signs = [
         Math.sign(option.money ?? 0),
@@ -113,8 +107,7 @@ function conditionCard(category) {
     for (const option of category.options) {
         const item = el("li", "option");
         const kind = effectKind(option);
-        const name = el("h4", "option-name", option.name);
-        name.append(" ", el("span", `effect-tag effect-${kind}`, EFFECT_LABELS[kind]));
+        const name = el("h4", `option-name effect-tag effect-${kind}`, option.name);
         item.append(name, el("p", "card-text", option.description.replace(/\[work\]/g, "work or school")), el("p", "option-effects", conditionEffects(option)));
         list.append(item);
     }

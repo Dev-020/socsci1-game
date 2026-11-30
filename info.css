@@ -211,18 +211,19 @@ body {
   border-bottom: var(--border-width-page-2) dashed var(--color-border-subtle);
 }
 
-/* Effect labels on starting-condition options, shaped like the changelog's tags. */
-.effect-tag {
+/* A starting-condition option's name is itself a tag, shaped like the changelog's
+   tags and coloured by the option's effects. */
+.option-name.effect-tag {
   display: inline-block;
-  vertical-align: middle;
-  margin-left: var(--space-page-6);
+  margin: 0 0 var(--space-page-8);
   padding: var(--space-page-4) var(--space-page-8);
   font-family: var(--font-family-display);
   font-size: var(--font-size-page-11);
   line-height: var(--font-line-height-tight);
   text-transform: uppercase;
   border-radius: var(--radius-page-4);
-  border: var(--border-width-page-1) solid;
+  border-width: var(--border-width-page-1);
+  border-style: solid;
 }
 
 .effect-positive {
@@ -293,7 +294,6 @@ body {
   padding-top: 0;
 }
 
-.option-name,
 .lore-heading {
   margin: 0 0 var(--space-page-4);
   font-size: var(--font-size-page-22);

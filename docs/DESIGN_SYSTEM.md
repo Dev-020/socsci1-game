@@ -61,7 +61,7 @@
 | `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
 | `color.surface.card-band` | `#ffdcaf` (backdrop mixed 50% with white): default title band on Game Information cards |
-| `color.effect.*` | positive.{bg,text,border} (= `color.status.added.*`), negative.{bg,text,border} (= `color.status.removed.*`), mixed.{bg,text,border} (`color.surface.backdrop`, `color.ink.primary`, `color.stat.money-edge`), neutral.{bg,text,border} (`#efeef3`, `#4a4659`, `color.border.subtle`): effect labels on starting-condition options |
+| `color.effect.*` | positive.{bg,text,border} (= `color.status.added.*`), negative.{bg,text,border} (= `color.status.removed.*`), mixed.{bg,text,border} (= `color.status.changed.*`), neutral.{bg,text,border} (`#efeef3`, `#4a4659`, `color.border.subtle`): coloured name tags on starting-condition options |
 | `color.status.*` | danger (`#ed002d`), win (`#2f8800`), added.{bg,text,border}, changed.{bg,text,border}, fixed.{bg,text,border}, removed.{bg,text,border} |
 | `color.plain.*` | text, muted, line (`#919191`), bg, fill (plus `.dark` overrides; line-dark `#636363`) |
 | `font.family.*` | body, display, plain, mono |
