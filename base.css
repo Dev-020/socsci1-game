@@ -58,6 +58,23 @@
   --color-theme-pwd-panel-hover: #fc808d;
   --color-theme-pwd-edge: #c2095a;
 
+  /* Game Information page: card title band (page backdrop mixed 50% with white)
+     and the effect labels on starting-condition options. Positive, negative and
+     mixed reuse existing colours; only neutral's fill and text are new. */
+  --color-surface-card-band: #ffdcaf;
+  --color-effect-positive-bg: var(--color-status-added-bg);
+  --color-effect-positive-text: var(--color-status-added-text);
+  --color-effect-positive-border: var(--color-status-added-border);
+  --color-effect-negative-bg: var(--color-status-removed-bg);
+  --color-effect-negative-text: var(--color-status-removed-text);
+  --color-effect-negative-border: var(--color-status-removed-border);
+  --color-effect-mixed-bg: var(--color-surface-backdrop);
+  --color-effect-mixed-text: var(--color-ink-primary);
+  --color-effect-mixed-border: var(--color-stat-money-edge);
+  --color-effect-neutral-bg: #efeef3;
+  --color-effect-neutral-text: #4a4659;
+  --color-effect-neutral-border: var(--color-border-subtle);
+
   /* Fills, shadows, cards, stats, track & status colours */
   --color-fill-meter-track: rgba(0, 0, 0, 0.08);
   --color-fill-hover-light: rgba(255, 255, 255, 0.2);

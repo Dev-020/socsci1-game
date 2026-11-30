@@ -36,7 +36,7 @@ function card(title, className = "") {
 }
 // ---------- Game Data ----------
 function characterCard(character) {
-    const box = card(character.name, `character-card character-${slug(character.name)}`);
+    const box = card(character.name, `info-card-character character-${slug(character.name)}`);
     const rows = [
         ["Starting money", peso(character.money)],
         ["Max energy", String(character.maxEnergy)],
@@ -64,7 +64,7 @@ function fareText(ride) {
 }
 function rideCard(ride) {
     const box = card(ride.name);
-    box.append(el("p", "card-text", ride.description));
+    box.append(el("p", "card-text card-description", ride.description));
     box.append(stats([
         ["Distance", Number.isFinite(ride.distanceKm) ? `${ride.distanceKm} km` : "Varies: from 1 km up to the distance left"],
         ["Energy cost", String(ride.energyDrain)],
@@ -75,12 +75,36 @@ function rideCard(ride) {
 }
 function eventCard(event) {
     const box = card(event.name);
-    box.append(el("p", "card-text", event.description));
+    box.append(el("p", "card-text card-description", event.description));
     box.append(stats([
         ["Effect", eventEffects(event) || "None"],
         ["Can happen after", event.applicableModes.length > 0 ? rideNames(event.applicableModes) : "Any ride"],
     ]));
     return box;
+}
+const EFFECT_LABELS = {
+    positive: "Positive",
+    negative: "Negative",
+    mixed: "Mixed",
+    neutral: "Neutral",
+};
+function effectKind(option) {
+    const signs = [
+        Math.sign(option.money ?? 0),
+        Math.sign(option.maxEnergy ?? 0),
+        -Math.sign(option.drainPercent ?? 0),
+        -Math.sign(option.drainFlat ?? 0),
+        option.removes && option.removes.length > 0 ? -1 : 0,
+    ];
+    const good = signs.includes(1);
+    const bad = signs.includes(-1);
+    if (good && bad)
+        return "mixed";
+    if (good)
+        return "positive";
+    if (bad)
+        return "negative";
+    return "neutral";
 }
 function conditionCard(category) {
     const title = category.studentName ? `${category.name} (${category.studentName} for the Student)` : category.name;
@@ -88,7 +112,10 @@ function conditionCard(category) {
     const list = el("ul", "option-list");
     for (const option of category.options) {
         const item = el("li", "option");
-        item.append(el("h4", "option-name", option.name), el("p", "card-text", option.description.replace(/\[work\]/g, "work or school")), el("p", "option-effects", conditionEffects(option)));
+        const kind = effectKind(option);
+        const name = el("h4", "option-name", option.name);
+        name.append(" ", el("span", `effect-tag effect-${kind}`, EFFECT_LABELS[kind]));
+        item.append(name, el("p", "card-text", option.description.replace(/\[work\]/g, "work or school")), el("p", "option-effects", conditionEffects(option)));
         list.append(item);
     }
     box.append(list);
@@ -96,7 +123,7 @@ function conditionCard(category) {
 }
 // ---------- Lore ----------
 function loreCard(character) {
-    const box = card(character.name, `character-card character-${slug(character.name)}`);
+    const box = card(character.name, `info-card-character character-${slug(character.name)}`);
     const lore = LORE[character.name];
     if (!lore || (lore.background.length === 0 && lore.commuting.length === 0)) {
         box.append(el("p", "card-text muted", "Coming soon."));

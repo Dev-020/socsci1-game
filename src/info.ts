@@ -4,7 +4,7 @@
 // page always matches the game. Never shows odds or counts of combinations.
 
 import { CHARACTERS, CONDITIONS, EVENTS, PWD_EXTRA_DRAIN, PWD_PENALTY_MODES, TOTAL_DISTANCE_KM, TRANSIT } from "./data.js";
-import type { Character, ConditionCategory, RandomEvent, TransitOption } from "./data.js";
+import type { Character, ConditionCategory, ConditionOption, RandomEvent, TransitOption } from "./data.js";
 import { conditionEffects, eventEffects, peso } from "./format.js";
 import { fare } from "./game.js";
 import { LORE } from "./lore.js";
@@ -47,7 +47,7 @@ function card(title: string, className = ""): HTMLElement {
 // ---------- Game Data ----------
 
 function characterCard(character: Character): HTMLElement {
-  const box = card(character.name, `character-card character-${slug(character.name)}`);
+  const box = card(character.name, `info-card-character character-${slug(character.name)}`);
   const rows: [string, string][] = [
     ["Starting money", peso(character.money)],
     ["Max energy", String(character.maxEnergy)],
@@ -76,7 +76,7 @@ function fareText(ride: TransitOption): string {
 
 function rideCard(ride: TransitOption): HTMLElement {
   const box = card(ride.name);
-  box.append(el("p", "card-text", ride.description));
+  box.append(el("p", "card-text card-description", ride.description));
   box.append(
     stats([
       ["Distance", Number.isFinite(ride.distanceKm) ? `${ride.distanceKm} km` : "Varies: from 1 km up to the distance left"],
@@ -90,7 +90,7 @@ function rideCard(ride: TransitOption): HTMLElement {
 
 function eventCard(event: RandomEvent): HTMLElement {
   const box = card(event.name);
-  box.append(el("p", "card-text", event.description));
+  box.append(el("p", "card-text card-description", event.description));
   box.append(
     stats([
       ["Effect", eventEffects(event) || "None"],
@@ -100,14 +100,44 @@ function eventCard(event: RandomEvent): HTMLElement {
   return box;
 }
 
+// Sorts an option by its effects. Positive: more money or max energy, or a lower
+// energy cost. Negative: less money or max energy, a higher energy cost, or a
+// ride removed. Mixed: both. Neutral: no effect.
+type EffectKind = "positive" | "negative" | "mixed" | "neutral";
+const EFFECT_LABELS: Record<EffectKind, string> = {
+  positive: "Positive",
+  negative: "Negative",
+  mixed: "Mixed",
+  neutral: "Neutral",
+};
+
+function effectKind(option: ConditionOption): EffectKind {
+  const signs = [
+    Math.sign(option.money ?? 0),
+    Math.sign(option.maxEnergy ?? 0),
+    -Math.sign(option.drainPercent ?? 0),
+    -Math.sign(option.drainFlat ?? 0),
+    option.removes && option.removes.length > 0 ? -1 : 0,
+  ];
+  const good = signs.includes(1);
+  const bad = signs.includes(-1);
+  if (good && bad) return "mixed";
+  if (good) return "positive";
+  if (bad) return "negative";
+  return "neutral";
+}
+
 function conditionCard(category: ConditionCategory): HTMLElement {
   const title = category.studentName ? `${category.name} (${category.studentName} for the Student)` : category.name;
   const box = card(title);
   const list = el("ul", "option-list");
   for (const option of category.options) {
     const item = el("li", "option");
+    const kind = effectKind(option);
+    const name = el("h4", "option-name", option.name);
+    name.append(" ", el("span", `effect-tag effect-${kind}`, EFFECT_LABELS[kind]));
     item.append(
-      el("h4", "option-name", option.name),
+      name,
       el("p", "card-text", option.description.replace(/\[work\]/g, "work or school")),
       el("p", "option-effects", conditionEffects(option)),
     );
@@ -120,7 +150,7 @@ function conditionCard(category: ConditionCategory): HTMLElement {
 // ---------- Lore ----------
 
 function loreCard(character: Character): HTMLElement {
-  const box = card(character.name, `character-card character-${slug(character.name)}`);
+  const box = card(character.name, `info-card-character character-${slug(character.name)}`);
   const lore = LORE[character.name];
   if (!lore || (lore.background.length === 0 && lore.commuting.length === 0)) {
     box.append(el("p", "card-text muted", "Coming soon."));

@@ -173,19 +173,27 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Every card's title sits on a band: light orange by default, the character's
+   theme colour on character cards. */
+.info-card {
+  --card-band: var(--color-surface-card-band);
+  padding-top: 0;
+  overflow: hidden;
+}
+
 .card-title {
-  margin: 0 0 var(--space-page-10);
+  margin: 0 calc(-1 * var(--space-page-20)) var(--space-page-12);
+  padding: var(--space-page-12) var(--space-page-20);
+  background: var(--card-band);
+  border-bottom: var(--border-width-page-3) solid var(--color-ink-primary);
   font-family: var(--font-family-display);
   font-size: var(--font-size-page-16);
   line-height: var(--font-line-height-heading);
   color: var(--color-ink-primary);
 }
 
-/* Character cards carry their theme colour as a band behind the name. */
-.character-card {
+.info-card-character {
   --card-band: var(--color-surface-panel);
-  padding-top: 0;
-  overflow: hidden;
 }
 
 .character-worker {
@@ -196,11 +204,49 @@ body {
   --card-band: var(--color-theme-pwd-panel);
 }
 
-.character-card .card-title {
-  margin: 0 calc(-1 * var(--space-page-20)) var(--space-page-12);
-  padding: var(--space-page-12) var(--space-page-20);
-  background: var(--card-band);
-  border-bottom: var(--border-width-page-3) solid var(--color-ink-primary);
+/* Rides and events: a dashed line splits the description from the stats. */
+.card-description {
+  padding-bottom: var(--space-page-10);
+  margin-bottom: var(--space-page-10);
+  border-bottom: var(--border-width-page-2) dashed var(--color-border-subtle);
+}
+
+/* Effect labels on starting-condition options, shaped like the changelog's tags. */
+.effect-tag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: var(--space-page-6);
+  padding: var(--space-page-4) var(--space-page-8);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-page-11);
+  line-height: var(--font-line-height-tight);
+  text-transform: uppercase;
+  border-radius: var(--radius-page-4);
+  border: var(--border-width-page-1) solid;
+}
+
+.effect-positive {
+  background: var(--color-effect-positive-bg);
+  color: var(--color-effect-positive-text);
+  border-color: var(--color-effect-positive-border);
+}
+
+.effect-negative {
+  background: var(--color-effect-negative-bg);
+  color: var(--color-effect-negative-text);
+  border-color: var(--color-effect-negative-border);
+}
+
+.effect-mixed {
+  background: var(--color-effect-mixed-bg);
+  color: var(--color-effect-mixed-text);
+  border-color: var(--color-effect-mixed-border);
+}
+
+.effect-neutral {
+  background: var(--color-effect-neutral-bg);
+  color: var(--color-effect-neutral-text);
+  border-color: var(--color-effect-neutral-border);
 }
 
 .card-text {
@@ -229,22 +275,6 @@ body {
 .stats dd {
   margin: 0;
   color: var(--color-ink-primary);
-}
-
-.terms {
-  margin: 0;
-  font-size: var(--font-size-page-20);
-  line-height: var(--font-line-height-body);
-}
-
-.terms dt {
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-page-14);
-  margin-bottom: var(--space-page-4);
-}
-
-.terms dd {
-  margin: 0 0 var(--space-page-16);
 }
 
 .option-list {
@@ -324,7 +354,7 @@ body {
     padding-right: var(--space-page-14);
   }
 
-  .character-card .card-title {
+  .card-title {
     margin-left: calc(-1 * var(--space-page-14));
     margin-right: calc(-1 * var(--space-page-14));
     padding-left: var(--space-page-14);

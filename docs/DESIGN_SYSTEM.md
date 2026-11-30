@@ -60,6 +60,8 @@
 | `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#786f52`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
 | `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
+| `color.surface.card-band` | `#ffdcaf` (backdrop mixed 50% with white): default title band on Game Information cards |
+| `color.effect.*` | positive.{bg,text,border} (= `color.status.added.*`), negative.{bg,text,border} (= `color.status.removed.*`), mixed.{bg,text,border} (`color.surface.backdrop`, `color.ink.primary`, `color.stat.money-edge`), neutral.{bg,text,border} (`#efeef3`, `#4a4659`, `color.border.subtle`): effect labels on starting-condition options |
 | `color.status.*` | danger (`#ed002d`), win (`#2f8800`), added.{bg,text,border}, changed.{bg,text,border}, fixed.{bg,text,border}, removed.{bg,text,border} |
 | `color.plain.*` | text, muted, line (`#919191`), bg, fill (plus `.dark` overrides; line-dark `#636363`) |
 | `font.family.*` | body, display, plain, mono |
@@ -151,9 +153,9 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 ## 9. Accessibility
 
-WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 131 pairs, including each theme's own pairs).
+WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 136 pairs, including each theme's own pairs).
 
-**Remaining failing pairs (17 of 131 in `contrast.md`; all accepted or exempt):**
+**Remaining failing pairs (17 of 136 in `contrast.md`; all accepted or exempt):**
 
 | Group | Failing pairs (`ratio` / `needs`) | Status |
 |---|---|---|
