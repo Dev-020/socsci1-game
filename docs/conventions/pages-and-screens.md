@@ -54,3 +54,8 @@ A **screen** is a single state within a page, swapped in place without a page re
    - **Entry module:** `src/changelog.ts`.
    - **Screens:** Single-screen scrolling document.
    - **Layout:** Responsive vertical scrolling document displaying version history fetched directly from `CHANGELOG.md`.
+
+3. **`info.html` (Game Information):**
+   - **Entry module:** `src/info.ts`.
+   - **Screens:** `menu` (no hash), `data` (`#data`, and its sections `#terms`, `#characters`, `#rides`, `#events`, `#conditions`), and `lore` (`#lore`), switched by the URL hash.
+   - **Layout:** Responsive vertical scrolling document built from `src/data.ts` and `src/lore.ts`. Opened from the title screen's game info button.

@@ -9,11 +9,12 @@
    - **Game title (`.game-title`):** Uppercase `font.family.display` at `font.size.stage.78`, `font.weight.bold`, `font.line-height.heading`, `color.stat.money` with `shadow.stage.text-outline-ink` + `shadow.stage.text-xl`.
    - **Tagline (`.tagline`):** Subtitle copy in `font.family.body` at `font.size.stage.52`, `color.text.inverse` with `shadow.stage.text-outline-ink-thin` + `shadow.stage.text-md`.
    - **Start action:** `menu-btn` (`C11`, see [`stage-buttons.md`](stage-buttons.md)).
+   - **Game info link (`.info-btn`):** an `<a>` with `menu-btn` styling, under Start at about two-thirds its size (`font.size.stage.74`), opening the Game Information page ([`info-page.md`](info-page.md)). Start stays the largest action.
 4. **Variants:** None.
 5. **States:**
    - `default`: hidden (`display: none` on `.layer`).
    - `selected` (`data-screen="title"`): visible with `fade` animation (`motion.duration.normal`).
-6. **Behaviour:** Clicking `menu-btn` switches `data-screen` to `select`; footnote (`7.14`) displays the changelog link on this screen only.
+6. **Behaviour:** Clicking Start switches `data-screen` to `select`; game info loads `info.html`; footnote (`7.14`) displays the changelog link on this screen only.
 7. **Accessibility:** `game-title` (`9.05:1` vs `3.0:1`) and `tagline` (`15.38:1` vs `4.5:1`) pass WCAG AA using `color.ink.primary` halos (`contrast.md`).
 8. **Status:** `matches` (`C8`, `C9`, `C10`)
 

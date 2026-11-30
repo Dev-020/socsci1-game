@@ -141,6 +141,7 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 | 7.17 | [Conditions screen](design-system/components/conditions-screen.md) | C62 (planned) |
 | 7.18 | [Life row & tooltip](design-system/components/life-row.md) | C63 (planned) |
 | 7.19 | [Stage scroll area](design-system/components/stage-scroll.md) | C64 (planned) |
+| 7.20 | [Game Information page](design-system/components/info-page.md) | C59 (planned), C11 copy `info-btn` |
 
 ## 8. Patterns
 
@@ -150,9 +151,9 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 ## 9. Accessibility
 
-WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 119 pairs, including each theme's own pairs).
+WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 131 pairs, including each theme's own pairs).
 
-**Remaining failing pairs (17 of 119 in `contrast.md`; all accepted or exempt):**
+**Remaining failing pairs (17 of 131 in `contrast.md`; all accepted or exempt):**
 
 | Group | Failing pairs (`ratio` / `needs`) | Status |
 |---|---|---|

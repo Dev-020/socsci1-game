@@ -10,6 +10,7 @@
 | `--color-stat-money` | `--color-ink-primary` | base.css | 9.05:1 | 3.0:1 | yes | `stage.css:253` (.game-title (halo as ground)) |
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:265` (.tagline (halo as ground)) |
 | `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:275` (.menu-btn (button; shadow ignored)) |
+| `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:293` (.info-btn game info link (menu-btn style; shadow ignored)) |
 | `--color-text-footnote` | `--color-surface-backdrop` | base.css | 4.50:1 | 4.5:1 | yes | `stage.css:292` (.footnote and changelog link on backdrop) |
 | `--color-stat-money` | `--color-ink-primary` | base.css | 9.05:1 | 4.5:1 | yes | `stage.css:308` (.select-heading (halo as ground)) |
 | `--color-text-inverse` | `--color-surface-panel` | base.css | 3.14:1 | 4.5:1 | **no** | `stage.css:320` (.card-0 (Student) text) |
@@ -126,6 +127,17 @@
 | `--color-theme-pwd-edge` | `--color-theme-pwd-panel` | base.css | 2.01:1 | 3.0:1 | **no** | `stage.css:698` (PWD theme: .portrait, .panel-btn, .life-icon, .commuter-badge, .speech borders on panel) |
 | `--color-ink-primary` | `--color-theme-pwd-panel` | base.css | 5.13:1 | 4.5:1 | yes | `stage.css:871` (PWD theme: .cond-tip text) |
 | `--color-text-inverse` | `--color-theme-pwd-panel` | base.css | 3.00:1 | 4.5:1 | **no** | `stage.css:605` (PWD theme: .option-pill label) |
+| `--color-ink-primary` | `--color-surface-backdrop` | base.css | 9.05:1 | 4.5:1 | yes | `info.css:11` (info body, .back-link, .page-intro, .screen-back, .terms) |
+| `--color-ink-primary` | `--color-surface-backdrop` | base.css | 9.05:1 | 3.0:1 | yes | `info.css:145` (.section-title (display font)) |
+| `--color-accent-primary` | `--color-surface-backdrop` | base.css | 5.54:1 | 4.5:1 | yes | `info.css:129` (.jump-links and .back-link/.screen-back hover) |
+| `--color-ink-primary` | `--color-surface-backdrop` | base.css | 9.05:1 | 3.0:1 | yes | `info.css:156` (.info-card and .menu-card border on backdrop) |
+| `--color-accent-primary` | `--color-surface-backdrop` | base.css | 5.54:1 | 3.0:1 | yes | `info.css:91` (.menu-card:hover border on backdrop) |
+| `--color-ink-primary` | `--color-surface-card` | base.css | 15.38:1 | 4.5:1 | yes | `info.css:168` (.card-title, .menu-card text, .stats dd, .option-name) |
+| `--color-text-muted` | `--color-surface-card` | base.css | 6.31:1 | 4.5:1 | yes | `info.css:200` (.muted, .stats dt, .option-effects) |
+| `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 4.5:1 | yes | `info.css:274` (.item-link (lore sources)) |
+| `--color-ink-primary` | `--color-surface-panel` | base.css | 4.91:1 | 4.5:1 | yes | `info.css:189` (.character-student title on band) |
+| `--color-ink-primary` | `--color-theme-worker-panel` | base.css | 6.02:1 | 4.5:1 | yes | `info.css:189` (.character-worker title on band) |
+| `--color-ink-primary` | `--color-theme-pwd-panel` | base.css | 5.13:1 | 4.5:1 | yes | `info.css:189` (.character-pwd title on band) |
 <!-- /generated:contrast -->
 
 ## Excluded as decorative

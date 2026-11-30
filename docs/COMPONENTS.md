@@ -91,12 +91,12 @@ git diff --name-only a161d07..HEAD -- src/ index.html changelog.html stage.css s
 
 ## Planned
 
-### C59 character-profiles-page
+### C59 game-info-page
 ```yaml
-name: character-profiles-page
+name: game-info-page
 kind: screen
-purpose: "Standalone HTML page (characters.html) presenting researched socio-economic profiles, commuting experiences, and citations for Student, Worker, and PWD"
-spec: null
+purpose: "Standalone HTML page (info.html) with a menu and two hash screens: Game Data (every character, ride, random event and starting condition with its stats, no odds) and Characters & Lore (researched backgrounds, commuting experiences and citations); opened from a title-screen info-btn (menu-btn copy). Built in #006, moves to Built at the next audit"
+spec: "design-system/components/info-page.md"
 status: planned
 backlog: "#006"
 ```
