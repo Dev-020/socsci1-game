@@ -2,24 +2,29 @@
    --px is one wireframe pixel, so the whole stage scales with its width. */
 
 /* ==========================================================================
-   CHARACTER THEMES (SCAFFOLDING)
-   Override CSS custom properties here when the team finalizes each character's palette.
-   By default, they inherit root console values so current appearance stays identical.
+   CHARACTER THEMES (#007)
+   From the conditions screen onward, ui-stage.ts sets data-character on the
+   stage and <body>. Each theme swaps the panel fill, its hover shade and the
+   edge colour; everything drawn with those tokens follows.
    ========================================================================== */
 
 .stage[data-character="student"],
 body[data-character="student"] {
-  /* Student theme overrides */
+  /* Student's colours are the :root defaults in base.css. */
 }
 
 .stage[data-character="worker"],
 body[data-character="worker"] {
-  /* Worker theme overrides */
+  --color-surface-panel: var(--color-theme-worker-panel);
+  --color-surface-panel-hover: var(--color-theme-worker-panel-hover);
+  --color-accent-primary: var(--color-theme-worker-edge);
 }
 
 .stage[data-character="pwd"],
 body[data-character="pwd"] {
-  /* PWD theme overrides */
+  --color-surface-panel: var(--color-theme-pwd-panel);
+  --color-surface-panel-hover: var(--color-theme-pwd-panel-hover);
+  --color-accent-primary: var(--color-theme-pwd-edge);
 }
 
 * {
@@ -354,14 +359,14 @@ button:focus-visible {
 
 .card-1 {
   left: calc(805 * var(--px));
-  --card: var(--color-card-worker);
-  --card-edge: var(--color-card-worker-edge);
+  --card: var(--color-theme-worker-panel);
+  --card-edge: var(--color-theme-worker-edge);
 }
 
 .card-2 {
   left: calc(1245 * var(--px));
-  --card: var(--color-console-knob);
-  --card-edge: var(--color-console-frame-dark);
+  --card: var(--color-theme-pwd-panel);
+  --card-edge: var(--color-theme-pwd-edge);
 }
 
 /* ---------- conditions screen ---------- */

@@ -7,7 +7,8 @@ export const DEFAULT_THEME = {
     energyBarStyle: "segmented",
     moneyDisplayStyle: "bar",
 };
-// All characters currently use the baseline default values until the team finalizes their themes.
+// Each character's colours live in stage.css ([data-character] blocks); meter styles
+// and badges stay at the defaults, as in the finished designs.
 export const CHARACTER_THEMES = {
     student: {
         ...DEFAULT_THEME,
