@@ -151,6 +151,16 @@ status: planned
 backlog: "#009"
 ```
 
+### C65 tutorial-guide
+```yaml
+name: tutorial-guide
+kind: composite
+purpose: "Guide for the tutorial mode of index.html (?tutorial): a see-through, collapsible guide bubble, light orange highlight rings, a dim layer on explanation steps only, a click lock to each step's target and skip tutorial; opened from a title-screen tutorial-btn (menu-btn copy). Built in #016, moves to Built at the next audit"
+spec: "design-system/components/tutorial-guide.md"
+status: planned
+backlog: "#016"
+```
+
 ## Removed
 
 None.

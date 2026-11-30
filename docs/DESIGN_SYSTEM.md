@@ -144,6 +144,7 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 | 7.18 | [Life row & tooltip](design-system/components/life-row.md) | C63 (planned) |
 | 7.19 | [Stage scroll area](design-system/components/stage-scroll.md) | C64 (planned) |
 | 7.20 | [Game Information page](design-system/components/info-page.md) | C59 (planned), C11 copy `info-btn` |
+| 7.21 | [Tutorial guide](design-system/components/tutorial-guide.md) | C65 (planned), C11 copy `tutorial-btn` |
 
 ## 8. Patterns
 

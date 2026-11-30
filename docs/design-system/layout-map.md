@@ -24,6 +24,7 @@
 | `C10` (`tagline`) | `0, 440, 100% × auto` | `stage` | Full-width centered subtitle under the game title. | — | `:260` |
 | `C11` (`menu-btn`) | `660, 540, 600 × auto` | `stage` | Centered Start button below the tagline on the title screen. | — | `:268–270` |
 | `C11` copy (`info-btn`) | `660, 700, 600 × auto`; `font.size.stage.74` | `stage` | Game info link under Start, about two-thirds its size, opening `info.html`. | — | `stage.css:293–299` |
+| `C11` copy (`tutorial-btn`) | `660, 805, 600 × auto`; `font.size.stage.74` | `stage` | Tutorial button under game info, the same size, starting the guided run. | — | `stage.css:302–305` |
 | `C13` (`select-heading`) | `280, 235, auto × auto` | `stage` | Upper-left heading prompting character choice on the select screen. | — | `:302–303` |
 | `C14` (`character-card`, `.card-0`–`2`, `.card-art`) | `365` / `805` / `1245, 352, 310 × 483`; hover `translateY(-10)`; `.card-art` `254 × 254` | `stage` (`.card-art` in `C14`) | Three evenly spaced commuter selection cards holding a square portrait box and starting stats. | — | `:310–312, :327, :335–336, :346, :352, :358` |
 | `C16` (`distance-label`) | `410, 150, auto × auto` | `stage` | Remaining-distance text centered above the distance progress track. | — | `:366–367` |

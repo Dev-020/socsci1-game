@@ -20,6 +20,7 @@ The project adheres to a strict division of responsibilities:
    - Manages all calculations: resource deductions, random rolls, distance capping, event probabilities, and win/loss states.
    - Fully deterministic through a custom Taylor-series seeded RNG (`seededRoll`).
    - Supports 1-turn undo via `TurnSnapshot`.
+   - Takes an optional `TutorialScript` (`TUTORIAL` in `src/data.ts`) that sets the conditions and the first turns' rides and events for the tutorial. Without one, nothing changes.
 
 3. **Data & Balance ([`src/data.ts`](../src/data.ts)):**
    - Contains all numerical constants, persona definitions, transit mode stats, starting conditions (`CONDITIONS`, weather included), and event tables.
@@ -29,7 +30,7 @@ The project adheres to a strict division of responsibilities:
    - Defines character visual profiles, meter rendering styles (`segmented` vs `continuous`), and accent palettes.
    - Follows a template pattern where new characters copy from `DEFAULT_THEME`.
 
-5. **Presentation ([`src/ui-stage.ts`](../src/ui-stage.ts), [`src/changelog.ts`](../src/changelog.ts)):**
+5. **Presentation ([`src/ui-stage.ts`](../src/ui-stage.ts), [`src/tutorial.ts`](../src/tutorial.ts), [`src/changelog.ts`](../src/changelog.ts)):**
    - Renders interactive screens and binds user input.
    - Changelog DOM is assembled safely via `textContent` and node building without `innerHTML`.
    - Does **not** compute game rules or balance math.
@@ -54,6 +55,8 @@ stateDiagram-v2
     result --> ending: Click CONTINUE (if WIN / BURNOUT / STRANDED)
     ending --> select: Click PLAY AGAIN -> Clear Theme back to Default
 ```
+
+The tutorial (`?tutorial`, or the title's tutorial button) runs through the same screens: `title --> select` with only the Student allowed, then a scripted run, with the guide in `src/tutorial.ts` told about every render and deciding which clicks get through. Its ending's buttons leave the tutorial (start new game to `select`, back to title to `title`).
 
 ### 2.2 Lifecycle of a Single Turn
 Every commuter turn follows an explicit data exchange between the UI and Engine:
@@ -146,6 +149,8 @@ Defined in [`src/data.ts`](../src/data.ts), [`src/theme.ts`](../src/theme.ts), a
 | **Tune vehicle drive animation duration** | [`src/ui-stage.ts`](../src/ui-stage.ts) & [`stage.css`](../stage.css) | `MOVE_TIMEOUT_MS`, `.vehicle.moving` |
 | **Modify mobile swipe carousel behavior** | [`src/ui-stage.ts`](../src/ui-stage.ts) | `setupOptionLoop()`, `PORTRAIT_PHONE` |
 | **Update speech bubble text** | [`src/ui-stage.ts`](../src/ui-stage.ts) | `const SPEECH` |
+| **Change the tutorial's scripted run** (conditions, rides, events) | [`src/data.ts`](../src/data.ts) | `export const TUTORIAL` |
+| **Change the tutorial's steps or wording** | [`src/tutorial.ts`](../src/tutorial.ts) | `const STEPS` |
 | **Modify colors, pixel fonts, or card layouts** | [`base.css`](../base.css) & [`stage.css`](../stage.css) | Root CSS variables, `.stage[data-character="..."]`, `.stage-screen` |
 
 ---
@@ -168,6 +173,9 @@ Visit:
 - Plain Debug UI: `http://localhost:8000/?ui=plain`
 - Changelog: `http://localhost:8000/changelog.html`
 - Custom RNG Seed: `http://localhost:8000/?seed=12345`
+- Tutorial: `http://localhost:8000/?tutorial`
+
+After a balance change, play the tutorial once: its first two turns are scripted, and its guide promises that no pick there ends the run and that the Train is the best value on turn 2.
 
 ### Release & Deployment Policy
 - Pushes to the `master` branch immediately publish to the live site at `https://dev-020.github.io/socsci1-game/`.

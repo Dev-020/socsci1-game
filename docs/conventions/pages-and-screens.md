@@ -49,6 +49,7 @@ A **screen** is a single state within a page, swapped in place without a page re
    - **Entry module:** `src/ui.ts` (routes between `src/ui-stage.ts` and `src/ui-plain.ts`).
    - **Screens:** `title`, `select`, `turn`, `moving`, `result`, and `ending`.
    - **Layout:** Fixed 16:9 arcade console cabinet (or plain wireframe view when `?ui=plain`).
+   - **Tutorial mode (`?tutorial`):** not a page or a screen of its own. The same screens play a scripted Student run, with a guide drawn over them (`src/tutorial.ts`). The link says `?tutorial` while it's on, so a reload starts it again; leaving it removes the parameter. `?ui=plain` ignores it.
 
 2. **`changelog.html` (Changelog):**
    - **Entry module:** `src/changelog.ts`.
