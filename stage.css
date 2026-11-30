@@ -291,7 +291,7 @@ button:focus-visible {
 
 /* Game info: a link under start, about two-thirds its size, so start stays the main action. */
 .info-btn {
-  top: calc(680 * var(--px));
+  top: calc(700 * var(--px));
   display: block;
   text-align: center;
   text-decoration: none;

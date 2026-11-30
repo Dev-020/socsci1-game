@@ -62,7 +62,8 @@ function fareText(ride: TransitOption): string {
   // Fares that change with distance come from the game's own fare rule.
   if (fare(ride, 1, false) !== fare(ride, 2, false)) {
     const longest = Math.min(ride.distanceKm, TOTAL_DISTANCE_KM);
-    return `By distance: ${peso(fare(ride, 1, false))} for 1 km, up to ${peso(fare(ride, longest, false))} for ${longest} km`;
+    const sameForAll = fare(ride, longest, true) === fare(ride, longest, false) ? ", same for everyone" : "";
+    return `By distance: ${peso(fare(ride, 1, false))} for 1 km, up to ${peso(fare(ride, longest, false))} for ${longest} km${sameForAll}`;
   }
   const discounted = fare(ride, 1, true);
   const regular = fare(ride, 1, false);
@@ -157,16 +158,20 @@ function fill(name: string, cards: HTMLElement[]): void {
 // ---------- screens ----------
 
 // The hash picks the screen: none = menu, #lore = lore, #data or any of its
-// section ids = game data (scrolled to that section).
-function showScreen(): void {
-  const id = decodeURIComponent(location.hash.slice(1));
+// section ids = game data (scrolled to that section). Every id is plain ASCII,
+// so the hash is used as it is. On a change, focus moves to the new screen or
+// section, so keyboard and screen-reader users aren't left on a hidden link.
+function showScreen(moveFocus: boolean): void {
+  const id = location.hash.slice(1);
   const target = id ? document.getElementById(id) : null;
-  const screen = target?.closest<HTMLElement>(".info-screen")?.dataset.screen ?? "menu";
+  const screenBox = target?.closest<HTMLElement>(".info-screen") ?? document.getElementById("screen-menu");
   for (const box of document.querySelectorAll<HTMLElement>(".info-screen")) {
-    box.hidden = box.dataset.screen !== screen;
+    box.hidden = box !== screenBox;
   }
-  if (target && target.dataset.screen === undefined) target.scrollIntoView();
+  const isSection = target !== null && target !== screenBox;
+  if (isSection) target.scrollIntoView();
   else window.scrollTo(0, 0);
+  if (moveFocus) (isSection ? target : screenBox)?.focus({ preventScroll: true });
 }
 
 fill("characters", CHARACTERS.map(characterCard));
@@ -174,5 +179,5 @@ fill("rides", Object.values(TRANSIT).map(rideCard));
 fill("events", EVENTS.map(eventCard));
 fill("conditions", CONDITIONS.map(conditionCard));
 fill("lore", CHARACTERS.map(loreCard));
-window.addEventListener("hashchange", showScreen);
-showScreen();
+window.addEventListener("hashchange", () => showScreen(true));
+showScreen(false);

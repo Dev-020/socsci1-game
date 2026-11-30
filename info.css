@@ -68,6 +68,11 @@ body {
   display: none;
 }
 
+/* Screens and sections take focus when the hash changes; the focus itself needs no ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 #screen-menu:not([hidden]) {
   display: grid;
   gap: var(--space-page-20);
@@ -135,6 +140,14 @@ body {
 .info-section {
   margin-bottom: var(--space-page-36);
   scroll-margin-top: var(--space-page-16);
+}
+
+.screen-title {
+  margin: 0 0 var(--space-page-16);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-page-22);
+  line-height: var(--font-line-height-heading);
+  color: var(--color-ink-primary);
 }
 
 .section-title {
@@ -274,6 +287,17 @@ body {
   color: var(--color-accent-primary);
   text-decoration: underline;
   text-underline-offset: var(--space-page-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-card {
+    transition: none;
+  }
+
+  .menu-card:hover,
+  .menu-card:focus-visible {
+    transform: none;
+  }
 }
 
 /* ---------- Mobile (<= 480px / 375px) ---------- */

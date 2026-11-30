@@ -19,7 +19,7 @@
       </header>
 
       <!-- Screen: menu (info.html) -->
-      <section id="screen-menu" class="info-screen" data-screen="menu">
+      <section id="screen-menu" class="info-screen" data-screen="menu" tabindex="-1">
         <a href="#data" class="menu-card">
           <h2 class="menu-card-title">Game Data</h2>
           <p class="menu-card-text">Every character, ride, random event and starting condition, with its stats.</p>
@@ -31,8 +31,9 @@
       </section>
 
       <!-- Screen: game data (info.html#data, or any of its section links) -->
-      <section id="data" class="info-screen" data-screen="data" hidden>
+      <section id="data" class="info-screen" data-screen="data" tabindex="-1" hidden>
         <a href="#" class="screen-back">← Game Information</a>
+        <h2 class="screen-title">Game Data</h2>
         <nav class="jump-links" aria-label="Sections">
           <a href="#terms">Terms</a>
           <a href="#characters">Characters</a>
@@ -40,7 +41,7 @@
           <a href="#events">Random events</a>
           <a href="#conditions">Starting conditions</a>
         </nav>
-        <section id="terms" class="info-section">
+        <section id="terms" class="info-section" tabindex="-1">
           <h2 class="section-title">Terms</h2>
           <dl class="terms">
             <dt>Run</dt>
@@ -49,28 +50,28 @@
             <dd>One step inside a run: you're shown rides, pick one, travel, and may get a random event. Rides an event blocks stay blocked for the next turn.</dd>
           </dl>
         </section>
-        <section id="characters" class="info-section">
+        <section id="characters" class="info-section" tabindex="-1">
           <h2 class="section-title">Characters</h2>
           <div class="card-list" data-fill="characters"></div>
         </section>
-        <section id="rides" class="info-section">
+        <section id="rides" class="info-section" tabindex="-1">
           <h2 class="section-title">Rides</h2>
           <div class="card-list" data-fill="rides"></div>
         </section>
-        <section id="events" class="info-section">
+        <section id="events" class="info-section" tabindex="-1">
           <h2 class="section-title">Random events</h2>
           <div class="card-list" data-fill="events"></div>
         </section>
-        <section id="conditions" class="info-section">
+        <section id="conditions" class="info-section" tabindex="-1">
           <h2 class="section-title">Starting conditions</h2>
           <div class="card-list" data-fill="conditions"></div>
         </section>
       </section>
 
       <!-- Screen: characters and lore (info.html#lore) -->
-      <section id="lore" class="info-screen" data-screen="lore" hidden>
+      <section id="lore" class="info-screen" data-screen="lore" tabindex="-1" hidden>
         <a href="#" class="screen-back">← Game Information</a>
-        <h2 class="section-title">Characters &amp; Lore</h2>
+        <h2 class="screen-title">Characters &amp; Lore</h2>
         <div class="card-list" data-fill="lore"></div>
       </section>
     </main>
