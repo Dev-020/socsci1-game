@@ -6,6 +6,14 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-30
+### Added
+- A tutorial, started from the new "tutorial" button under Start on the title screen. It plays a short guided run as the Student: a guide explains the goal, the conditions, the money and energy meters, the rides, events and the return button, one thing at a time, with the part it's talking about highlighted.
+- For the first two turns the tutorial waits for you to do each step; from the third turn you finish the run on your own. "Skip tutorial" leaves it at any time, and the guide's text can be hidden while you look at the screen.
+- The tutorial's ending offers "start new game" and "back to title".
+### Changed
+- The title screen now lists start, tutorial and game info, a little closer together.
+
 ## [0.14.0] - 2026-11-30
 ### Added
 - A new Game Information page, opened from the "game info" button under Start on the title screen (and a link in the plain version).
