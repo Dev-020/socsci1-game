@@ -1,17 +1,17 @@
 ---
 type: codemap
-audit-id: 2026-11-24-210153e
-commit: 210153e
-record: "local only (docs/audits/2026-11-24-210153e/), not published"
-date: 2026-11-24
+audit-id: 2026-11-30-d12b6be
+commit: d12b6be
+record: "local only (docs/audits/2026-11-30-d12b6be/), not published"
+date: 2026-11-30
 depth: file
-built-by: "Claude Code subagent (Opus 5.5), full re-audit 2026-11-24"
+built-by: "Claude Code (Opus 5.5), scoped re-audit 2026-11-30"
 ---
 
 # socsci1-game codemap
 
-Built from audit `2026-11-24-210153e` at commit `210153e`. To check freshness:
-`git diff --name-only 210153e..HEAD`
+Built from audit `2026-11-30-d12b6be` at commit `d12b6be`. To check freshness:
+`git diff --name-only d12b6be..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
@@ -100,7 +100,7 @@ flowchart TD
 | `game-ui` | `engine` | `imports` | 5 | `src/ui-stage.ts:5` | CONFIRMED | |
 | `game-ui` | `shared-styles` | `reads` | 5 | `index.html:8` | CONFIRMED | ⟳ Y1 |
 | `changelog-page` | `shared-styles` | `reads` | 2 | `changelog.html:8` | CONFIRMED | |
-| `shared-styles` | `game-ui` | `reads` | 1 | `base.css:175` | CONFIRMED | ⟳ Y1 |
+| `shared-styles` | `game-ui` | `reads` | 1 | `base.css:182` | CONFIRMED | ⟳ Y1 |
 
 **Boundaries:**
 
@@ -109,7 +109,7 @@ flowchart TD
 | `B1` | deployable | Static Web App (GitHub Pages / local HTTP server) | `game-ui`, `changelog-page`, `engine`, `shared-styles` | `index.html:1, changelog.html:1, tsconfig.json:8-9` |
 | `B2` | process | Archived Python CLI Prototype | `python-prototype` | `python/main.py:19-20` |
 
-**Cycles:** `Y1` (subsystem) `game-ui` ↔ `shared-styles`; `Y2` (file) `base.css` ↔ `stage.css`. Both come from the same two relations: `stage.css` uses `base.css` tokens (`stage.css:33`), and the `.stage` token block in `base.css` is built on `--px`, which only `stage.css` defines (`base.css:173-175`, `stage.css:52`).
+**Cycles:** `Y1` (subsystem) `game-ui` ↔ `shared-styles`; `Y2` (file) `base.css` ↔ `stage.css`. Both come from the same two relations: `stage.css` uses `base.css` tokens (`stage.css:38`), and the `.stage` token block in `base.css` is built on `--px`, which only `stage.css` defines (`base.css:180-182`, `stage.css:57`).
 
 ## L2 Modules
 
@@ -127,9 +127,9 @@ No module units in the record.
 | `src/ui-plain.ts` | `game-ui` | Minimal wireframe UI controller for ?ui=plain rules testing, including a starting-conditions list | ★ 1/3 |
 | `src/format.ts` | `game-ui` | URL seed parsing, entropySeed generator, peso/signed formatters, event effect formatter, and starting-condition text helpers (effects text, [work] wording, category names) | ★ 2/1 |
 | `src/theme.ts` | `game-ui` | CharacterTheme contracts (meter styles, optional badge), DEFAULT_THEME, and per-character theme lookup; colours live in CSS, not here | |
-| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, and per-character theme override scaffolding | ★ 3/1, ⟳ Y2 |
+| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, and the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]) | ★ 3/1, ⟳ Y2 |
 | `style.css` | `game-ui` | Minimal light/dark stylesheet for ?ui=plain mode | |
-| `base.css` | `shared-styles` | Shared @font-face declarations, :root design tokens (colour, type, spacing, borders, breakpoints, motion including the reel timings) and .stage-scoped --px tokens | ★ 7/1, ⟳ Y2 |
+| `base.css` | `shared-styles` | Shared @font-face declarations, :root design tokens (colour including the Worker and PWD theme colours, type, spacing, borders, breakpoints, motion including the reel timings) and .stage-scoped --px tokens | ★ 7/1, ⟳ Y2 |
 | `changelog.html` | `changelog-page` | Standalone scrolling changelog HTML document loading base.css, changelog.css, and compiled js/changelog.js | ★ 0/3 |
 | `src/changelog.ts` | `changelog-page` | Fetches CHANGELOG.md, parses Keep a Changelog markdown, and builds DOM cards safely | |
 | `changelog.css` | `changelog-page` | Responsive scrolling document styles, version cards, category tags, and collapsible Unreleased section | |
@@ -157,9 +157,9 @@ No module units in the record.
 | `src/ui-plain.ts` | `src/format.ts` | `imports` | 1 | `src/ui-plain.ts:6` | CONFIRMED | |
 | `src/game.ts` | `src/data.ts` | `imports` | 1 | `src/game.ts:4-16` | CONFIRMED | |
 | `src/format.ts` | `src/data.ts` | `imports` | 1 | `src/format.ts:3-4` | CONFIRMED | |
-| `stage.css` | `base.css` | `reads` | 1 | `stage.css:33` | CONFIRMED | ⟳ Y2 |
+| `stage.css` | `base.css` | `reads` | 1 | `stage.css:38` | CONFIRMED | ⟳ Y2 |
 | `style.css` | `base.css` | `reads` | 1 | `style.css:7` | CONFIRMED | |
-| `base.css` | `stage.css` | `reads` | 1 | `base.css:175` | CONFIRMED | ⟳ Y2 |
+| `base.css` | `stage.css` | `reads` | 1 | `base.css:182` | CONFIRMED | ⟳ Y2 |
 | `changelog.html` | `base.css` | `reads` | 1 | `changelog.html:8` | CONFIRMED | |
 | `changelog.html` | `changelog.css` | `reads` | 1 | `changelog.html:9` | CONFIRMED | |
 | `changelog.html` | `src/changelog.ts` | `calls` | 1 | `changelog.html:26` | CONFIRMED | |
