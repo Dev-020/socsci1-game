@@ -2,14 +2,15 @@
 // All game rules live in game.ts. Fixed elements are built once and updated,
 // so CSS transitions can run.
 
-import { CHARACTERS, TOTAL_DISTANCE_KM, VERSION } from "./data.js";
+import { CHARACTERS, TOTAL_DISTANCE_KM, TUTORIAL, VERSION } from "./data.js";
 import type { Character, ConditionOption } from "./data.js";
 import { Game } from "./game.js";
 import type { Offer, PickedCondition, TurnReport } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, seedFromLink, entropySeed } from "./format.js";
 import { getCharacterTheme } from "./theme.js";
+import { Tutorial } from "./tutorial.js";
 
-type Screen = "title" | "select" | "conditions" | "turn" | "moving" | "result" | "ending";
+export type Screen = "title" | "select" | "conditions" | "turn" | "moving" | "result" | "ending";
 
 const ENERGY_SEGMENTS = 10;
 const SPEECH = "saan kaya ako sasakay..?";
@@ -153,6 +154,7 @@ export function startStageUi(app: HTMLElement): void {
   let reels: Reel[] = [];
   let lifeFor: Game | null = null; // the game the life icons were built for
   let pinnedTip: HTMLElement | null = null; // the life icon whose tooltip was opened by a click or tap
+  let tutorial: Tutorial | null = null; // the guide, while the tutorial run (?tutorial) is on
 
   const stage = el("div", "stage");
   app.replaceChildren(stage);
@@ -176,11 +178,15 @@ export function startStageUi(app: HTMLElement): void {
   // Game information is its own page, so this is a link styled like start.
   const infoButton = el("a", "abs menu-btn info-btn pixel-text", "game info");
   infoButton.href = "info.html";
+  // The guided run (#016), the same size as game info so start stays the main action.
+  const tutorialButton = el("button", "abs menu-btn tutorial-btn pixel-text", "tutorial");
+  tutorialButton.dataset.tutorial = "";
   titleLayer.append(
     el("h1", "abs pixel-text game-title", "commuter game"),
     el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`),
     startButton,
     infoButton,
+    tutorialButton,
   );
 
   // ----- select -----
@@ -294,7 +300,12 @@ export function startStageUi(app: HTMLElement): void {
   const endingStats = el("div", "ending-stats stage-scroll");
   const againButton = el("button", "ending-btn", "play again");
   againButton.dataset.restart = "";
-  endingBox.append(endingTitle, endingText, endingStats, againButton);
+  // Only the tutorial's ending offers a way back to the title.
+  const titleButton = el("button", "ending-btn", "back to title");
+  titleButton.dataset.toTitle = "";
+  const endingActions = el("div", "ending-actions");
+  endingActions.append(againButton, titleButton);
+  endingBox.append(endingTitle, endingText, endingStats, endingActions);
   endingLayer.append(el("div", "abs ending-scrim"), endingBox);
 
   stage.append(titleLayer, selectLayer, conditionsLayer, turnLayer, endingLayer, footnote);
@@ -674,7 +685,7 @@ export function startStageUi(app: HTMLElement): void {
 
   function showResult(current: Game): void {
     showBars(current);
-    returnButton.hidden = !current.canUndo;
+    returnButton.hidden = !current.canUndo || (tutorial?.hidesReturn(current) ?? false);
 
     resultMove.replaceChildren();
     resultEvent.replaceChildren();
@@ -716,6 +727,8 @@ export function startStageUi(app: HTMLElement): void {
     rows.push(`conditions: ${current.conditions.map((picked) => picked.option.name.toLowerCase()).join(", ")}`);
     endingStats.replaceChildren(...rows.map(line));
     endingStats.scrollTop = 0;
+    againButton.textContent = tutorial ? "start new game" : "play again";
+    titleButton.hidden = !tutorial;
     syncScrollFocus(endingBox);
     footnote.textContent = `seed: ${seed}`;
   }
@@ -770,6 +783,33 @@ export function startStageUi(app: HTMLElement): void {
       else if (screen === "result") showResult(game);
       else showEnding(game);
     }
+    tutorial?.update({ screen, game, lastTurn });
+  }
+
+  // ----- the tutorial run -----
+  // The link says ?tutorial while it's on, so a reload starts it again.
+
+  function startTutorial(): void {
+    tutorial?.destroy();
+    tutorial = new Tutorial(stage, () => {
+      endTutorial();
+      game = null;
+      lastTurn = null;
+      chosen = null;
+      screen = "title";
+      render();
+    });
+    history.replaceState(null, "", `${location.pathname}?tutorial`);
+  }
+
+  function endTutorial(): void {
+    if (!tutorial) return;
+    tutorial.destroy();
+    tutorial = null;
+    const params = new URLSearchParams(location.search);
+    params.delete("tutorial");
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}`);
   }
 
   // ----- clicks -----
@@ -786,10 +826,15 @@ export function startStageUi(app: HTMLElement): void {
     const { start, character, begin, offer, restart } = button.dataset;
     if (start !== undefined) {
       screen = "select";
+    } else if (button.dataset.tutorial !== undefined) {
+      startTutorial();
+      screen = "select";
     } else if (character !== undefined) {
       const picked = CHARACTERS[Number(character)];
-      const seed = seedFromLink() ?? entropySeed(performance.now());
-      game = new Game(picked, seed);
+      // The tutorial plays its scripted run; it only lets the Student be picked.
+      game = tutorial
+        ? new Game(picked, TUTORIAL.seed, TUTORIAL)
+        : new Game(picked, seedFromLink() ?? entropySeed(performance.now()));
       startMoney = game.player.money; // after the starting conditions
       lastTurn = null;
       chosen = null;
@@ -812,11 +857,13 @@ export function startStageUi(app: HTMLElement): void {
       lastTurn = null;
       chosen = null;
       screen = "turn";
-    } else if (restart !== undefined) {
+    } else if (restart !== undefined || button.dataset.toTitle !== undefined) {
+      // Leaving the tutorial's ending starts a normal run, or goes back to the title.
+      endTutorial();
       game = null;
       lastTurn = null;
       chosen = null;
-      screen = "select";
+      screen = restart !== undefined ? "select" : "title";
     } else {
       return;
     }
@@ -828,5 +875,10 @@ export function startStageUi(app: HTMLElement): void {
     if (animationEvent.animationName === "drive") finishMove();
   });
 
+  // index.html?tutorial opens straight into the tutorial run.
+  if (new URLSearchParams(location.search).has("tutorial")) {
+    startTutorial();
+    screen = "select";
+  }
   render();
 }

@@ -191,6 +191,14 @@
   --motion-scale-rest: 1;
   --opacity-disabled: 0.5;
   --opacity-visible: 1;
+
+  /* Tutorial guide (#016) */
+  --color-tutorial-dim: rgba(27, 27, 94, 0.55); /* behind explanation steps only */
+  --color-tutorial-ring: var(--color-stat-money);
+  --color-tutorial-glow: rgba(255, 185, 95, 0.75); /* stat.money, see-through */
+  --color-tutorial-bubble: rgba(255, 255, 255, 0.86); /* surface.card, see-through */
+  --opacity-tutorial-faded: 0.4;
+  --motion-duration-tutorial-pulse: 1.2s;
 }
 
 /* Stage-scaled tokens live on .stage so calc(... * var(--px)) resolves against .stage's --px. */

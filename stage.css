@@ -298,6 +298,12 @@ button:focus-visible {
   font-size: var(--font-size-stage-74);
 }
 
+/* Tutorial: under game info, the same size. */
+.tutorial-btn {
+  top: calc(805 * var(--px));
+  font-size: var(--font-size-stage-74);
+}
+
 .footnote {
   left: 0;
   width: 100%;
@@ -1159,10 +1165,18 @@ button:focus-visible {
   font-size: var(--font-size-stage-50);
 }
 
+/* one button, or two side by side in the tutorial */
+.ending-actions {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-stage-24);
+  margin-top: var(--space-stage-24);
+}
+
 .ending-btn {
   flex: none;
-  margin-top: var(--space-stage-24);
-  width: calc(420 * var(--px));
+  width: calc(400 * var(--px));
   height: var(--layout-btn-h);
   border: var(--border-width-stage-8) solid var(--color-accent-primary);
   border-radius: var(--radius-stage-48);
@@ -1175,6 +1189,135 @@ button:focus-visible {
 .ending-btn:hover,
 .ending-btn:focus-visible {
   background: var(--color-surface-panel-hover);
+}
+
+/* ---------- tutorial guide (#016) ---------- */
+/* These sit over the whole window, outside the stage, so the bubble can use
+   the room above and below the stage on a phone. tutorial.ts sizes them. */
+
+.tut-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: var(--color-tutorial-dim);
+}
+
+.tut-dim.lifted {
+  display: none;
+}
+
+.tut-ring {
+  position: fixed;
+  z-index: 1001;
+  pointer-events: none;
+  border: 4px solid var(--color-tutorial-ring);
+  border-radius: 12px;
+  box-shadow: 0 0 6px 2px var(--color-tutorial-glow);
+  animation: tut-pulse var(--motion-duration-tutorial-pulse) ease-in-out infinite;
+}
+
+@keyframes tut-pulse {
+  50% {
+    box-shadow: 0 0 18px 8px var(--color-tutorial-glow);
+  }
+}
+
+.tut-bubble {
+  position: fixed;
+  z-index: 1002;
+  box-sizing: border-box;
+  background: var(--color-tutorial-bubble);
+  color: var(--color-accent-primary);
+  border: 3px solid var(--color-accent-primary);
+  border-radius: calc(var(--tut-font) * 0.6);
+  padding: calc(var(--tut-font) * 0.45) calc(var(--tut-font) * 0.6);
+  font-family: var(--font-family-body);
+  font-size: var(--tut-font);
+  line-height: 1.1;
+}
+
+.tut-head,
+.tut-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--tut-font) * 0.5);
+}
+
+.tut-count {
+  font-family: var(--font-family-display);
+  font-size: calc(var(--tut-font) * 0.4);
+  color: var(--color-text-muted);
+}
+
+.tut-text {
+  margin: calc(var(--tut-font) * 0.3) 0;
+  color: var(--color-ink-primary);
+}
+
+.tut-bubble button,
+.tut-tab {
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.tut-hide,
+.tut-skip {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: calc(var(--tut-font) * 0.8);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.tut-next {
+  font-size: calc(var(--tut-font) * 0.9);
+  color: var(--color-text-inverse);
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 999px;
+  padding: calc(var(--tut-font) * 0.1) calc(var(--tut-font) * 0.6);
+  transition: transform var(--motion-duration-fast);
+}
+
+.tut-next:hover,
+.tut-next:focus-visible {
+  transform: scale(var(--motion-scale-hover));
+}
+
+.tut-hint {
+  font-size: calc(var(--tut-font) * 0.85);
+  color: var(--color-accent-primary);
+}
+
+/* The collapsed bubble: a small tab in the window's bottom-left corner. */
+.tut-tab {
+  position: fixed;
+  z-index: 1002;
+  left: calc(8px + env(safe-area-inset-left, 0px));
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-family-body);
+  font-size: calc(var(--tut-font) * 0.8);
+  color: var(--color-text-inverse);
+  background: var(--color-accent-primary);
+  border: 0;
+  border-radius: 999px;
+  padding: calc(var(--tut-font) * 0.15) calc(var(--tut-font) * 0.6);
+}
+
+.tut-faded {
+  opacity: var(--opacity-tutorial-faded);
+  filter: grayscale(1);
+}
+
+.tut-dim[hidden],
+.tut-ring[hidden],
+.tut-bubble[hidden],
+.tut-tab[hidden] {
+  display: none;
 }
 
 /* ---------- motion ---------- */
