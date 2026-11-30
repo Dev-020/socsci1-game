@@ -178,15 +178,15 @@ export function startStageUi(app: HTMLElement): void {
   // Game information is its own page, so this is a link styled like start.
   const infoButton = el("a", "abs menu-btn info-btn pixel-text", "game info");
   infoButton.href = "info.html";
-  // The guided run (#016), the same size as game info so start stays the main action.
+  // The guided run (#016), right under start; the same size as game info, so start stays the main action.
   const tutorialButton = el("button", "abs menu-btn tutorial-btn pixel-text", "tutorial");
   tutorialButton.dataset.tutorial = "";
   titleLayer.append(
     el("h1", "abs pixel-text game-title", "commuter game"),
     el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`),
     startButton,
-    infoButton,
     tutorialButton,
+    infoButton,
   );
 
   // ----- select -----

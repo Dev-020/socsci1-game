@@ -10,8 +10,8 @@
 | `--color-stat-money` | `--color-ink-primary` | base.css | 9.05:1 | 3.0:1 | yes | `stage.css:253` (.game-title (halo as ground)) |
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:265` (.tagline (halo as ground)) |
 | `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:275` (.menu-btn (button; shadow ignored)) |
-| `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:293` (.info-btn game info link (menu-btn style; shadow ignored)) |
-| `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:302` (.tutorial-btn tutorial button (menu-btn style; shadow ignored)) |
+| `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:293` (.tutorial-btn tutorial button (menu-btn style; shadow ignored)) |
+| `--color-console-frame` | `--color-scene-sky-bottom` | base.css | 4.73:1 | 4.5:1 | yes | `stage.css:299` (.info-btn game info link (menu-btn style; shadow ignored)) |
 | `--color-text-footnote` | `--color-surface-backdrop` | base.css | 4.50:1 | 4.5:1 | yes | `stage.css:307` (.footnote and changelog link on backdrop) |
 | `--color-stat-money` | `--color-ink-primary` | base.css | 9.05:1 | 4.5:1 | yes | `stage.css:323` (.select-heading (halo as ground)) |
 | `--color-text-inverse` | `--color-surface-panel` | base.css | 3.14:1 | 4.5:1 | **no** | `stage.css:335` (.card-0 (Student) text) |
@@ -150,8 +150,9 @@
 | `--color-accent-primary` | `--color-tutorial-bubble over --color-ink-primary` | base.css | 7.11:1 | 4.5:1 | yes | `stage.css:1315` (.tut-hint on the bubble over navy) |
 | `--color-accent-primary` | `--color-tutorial-bubble over --color-ink-primary` | base.css | 7.11:1 | 3.0:1 | yes | `stage.css:1231` (.tut-bubble border on the bubble over navy) |
 | `--color-text-inverse` | `--color-accent-primary` | base.css | 9.42:1 | 4.5:1 | yes | `stage.css:1278` (.tut-next and .tut-tab labels) |
-| `--color-tutorial-ring` | `--color-scene-sky-bottom` | base.css | 1.57:1 | 3.0:1 | **no** | `stage.css:1214` (.tut-ring outline on sky) |
-| `--color-tutorial-ring` | `--color-surface-panel` | base.css | 1.85:1 | 3.0:1 | **no** | `stage.css:1214` (.tut-ring outline on the bottom panel) |
+| `--color-tutorial-ring-edge` | `--color-tutorial-ring` | base.css | 9.05:1 | 3.0:1 | yes | `stage.css:1217` (.tut-ring dark inner edge against its orange ring) |
+| `--color-tutorial-ring-edge` | `--color-scene-sky-bottom` | base.css | 14.19:1 | 3.0:1 | yes | `stage.css:1217` (.tut-ring dark inner edge against the sky inside it) |
+| `--color-tutorial-ring-edge` | `--color-surface-panel` | base.css | 4.91:1 | 3.0:1 | yes | `stage.css:1217` (.tut-ring dark inner edge against the panel inside it) |
 <!-- /generated:contrast -->
 
 ## Excluded as decorative

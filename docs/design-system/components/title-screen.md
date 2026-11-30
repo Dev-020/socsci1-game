@@ -9,8 +9,8 @@
    - **Game title (`.game-title`):** Uppercase `font.family.display` at `font.size.stage.78`, `font.weight.bold`, `font.line-height.heading`, `color.stat.money` with `shadow.stage.text-outline-ink` + `shadow.stage.text-xl`.
    - **Tagline (`.tagline`):** Subtitle copy in `font.family.body` at `font.size.stage.52`, `color.text.inverse` with `shadow.stage.text-outline-ink-thin` + `shadow.stage.text-md`.
    - **Start action:** `menu-btn` (`C11`, see [`stage-buttons.md`](stage-buttons.md)).
-   - **Game info link (`.info-btn`):** an `<a>` with `menu-btn` styling, under Start at about two-thirds its size (`font.size.stage.74`), opening the Game Information page ([`info-page.md`](info-page.md)). Start stays the largest action.
-   - **Tutorial button (`.tutorial-btn`):** a `menu-btn` copy under game info, the same size (`font.size.stage.74`), starting the guided tutorial run ([`tutorial-guide.md`](tutorial-guide.md)).
+   - **Tutorial button (`.tutorial-btn`):** a `menu-btn` copy right under Start at about two-thirds its size (`font.size.stage.74`), starting the guided tutorial run ([`tutorial-guide.md`](tutorial-guide.md)). Start stays the largest action.
+   - **Game info link (`.info-btn`):** an `<a>` with `menu-btn` styling under tutorial, the same size, opening the Game Information page ([`info-page.md`](info-page.md)).
 4. **Variants:** None.
 5. **States:**
    - `default`: hidden (`display: none` on `.layer`).

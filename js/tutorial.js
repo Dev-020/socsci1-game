@@ -40,7 +40,12 @@ function revealInRow(target) {
 }
 // The distance and meters stay in sight while the player picks a ride.
 const METERS = [".distance-label", ".money-bar", ".money-value", ".energy-bar", ".energy-value"];
+// One ring per selector.
 const all = (...selectors) => (stage) => selectors.map((selector) => stage.querySelector(selector));
+// One ring around all of them.
+const one = (...selectors) => (stage) => [
+    selectors.map((selector) => stage.querySelector(selector)),
+];
 const STEPS = [
     {
         screen: "select",
@@ -85,25 +90,28 @@ const STEPS = [
     {
         screen: "turn",
         kind: "next",
-        targets: all(".distance-label", ".distance-track", ".flag-end"),
+        targets: one(".distance-label", ".distance-track", ".flag-end", ".flag-now"),
         text: () => `Your goal: travel ${TOTAL_DISTANCE_KM} km. The track shows how far you've come and how far is left.`,
     },
     {
         screen: "turn",
         kind: "next",
-        targets: all(".money-bar", ".money-value"),
+        targets: one(".money-label", ".money-bar", ".money-value"),
         text: (view) => `Your money: ${peso(view.game?.player.money ?? 0)}. Every ride costs a fare.`,
     },
     {
         screen: "turn",
         kind: "next",
-        targets: all(".energy-bar", ".energy-value"),
+        targets: one(".energy-label", ".energy-bar", ".energy-value"),
         text: (view) => `Your energy: ${view.game?.player.energy ?? 0}. Every ride costs you energy.`,
     },
     {
         screen: "turn",
         kind: "next",
-        targets: all(".distance-label", ".money-bar", ".energy-bar"),
+        targets: (stage) => [
+            [".distance-label", ".distance-track", ".flag-end", ".flag-now"].map((selector) => stage.querySelector(selector)),
+            [".money-label", ".money-bar", ".money-value", ".energy-label", ".energy-bar", ".energy-value"].map((selector) => stage.querySelector(selector)),
+        ],
         text: () => `Reach ${TOTAL_DISTANCE_KM} km before you run out of either. Run out of energy and you burn out; run too low on money and energy to go on and you're stranded.`,
     },
     {
@@ -150,8 +158,12 @@ const STEPS = [
     {
         screen: "result",
         kind: "do",
-        targets: all(".money-bar", ".energy-bar", ".continue-btn"),
+        targets: (stage) => [
+            [".money-label", ".money-bar", ".money-value", ".energy-label", ".energy-bar", ".energy-value"].map((selector) => stage.querySelector(selector)),
+            stage.querySelector(".continue-btn"),
+        ],
         allow: [".continue-btn"],
+        avoid: [".result-move"], // the numbers the step talks about
         hint: "press continue >>",
         text: () => "Your money and energy went down by that much.",
     },
@@ -166,7 +178,7 @@ const STEPS = [
             const train = view.game?.offers.find((offer) => offer.option.key === "train");
             if (!train)
                 return "Pick the ride that takes you furthest for the least money and energy.";
-            return `The Train takes you ${plain(train.km)} km for ${peso(train.cost)} and ${train.drain} energy: the most distance for the least money and energy here. Picking rides that maximize both is how you make it to ${TOTAL_DISTANCE_KM} km.`;
+            return `The Train takes you ${plain(train.km)} km for ${peso(train.cost)} and ${train.drain} energy: the most cost-efficient ride here, giving the most distance for the money and energy it costs. Picking rides like that is how you make it to ${TOTAL_DISTANCE_KM} km.`;
         },
     },
     {
@@ -220,7 +232,8 @@ export class Tutorial {
         this.collapsed = false;
         this.timer = 0;
         this.view = { screen: "title", game: null, lastTurn: null };
-        this.targets = [];
+        this.targets = []; // every highlighted element
+        this.groups = []; // the elements inside each ring
         this.avoid = [];
         this.faded = [];
         this.rings = [];
@@ -243,9 +256,14 @@ export class Tutorial {
             const viewW = document.documentElement.clientWidth;
             const viewH = document.documentElement.clientHeight;
             const fullWidth = Math.min(viewW - 2 * MARGIN_PX, Math.max(270, stageBox.width * 0.34));
-            const boxes = this.targets.map((target) => {
-                const r = target.getBoundingClientRect();
-                return { left: r.left - GAP_PX, top: r.top - GAP_PX, right: r.right + GAP_PX, bottom: r.bottom + GAP_PX };
+            const boxes = this.groups.map((group) => {
+                const rects = group.map((node) => node.getBoundingClientRect());
+                return {
+                    left: Math.min(...rects.map((r) => r.left)) - GAP_PX,
+                    top: Math.min(...rects.map((r) => r.top)) - GAP_PX,
+                    right: Math.max(...rects.map((r) => r.right)) + GAP_PX,
+                    bottom: Math.max(...rects.map((r) => r.bottom)) + GAP_PX,
+                };
             });
             boxes.forEach((box, i) => {
                 Object.assign(this.rings[i].style, {
@@ -258,8 +276,8 @@ export class Tutorial {
             // One dim layer with a hole for each ring.
             const holes = boxes.map((b) => `M${b.left} ${b.top}H${b.right}V${b.bottom}H${b.left}Z`).join("");
             this.dim.style.clipPath = `path(evenodd, "M0 0H${viewW}V${viewH}H0Z${holes}")`;
-            if (this.collapsed)
-                return;
+            // The bubble is placed even when collapsed (it is only invisible then),
+            // so the tab can sit where it was.
             // The first place that's inside the window and covers no target and
             // nothing the step needs seen: below or above the stage (a phone held
             // upright has room there), then beside a target (below, above, right,
@@ -305,6 +323,8 @@ export class Tutorial {
             }
             this.bubble.style.left = `${spot[0]}px`;
             this.bubble.style.top = `${spot[1]}px`;
+            if (this.collapsed)
+                this.placeTab(spot, boxes[0]);
         };
         // ----- which clicks get through -----
         this.guardClick = (clickEvent) => {
@@ -406,7 +426,11 @@ export class Tutorial {
     show(step) {
         this.shown = true;
         this.collapsed = false;
-        this.targets = step.targets(this.stage, this.view).filter((target) => target !== null);
+        this.groups = step
+            .targets(this.stage, this.view)
+            .map((target) => (Array.isArray(target) ? target : [target]).filter((node) => node !== null))
+            .filter((group) => group.length > 0);
+        this.targets = this.groups.flat();
         if (this.targets[0])
             revealInRow(this.targets[0]);
         this.avoid = (step.avoid ?? []).flatMap((selector) => [...this.stage.querySelectorAll(selector)]);
@@ -432,12 +456,12 @@ export class Tutorial {
         else if (step.hint) {
             this.foot.append(el("span", "tut-hint", `▶ ${step.hint}`));
         }
-        while (this.rings.length < this.targets.length) {
+        while (this.rings.length < this.groups.length) {
             const ring = el("div", "tut-ring");
             document.body.append(ring);
             this.rings.push(ring);
         }
-        this.rings.forEach((ring, i) => (ring.hidden = i >= this.targets.length));
+        this.rings.forEach((ring, i) => (ring.hidden = i >= this.groups.length));
         this.dim.hidden = step.kind !== "next";
         this.applyCollapsed();
         this.place();
@@ -460,6 +484,7 @@ export class Tutorial {
             node.classList.remove("tut-faded");
         this.faded = [];
         this.targets = [];
+        this.groups = [];
         this.avoid = [];
         for (const ring of this.rings)
             ring.hidden = true;
@@ -477,8 +502,34 @@ export class Tutorial {
     // Collapsed, the bubble shrinks to a small tab and the dimming lifts, so
     // nothing on screen is hidden. The rings stay.
     applyCollapsed() {
-        this.bubble.hidden = this.collapsed;
+        this.bubble.hidden = false;
+        this.bubble.classList.toggle("tut-collapsed", this.collapsed);
         this.tab.hidden = !this.collapsed;
         this.dim.classList.toggle("lifted", this.collapsed);
+    }
+    // The show-tutorial tab sits on the bubble's edge nearest the highlight,
+    // lined up with it, so it's found right where the bubble was.
+    placeTab([left, top], box) {
+        const w = this.bubble.offsetWidth;
+        const h = this.bubble.offsetHeight;
+        const tabW = this.tab.offsetWidth;
+        const tabH = this.tab.offsetHeight;
+        const within = (value, low, high) => Math.min(Math.max(value, low), Math.max(low, high));
+        let x = left + (w - tabW) / 2;
+        let y = top;
+        if (box) {
+            const centreX = within((box.left + box.right) / 2 - tabW / 2, left, left + w - tabW);
+            const centreY = within((box.top + box.bottom) / 2 - tabH / 2, top, top + h - tabH);
+            if (top >= box.bottom - 1)
+                [x, y] = [centreX, top]; // bubble below the highlight
+            else if (top + h <= box.top + 1)
+                [x, y] = [centreX, top + h - tabH]; // above it
+            else if (left >= box.right - 1)
+                [x, y] = [left, centreY]; // to its right
+            else
+                [x, y] = [left + w - tabW, centreY]; // to its left
+        }
+        this.tab.style.left = `${x}px`;
+        this.tab.style.top = `${y}px`;
     }
 }
