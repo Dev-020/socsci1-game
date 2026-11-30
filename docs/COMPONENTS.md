@@ -105,7 +105,7 @@ backlog: "#006"
 ```yaml
 name: character-theme-variants
 kind: composite
-purpose: "Finalized per-character visual themes (student, worker, pwd) overriding semantic palette tokens, meter modes, badges, and art assets across the site"
+purpose: "Per-character colour themes (student purple default, worker brown, pwd red) overriding the panel, panel-hover and accent tokens on [data-character]; meter modes and badges stay default (built in #007, moves to Built at the next audit)"
 spec: null
 status: planned
 backlog: "#007"

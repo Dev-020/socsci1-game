@@ -57,7 +57,7 @@
 | `color.mask.*` | opaque |
 | `color.fill.*` | meter-track, hover-light, badge |
 | `color.shadow.*` | frame-glow |
-| `color.card.*` | worker, worker-edge |
+| `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#786f52`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
 | `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
 | `color.status.*` | danger (`#ed002d`), win (`#2f8800`), added.{bg,text,border}, changed.{bg,text,border}, fixed.{bg,text,border}, removed.{bg,text,border} |
@@ -89,9 +89,17 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
 ## 5. Themes
 
 **Rule:** Themes override semantic tokens only and carry their own WCAG AA contrast checks.
-- **Stage default:** `base.css` + `DEFAULT_THEME` (`src/theme.ts:16-21`), holding `id`, `name`, `energyBarStyle`, and `moneyDisplayStyle` (colour overrides live in `stage.css:10-23` `[data-character]` CSS custom properties).
+- **Stage default:** `base.css` + `DEFAULT_THEME` (`src/theme.ts:16-21`), holding `id`, `name`, `energyBarStyle`, and `moneyDisplayStyle` (colour overrides live in the `stage.css:4-28` `[data-character]` blocks).
 - **Plain UI:** Light (`style.css:1-3`) and `@media (prefers-color-scheme: dark)` (`style.css:5-13`) using `color.plain.*` tokens.
-- **Student, Worker, PWD:** `Not yet defined (waiting on #007)` (`src/theme.ts:24-40`, `stage.css:10-23`).
+- **Student, Worker, PWD (#007, from the team's Canva mockups):** each theme overrides three tokens on `.stage[data-character]` and `body[data-character]` (`stage.css:4-28`): `color.surface.panel`, `color.surface.panel-hover` and `color.accent.primary`. Everything drawn with them follows (panel, ride pills, frames, life icons, tooltip, speech, result box, placeholder labels, scrollbar thumb). The console frame, sky, knobs, track and meters stay shared. Meter styles and badges stay at `DEFAULT_THEME` (`src/theme.ts:24-40`).
+
+  | Theme | Fill | Hover | Edge |
+  |---|---|---|---|
+  | Student | `color.surface.panel` (`#a783c5`, the default) | `#b898d3` | `color.accent.primary` (`#6500b6`) |
+  | Worker | `color.theme.worker-panel` (`#c39b6a`) | `#cfaf88` | `color.theme.worker-edge` (`#786f52`) |
+  | PWD | `color.theme.pwd-panel` (`#fb6070`) | `#fc808d` | `color.theme.pwd-edge` (`#c2095a`) |
+
+  The select cards (`.card-1`, `.card-2`) use the same theme tokens. Hover shades are the fill mixed with about 20% white.
 - **`CharacterTheme` (`src/theme.ts:8-14`):** `id`, `name`, `energyBarStyle` (`segmented`/`continuous`), `moneyDisplayStyle` (`bar`/`digital`), `badgeLabel?`.
 
 **Adding a theme:** (1) add `CHARACTERS` entry (`src/data.ts`); (2) register in `CHARACTER_THEMES` (`src/theme.ts`); (3) add `.stage[data-character="<slug>"]` overrides in `stage.css`; (4) supply `assets/characters/character-<slug>.png`.
@@ -142,13 +150,14 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 ## 9. Accessibility
 
-WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 91 pairs).
+WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 119 pairs, including each theme's own pairs).
 
-**Remaining failing pairs (12 of 91 in `contrast.md`; all accepted or exempt):**
+**Remaining failing pairs (17 of 119 in `contrast.md`; all accepted or exempt):**
 
 | Group | Failing pairs (`ratio` / `needs`) | Status |
 |---|---|---|
-| `panel-text` (5) | `color.text.inverse` on `.card-0` (`3.14`), `.card-1` (`2.48`), `.card-2` (`3.00`), `.option-pill` (`3.14`), `.unreleased-badge` (`3.14` vs `4.5`) | Accepted by owner 2026-11-21 |
+| `panel-text` (5) | `color.text.inverse` on `.card-0` (`3.14`), `.card-1` (`2.56`), `.card-2` (`3.00`), `.option-pill` (`3.14`), `.unreleased-badge` (`3.14` vs `4.5`) | Accepted by owner 2026-11-21 (`.card-1` was `2.48` before #007) |
+| `themes` (5) | `.option-pill` label in white on the Worker (`2.56`) and PWD (`3.00` vs `4.5`) fills; theme edge on its own panel fill (portrait, panel buttons, life icons, badge, speech borders): Worker (`1.96`), PWD (`2.01` vs `3.0`); Worker `.imgbox-label` on sky-top (`4.49` vs `4.5`) | Accepted by owner 2026-11-30 (#007): the first matches the accepted panel-text gap, the second is drawn that way in the mockups, the third goes away once the slot has art |
 | `meters` (5) | `.money-bar` border (`1.04`), `.money-fill` (`2.14`), `.energy-seg` border (`1.53`), `.energy-seg` fill (`2.26`), continuous `.energy-bar` border (`1.53` vs `3.0`) | Accepted by owner 2026-11-21 |
 | `disabled` (2) | `.option:disabled .option-pill` (`2.60`), `.option:disabled .option-line` (`4.22` vs `4.5`) | WCAG 1.4.3 disabled-control exempt |
 

@@ -115,7 +115,7 @@ sequenceDiagram
 Defined in [`src/data.ts`](../src/data.ts), [`src/theme.ts`](../src/theme.ts), and [`src/game.ts`](../src/game.ts):
 
 - **`Character`**: Persona configuration (`money`, `maxEnergy`, `energy`, `discount`, `pwdPenalty`).
-- **`CharacterTheme`**: Persona visual and layout profile (`id`, `name`, `energyBarStyle`, `moneyDisplayStyle`, `badgeLabel`, `accentPalette`).
+- **`CharacterTheme`**: Persona visual and layout profile (`id`, `name`, `energyBarStyle`, `moneyDisplayStyle`, `badgeLabel`). Colours aren't part of it: each character's palette is a `[data-character]` block in `stage.css`.
 - **`TransitOption`**: Transit profile (`key`, `name`, `distanceKm`, `energyDrain`, `costDiscount`, `costRegular`, `maxUses`).
 - **`Offer`**: Specific choice presented to player for that turn (`option`, `km`, `cost`, `drain`, `affordable`, `usesLeft`).
 - **`TurnReport`**: Outcome summary returned by `choose()` (`optionName`, `km`, `cost`, `drain`, `event`).
