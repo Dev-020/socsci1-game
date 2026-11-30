@@ -29,7 +29,8 @@ interface Step {
   fade?: string; // things shown faded and locked during the step
   avoid?: string[]; // things the bubble must not cover, besides the targets
   ready?: (stage: HTMLElement) => boolean; // wait for this before showing the step
-  freeBefore?: boolean; // clicks are free while waiting for this step
+  freeBefore?: boolean; // clicks are free while waiting for this step...
+  blockBefore?: string[]; // ...except on these
   last?: boolean; // no skip button: the screen's own buttons end the tutorial
 }
 
@@ -93,6 +94,7 @@ const STEPS: Step[] = [
     targets: all(".cond-row"),
     ready: (stage) => stage.querySelector(".layer-conditions.revealed") !== null,
     freeBefore: true, // a click skips the spin
+    blockBefore: ["[data-begin]"], // but start >> waits until the guide has explained the rolls
     text: () =>
       "Runs always start with rolling for your traits/conditions. They can change your money, your energy, or how tiring each ride is, for the whole run.",
   },
@@ -277,6 +279,7 @@ export class Tutorial {
   private readonly text = el("p", "tut-text");
   private readonly foot = el("div", "tut-foot");
   private readonly tab = el("button", "tut-tab", "show tutorial");
+  private readonly status = el("div", "tut-status"); // read out by screen readers at every step
   private readonly observer: ResizeObserver;
 
   // onSkip leaves the tutorial for the title screen.
@@ -292,12 +295,13 @@ export class Tutorial {
     this.tab.addEventListener("click", () => this.setCollapsed(false));
     const head = el("div", "tut-head");
     head.append(this.count, hide);
-    this.text.setAttribute("aria-live", "polite");
+    this.status.setAttribute("role", "status");
     this.bubble.setAttribute("role", "dialog");
     this.bubble.setAttribute("aria-label", "tutorial");
+    this.bubble.tabIndex = -1; // so a "do" step can hold the focus in the bubble
     this.bubble.append(head, this.text, this.foot);
     this.dim.hidden = this.bubble.hidden = this.tab.hidden = true;
-    document.body.append(this.dim, this.bubble, this.tab);
+    document.body.append(this.dim, this.bubble, this.tab, this.status);
 
     document.addEventListener("click", this.guardClick, true);
     window.addEventListener("resize", this.place);
@@ -335,6 +339,9 @@ export class Tutorial {
     this.dim.remove();
     this.bubble.remove();
     this.tab.remove();
+    this.status.remove();
+    for (const ring of this.rings) ring.remove();
+    this.rings = [];
     this.index = STEPS.length;
   }
 
@@ -368,6 +375,7 @@ export class Tutorial {
 
     this.count.textContent = `tutorial ${this.index + 1} / ${STEPS.length}`;
     this.text.textContent = step.text(this.view);
+    this.status.textContent = `${step.text(this.view)}${step.hint ? ` (${step.hint})` : ""}`;
     this.foot.replaceChildren();
     if (!step.last) {
       const skip = el("button", "tut-skip", "skip tutorial");
@@ -375,9 +383,8 @@ export class Tutorial {
       skip.addEventListener("click", () => this.onSkip());
       this.foot.append(skip);
     }
-    let next: HTMLButtonElement | null = null;
     if (step.kind === "next") {
-      next = el("button", "tut-next", "next >>");
+      const next = el("button", "tut-next", "next >>");
       next.type = "button";
       next.addEventListener("click", () => this.next());
       this.foot.append(next);
@@ -394,7 +401,12 @@ export class Tutorial {
     this.dim.hidden = step.kind !== "next";
     this.applyCollapsed();
     this.place();
-    next?.focus({ preventScroll: true });
+    this.focusBubble();
+  }
+
+  // Next >> when the step has one, else the bubble itself.
+  private focusBubble(): void {
+    ((this.bubble.querySelector(".tut-next") as HTMLElement | null) ?? this.bubble).focus({ preventScroll: true });
   }
 
   private next(): void {
@@ -419,9 +431,8 @@ export class Tutorial {
     this.collapsed = collapsed;
     this.applyCollapsed();
     this.place();
-    (collapsed ? this.tab : (this.bubble.querySelector(".tut-next") as HTMLElement | null) ?? this.bubble)?.focus?.({
-      preventScroll: true,
-    });
+    if (collapsed) this.tab.focus({ preventScroll: true });
+    else this.focusBubble();
   }
 
   // Collapsed, the bubble shrinks to a small tab and the dimming lifts, so
@@ -527,7 +538,7 @@ export class Tutorial {
     const step = STEPS[this.index];
     if (!step) return;
     if (!this.shown) {
-      if (step.freeBefore) return;
+      if (step.freeBefore && !step.blockBefore?.some((selector) => target.closest(selector))) return;
     } else {
       const allowed = step.allow ?? (step.kind === "do" ? null : []);
       if (allowed === null && this.targets.some((node) => node.contains(target))) return;

@@ -1247,7 +1247,7 @@ button:focus-visible {
 
 .tut-count {
   font-family: var(--font-family-display);
-  font-size: calc(var(--tut-font) * 0.4);
+  font-size: max(11px, calc(var(--tut-font) * 0.4)); /* the pixel font is unreadable smaller */
   color: var(--color-text-muted);
 }
 
@@ -1286,6 +1286,28 @@ button:focus-visible {
 .tut-next:hover,
 .tut-next:focus-visible {
   transform: scale(var(--motion-scale-hover));
+}
+
+.tut-hide:focus-visible,
+.tut-skip:focus-visible,
+.tut-tab:focus-visible,
+.tut-bubble:focus-visible {
+  outline: 3px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.tut-bubble:focus:not(:focus-visible) {
+  outline: none; /* focused by script on "do" steps */
+}
+
+/* Seen only by screen readers: each step's text. */
+.tut-status {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .tut-hint {

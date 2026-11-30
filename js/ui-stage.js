@@ -672,7 +672,10 @@ export function startStageUi(app) {
             screen = "title";
             render();
         });
-        history.replaceState(null, "", `${location.pathname}?tutorial`);
+        // Other parameters (a ?seed, say) stay for the normal run afterwards.
+        const params = new URLSearchParams(location.search);
+        params.set("tutorial", "");
+        history.replaceState(null, "", `${location.pathname}?${params.toString().replace(/tutorial=(&|$)/, "tutorial$1")}${location.hash}`);
     }
     function endTutorial() {
         if (!tutorial)
@@ -682,7 +685,7 @@ export function startStageUi(app) {
         const params = new URLSearchParams(location.search);
         params.delete("tutorial");
         const query = params.toString();
-        history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}`);
+        history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
     }
     // ----- clicks -----
     stage.addEventListener("click", (clickEvent) => {
@@ -703,8 +706,10 @@ export function startStageUi(app) {
             screen = "select";
         }
         else if (character !== undefined) {
-            const picked = CHARACTERS[Number(character)];
-            // The tutorial plays its scripted run; it only lets the Student be picked.
+            // The tutorial plays its scripted run with its own character, whichever card was pressed.
+            const picked = tutorial
+                ? CHARACTERS.find((candidate) => candidate.name === TUTORIAL.character) ?? CHARACTERS[0]
+                : CHARACTERS[Number(character)];
             game = tutorial
                 ? new Game(picked, TUTORIAL.seed, TUTORIAL)
                 : new Game(picked, seedFromLink() ?? entropySeed(performance.now()));
