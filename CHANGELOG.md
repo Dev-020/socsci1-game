@@ -6,6 +6,11 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-30
+### Changed
+- Each character now has their own colours once a run starts. The Worker's panel, ride buttons and frames are brown, and the PWD's are red. The Student keeps the purple.
+- The Worker and PWD cards on the character select screen use the same colours as their runs.
+
 ## [0.12.0] - 2026-11-24
 ### Added
 - Every run now starts with five starting conditions: the weather, your school or workplace, your living situation, your family and something personal. A new "today's conditions" screen rolls them like a slot machine before your first turn.
