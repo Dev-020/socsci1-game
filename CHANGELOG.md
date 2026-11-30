@@ -6,6 +6,13 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-30
+### Added
+- A new Game Information page, opened from the "game info" button under Start on the title screen (and a link in the plain version).
+- Game Data lists every character, ride, random event and starting condition with its numbers: starting money and energy, fares, energy costs, distances, uses per run, what each event does and which rides it can follow, and what each condition changes. Each starting condition's name is coloured by its effect: green if it only helps, red if it only hurts, orange if it does both, gray if it does nothing.
+- Each ride has a short description.
+- A Terms section explains what a run and a turn are.
+- A Characters & Lore section, where each character's background will appear once the research is in.
 ## [0.13.0] - 2026-11-30
 ### Changed
 - Each character now has their own colours once a run starts. The Worker's panel, ride buttons and frames are brown, and the PWD's are red. The Student keeps the purple.
