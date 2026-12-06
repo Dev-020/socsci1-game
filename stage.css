@@ -944,6 +944,7 @@ button:focus-visible {
 }
 
 .cond-tip {
+  z-index: 7; /* above an open commuter bubble (.chatter.is-expanded) */
   left: var(--layout-panel-col-x);
   bottom: calc(495 * var(--px)); /* just above the panel */
   width: calc(620 * var(--px));

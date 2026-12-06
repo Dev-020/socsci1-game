@@ -90,8 +90,8 @@ export const CHATTER = {
         { type: "reaction", event: "Fare Surcharge", lines: ["surge pricing, in this economy?"] },
         // ----- reactions: situations -----
         { type: "reaction", chosen: "walk", conditions: ["sunny"], lines: ["pawis na polo ko bago pa mag-9"] },
-        { type: "reaction", chosen: "motor", conditions: ["rainy"], lines: ["the rider's raincoat isn't covering me at all"] },
-        { type: "reaction", chosen: "jeep", conditions: ["motion-sickness"], lines: ["the jeep swerved and so did my stomach"] },
+        { type: "reaction", chosen: "tricycle", conditions: ["rainy"], lines: ["the trike's plastic cover isn't covering me at all"] },
+        { type: "reaction", chosen: "tricycle", conditions: ["motion-sickness"], lines: ["the trike swerved and so did my stomach"] },
         { type: "reaction", chosen: "car", conditions: ["poor"], lines: ["that fare was half my budget for the day"] },
         { type: "reaction", turn: 6, lines: ["over two hours of traffic? welcome to metro manila."] },
         // ----- reactions: rides -----
@@ -134,7 +134,7 @@ export const CHATTER = {
         { type: "thought", conditions: ["provider"], lines: ["sweldo pa lang, ubos na"] },
         { type: "thought", offered: "walk", conditions: ["sunny"], lines: ["walking in this heat? no thanks"] },
         { type: "thought", offered: "motor", lines: ["please don't let my driver be a kamote."] },
-        { type: "thought", offered: "motor", conditions: ["fear-of-motorcycles"], lines: ["not the motorcycle. please"] },
+        { type: "thought", conditions: ["fear-of-motorcycles"], lines: ["no motorcycles for me. please"] },
         { type: "thought", lines: ["edsa stands for epifanio de los santos avenue"], source: SRC.edsa },
         { type: "thought", lines: ["jeepneys began as surplus us army jeeps left after world war ii"], source: SRC.jeepney },
     ],
@@ -173,7 +173,7 @@ export const CHATTER = {
         { type: "reaction", chosen: "walk", conditions: ["sunny"], lines: ["the heat makes every step heavier"] },
         { type: "reaction", chosen: "walk", conditions: ["rainy"], lines: ["slippery sidewalks. one step at a time"] },
         { type: "reaction", chosen: "train", conditions: ["rainy"], lines: ["buti na lang may train"] },
-        { type: "reaction", chosen: "jeep", conditions: ["motion-sickness"], lines: ["the jeep's bumps hit me twice as hard"] },
+        { type: "reaction", chosen: "tricycle", conditions: ["motion-sickness"], lines: ["the trike's bumps hit me twice as hard"] },
         {
             type: "reaction",
             low: "energy",
@@ -306,7 +306,7 @@ function fits(group, context) {
 export function reactionLevel(group) {
     if (group.event !== undefined)
         return 1;
-    if ((group.chosen !== undefined && group.conditions) || group.low !== undefined || group.turn !== undefined)
+    if ((group.chosen !== undefined && Boolean(group.conditions?.length)) || group.low !== undefined || group.turn !== undefined)
         return 2;
     return 3;
 }

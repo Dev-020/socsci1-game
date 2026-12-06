@@ -703,6 +703,8 @@ export function startStageUi(app: HTMLElement): void {
       bubble.classList.add("is-clamped");
       bubble.tabIndex = 0;
       bubble.setAttribute("aria-expanded", "false");
+      // The pointer may already rest on it (continue >> sits where the thought bubble shows).
+      if (bubble.matches(":hover")) expandBubble(bubble);
     });
   }
 
@@ -746,7 +748,9 @@ export function startStageUi(app: HTMLElement): void {
     });
   }
   document.addEventListener("keydown", (keyEvent) => {
-    if (keyEvent.key === "Escape" && pinnedBubble) collapseBubble(pinnedBubble);
+    if (keyEvent.key !== "Escape") return;
+    collapseBubble(speech);
+    collapseBubble(reaction);
   });
   // A click or tap anywhere else closes a bubble kept open.
   document.addEventListener("click", (clickEvent) => {
