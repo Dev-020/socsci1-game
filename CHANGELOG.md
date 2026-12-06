@@ -6,6 +6,9 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 ### Added
+- Characters & Lore on the Game Information page now opens on a card for each character, and each card opens their own profile page in their colours: who they are, their days, what they carry and worry about, and the research behind them. The team is still writing these, so most parts say "Coming soon." for now.
+- Each character in Game Data links to their profile, and each profile links back to their stats.
+### Added
 - Art for the three characters (on the character select cards and in the bottom panel during a run) and for six rides: Jeepney, Train, Motorcycle, Car, Walk and Tricycle.
 ### Changed
 - The ride crossing the screen no longer sits in a framed box; it moves across the scene on its own.

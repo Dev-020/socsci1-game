@@ -58,5 +58,5 @@ A **screen** is a single state within a page, swapped in place without a page re
 
 3. **`info.html` (Game Information):**
    - **Entry module:** `src/info.ts`.
-   - **Screens:** `menu` (no hash), `data` (`#data`, and its sections `#terms`, `#characters`, `#rides`, `#events`, `#conditions`), and `lore` (`#lore`), switched by the URL hash.
+   - **Screens:** `menu` (no hash), `data` (`#data`, and its sections `#terms`, `#characters`, `#rides`, `#events`, `#conditions`), `lore` (`#lore`, the characters hub), and one `profile` screen per character (`#student`, `#worker`, `#pwd`, built by `src/info.ts` from the characters in `src/data.ts`), switched by the URL hash. Game Data's character cards (`#stats-<character>`) and the profiles link to each other.
    - **Layout:** Responsive vertical scrolling document built from `src/data.ts` and `src/lore.ts`. Opened from the title screen's game info button.

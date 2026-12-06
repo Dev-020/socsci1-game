@@ -135,7 +135,7 @@ Defined in [`src/data.ts`](../src/data.ts), [`src/theme.ts`](../src/theme.ts), a
 |---|---|---|
 | **Add or edit transit vehicle stats** (costs, energy, max uses) | [`src/data.ts`](../src/data.ts) | `export const TRANSIT` |
 | **Change character starting money or energy** | [`src/data.ts`](../src/data.ts) | `export const CHARACTERS` |
-| **Write a ride's description or a character's background and lore** (Game Information page) | [`src/data.ts`](../src/data.ts) & [`src/lore.ts`](../src/lore.ts) | `description` in `TRANSIT`, `export const LORE` |
+| **Write a ride's description, or a character's profile, background and lore** (Game Information page) | [`src/data.ts`](../src/data.ts) & [`src/lore.ts`](../src/lore.ts) | `description` in `TRANSIT`; `profile`, `background`, `commuting` and `sources` in `export const LORE` |
 | **Add or edit starting conditions** (weather included) | [`src/data.ts`](../src/data.ts) | `export const CONDITIONS` |
 | **Add or replace art** (conditions, characters, rides, events, scenes) | [`docs/design-system/asset-slots.md`](design-system/asset-slots.md) | The folder map and the slot table |
 | **Add or edit character themes, meter styles & palettes** | [`src/theme.ts`](../src/theme.ts) & [`stage.css`](../stage.css) | `export const CHARACTER_THEMES`, `.stage[data-character="..."]` |

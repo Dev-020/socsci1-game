@@ -41,6 +41,9 @@
 | `--color-text-disabled` | `--color-scene-sky-bottom` | base.css | 4.22:1 | 4.5:1 | **no** | `stage.css:674` (.option:disabled .option-line on sky (WCAG disabled exempt)) |
 | `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 4.5:1 | yes | `stage.css:687` (.speech text) |
 | `--color-accent-primary` | `--color-surface-panel` | base.css | 3.00:1 | 3.0:1 | yes | `stage.css:684` (.speech border on panel) |
+| `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 4.5:1 | yes | `stage.css:729` (.reaction text and .chatter-source learn more... tag text) |
+| `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 3.0:1 | yes | `stage.css:727` (.chatter-source tag border on the bubble) |
+| `--color-accent-primary` | `--color-scene-sky-bottom` | base.css | 8.69:1 | 3.0:1 | yes | `stage.css:687` (.reaction border and tail on sky) |
 | `--color-accent-primary` | `--color-scene-sky-bottom` | base.css | 8.69:1 | 3.0:1 | yes | `stage.css:704` (.panel top border against sky-bottom) |
 | `--color-accent-primary` | `--color-surface-panel` | base.css | 3.00:1 | 3.0:1 | yes | `stage.css:704` (.panel top border against panel) |
 | `--color-text-inverse` | `--color-surface-panel` | base.css | 3.14:1 | 3.0:1 | yes | `stage.css:724` (.player-name (h2 >= 48*--px)) |
@@ -111,20 +114,20 @@
 | `--color-console-frame-dark` | `--color-surface-card` | base.css | 5.88:1 | 4.5:1 | yes | `changelog.css:289` (.error-title (h2 < 24px)) |
 | `--color-console-frame` | `--color-surface-backdrop` | base.css | 3.02:1 | 3.0:1 | yes | `changelog.css:279` (.error-card border on backdrop) |
 | `--color-theme-worker-edge` | `--color-scene-sky-top` | base.css | 3.93:1 | 3.0:1 | yes | `stage.css:580` (Worker theme: .weather-box, .vehicle borders on sky-top) |
-| `--color-theme-worker-edge` | `--color-scene-sky-bottom` | base.css | 4.62:1 | 3.0:1 | yes | `stage.css:620` (Worker theme: .option-pill, .cond-card, .result-box, .cond-tip borders on sky-bottom) |
+| `--color-theme-worker-edge` | `--color-scene-sky-bottom` | base.css | 4.62:1 | 3.0:1 | yes | `stage.css:620` (Worker theme: .option-pill, .cond-card, .result-box, .reaction, .cond-tip borders on sky-bottom) |
 | `--color-theme-worker-edge` | `--color-scene-sky-bottom` | base.css | 4.62:1 | 4.5:1 | yes | `stage.css:661` (Worker theme: .option-uses on sky) |
 | `--color-theme-worker-edge` | `--color-surface-placeholder over --color-scene-sky-top` | base.css | 4.49:1 | 4.5:1 | **no** | `stage.css:202` (Worker theme: .imgbox-label on sky-top) |
 | `--color-theme-worker-edge` | `--color-surface-placeholder over --color-scene-sky-bottom` | base.css | 4.84:1 | 4.5:1 | yes | `stage.css:202` (Worker theme: .imgbox-label on sky-bottom) |
-| `--color-theme-worker-edge` | `--color-surface-card` | base.css | 5.01:1 | 4.5:1 | yes | `stage.css:684` (Worker theme: .speech text) |
+| `--color-theme-worker-edge` | `--color-surface-card` | base.css | 5.01:1 | 4.5:1 | yes | `stage.css:684` (Worker theme: .speech, .reaction and .chatter-source text) |
 | `--color-theme-worker-edge` | `--color-theme-worker-panel` | base.css | 1.96:1 | 3.0:1 | **no** | `stage.css:713` (Worker theme: .portrait, .panel-btn, .life-icon, .commuter-badge, .speech borders on panel) |
 | `--color-ink-primary` | `--color-theme-worker-panel` | base.css | 6.02:1 | 4.5:1 | yes | `stage.css:886` (Worker theme: .cond-tip text) |
 | `--color-text-inverse` | `--color-theme-worker-panel` | base.css | 2.56:1 | 4.5:1 | **no** | `stage.css:620` (Worker theme: .option-pill label) |
 | `--color-theme-pwd-edge` | `--color-scene-sky-top` | base.css | 4.73:1 | 3.0:1 | yes | `stage.css:580` (PWD theme: .weather-box, .vehicle borders on sky-top) |
-| `--color-theme-pwd-edge` | `--color-scene-sky-bottom` | base.css | 5.57:1 | 3.0:1 | yes | `stage.css:620` (PWD theme: .option-pill, .cond-card, .result-box, .cond-tip borders on sky-bottom) |
+| `--color-theme-pwd-edge` | `--color-scene-sky-bottom` | base.css | 5.57:1 | 3.0:1 | yes | `stage.css:620` (PWD theme: .option-pill, .cond-card, .result-box, .reaction, .cond-tip borders on sky-bottom) |
 | `--color-theme-pwd-edge` | `--color-scene-sky-bottom` | base.css | 5.57:1 | 4.5:1 | yes | `stage.css:661` (PWD theme: .option-uses on sky) |
 | `--color-theme-pwd-edge` | `--color-surface-placeholder over --color-scene-sky-top` | base.css | 5.41:1 | 4.5:1 | yes | `stage.css:202` (PWD theme: .imgbox-label on sky-top) |
 | `--color-theme-pwd-edge` | `--color-surface-placeholder over --color-scene-sky-bottom` | base.css | 5.83:1 | 4.5:1 | yes | `stage.css:202` (PWD theme: .imgbox-label on sky-bottom) |
-| `--color-theme-pwd-edge` | `--color-surface-card` | base.css | 6.03:1 | 4.5:1 | yes | `stage.css:684` (PWD theme: .speech text) |
+| `--color-theme-pwd-edge` | `--color-surface-card` | base.css | 6.03:1 | 4.5:1 | yes | `stage.css:684` (PWD theme: .speech, .reaction and .chatter-source text) |
 | `--color-theme-pwd-edge` | `--color-theme-pwd-panel` | base.css | 2.01:1 | 3.0:1 | **no** | `stage.css:713` (PWD theme: .portrait, .panel-btn, .life-icon, .commuter-badge, .speech borders on panel) |
 | `--color-ink-primary` | `--color-theme-pwd-panel` | base.css | 5.13:1 | 4.5:1 | yes | `stage.css:886` (PWD theme: .cond-tip text) |
 | `--color-text-inverse` | `--color-theme-pwd-panel` | base.css | 3.00:1 | 4.5:1 | **no** | `stage.css:620` (PWD theme: .option-pill label) |
@@ -153,6 +156,14 @@
 | `--color-tutorial-ring-edge` | `--color-tutorial-ring` | base.css | 9.05:1 | 3.0:1 | yes | `stage.css:1217` (.tut-ring dark inner edge against its orange ring) |
 | `--color-tutorial-ring-edge` | `--color-scene-sky-bottom` | base.css | 14.19:1 | 3.0:1 | yes | `stage.css:1217` (.tut-ring dark inner edge against the sky inside it) |
 | `--color-tutorial-ring-edge` | `--color-surface-panel` | base.css | 4.91:1 | 3.0:1 | yes | `stage.css:1217` (.tut-ring dark inner edge against the panel inside it) |
+| `--color-ink-primary` | `--color-surface-backdrop` | base.css | 9.05:1 | 4.5:1 | yes | `info.css` (.screen-intro, .profile-nickname, .profile-quote (incl. its "Coming soon.") on backdrop) |
+| `--color-accent-primary` | `--color-surface-backdrop` | base.css | 5.54:1 | 3.0:1 | yes | `info.css` (Student .char-portrait frame, .profile-quote rule, .hub-card:hover border on backdrop) |
+| `--color-theme-worker-edge` | `--color-surface-backdrop` | base.css | 2.95:1 | 3.0:1 | **no** | `info.css` (Worker .char-portrait frame, .profile-quote rule, .hub-card:hover border on backdrop) |
+| `--color-theme-pwd-edge` | `--color-surface-backdrop` | base.css | 3.55:1 | 3.0:1 | yes | `info.css` (PWD .char-portrait frame, .profile-quote rule, .hub-card:hover border on backdrop) |
+| `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 3.0:1 | yes | `info.css` (Student .hub-portrait frame on card) |
+| `--color-theme-worker-edge` | `--color-surface-card` | base.css | 5.01:1 | 3.0:1 | yes | `info.css` (Worker .hub-portrait frame on card) |
+| `--color-theme-pwd-edge` | `--color-surface-card` | base.css | 6.03:1 | 3.0:1 | yes | `info.css` (PWD .hub-portrait frame on card) |
+| `--color-accent-primary` | `--color-surface-backdrop` | base.css | 5.54:1 | 4.5:1 | yes | `info.css` (.card-link ("See their stats") on backdrop) |
 <!-- /generated:contrast -->
 
 ## Excluded as decorative

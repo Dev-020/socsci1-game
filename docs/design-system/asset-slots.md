@@ -89,7 +89,7 @@ A slot shows **placeholder** until its file is in `assets/`. The State column sa
 ## Scene Safe Area & Reuse Notes
 
 - **Bottom panel overlap on scenes:** `.scene` spans `y = 155..915` (`1476 × 760`), and `.panel` (`stage.css:683-691`) covers `y = 595..915` during `turn`, `moving`, and `result` screens — the **lower `320` wireframe px** of the scene. Keep focal buildings, road horizon, and key scenery in the upper `440` wireframe px (`y = 155..595` relative to stage, or the top 58% of the `1476 × 760` canvas) so the HUD never hides important artwork.
-- **Character art reuse:** Each character file (`assets/characters/character-{student,worker,pwd}.png`) is reused in two square slots: `254 × 254` on the select screen card (`C14` `.card-art`, `stage.css:338-340`) and `260 × 260` in the bottom panel (`C27` `.portrait`, `stage.css:693-697`). Export at `520 × 520` (2× the larger `260 × 260` slot).
+- **Character art reuse:** Each character file (`assets/characters/character-{student,worker,pwd}.png`) is reused in two square slots: `254 × 254` on the select screen card (`C14` `.card-art`, `stage.css:338-340`) and `260 × 260` in the bottom panel (`C27` `.portrait`, `stage.css:693-697`). Export at `520 × 520` (2× the larger `260 × 260` slot). The Game Information page reuses the same files on its Characters & Lore hub (`96 × 96` CSS px, `size.page.portrait-hub`) and each profile (`160 × 160`, `size.page.portrait-profile`; `info.css`), so no extra export is needed.
 
 ## Placeholder-Only Styles & Dropping Art In
 

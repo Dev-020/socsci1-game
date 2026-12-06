@@ -75,7 +75,8 @@
 | `radius.stage.*` | 8, 10, 16, 24, 30, 34, 38, 44, 48, 62, 65 |
 | `radius.page.*` | 4, 8, 12 |
 | `border.width.stage.*` | 3, 4, 5, 7, 8, 9, 10, 12 |
-| `border.width.page.*` | 1, 2, 3 |
+| `border.width.page.*` | 1, 2, 3, band (`12px`, a hub card's character band) |
+| `size.page.*` | portrait-hub (`96px`), portrait-profile (`160px`): character portraits on the Game Information page (#020) |
 | `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel, scene-recess |
 | `shadow.page.*` | card |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
@@ -154,15 +155,16 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 ## 9. Accessibility
 
-WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 136 pairs, including each theme's own pairs).
+WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 157 pairs, including each theme's own pairs).
 
-**Remaining failing pairs (17 of 136 in `contrast.md`; all accepted or exempt):**
+**Remaining failing pairs (18 of 157 in `contrast.md`; accepted, exempt, or proposed):**
 
 | Group | Failing pairs (`ratio` / `needs`) | Status |
 |---|---|---|
 | `panel-text` (5) | `color.text.inverse` on `.card-0` (`3.14`), `.card-1` (`2.56`), `.card-2` (`3.00`), `.option-pill` (`3.14`), `.unreleased-badge` (`3.14` vs `4.5`) | Accepted by owner 2026-11-21 (`.card-1` was `2.48` before #007) |
 | `themes` (5) | `.option-pill` label in white on the Worker (`2.56`) and PWD (`3.00` vs `4.5`) fills; theme edge on its own panel fill (portrait, panel buttons, life icons, badge, speech borders): Worker (`1.96`), PWD (`2.01` vs `3.0`); Worker `.imgbox-label` on sky-top (`4.49` vs `4.5`) | Accepted by owner 2026-11-30 (#007): the first matches the accepted panel-text gap, the second is drawn that way in the mockups, the third goes away once the slot has art |
 | `meters` (5) | `.money-bar` border (`1.04`), `.money-fill` (`2.14`), `.energy-seg` border (`1.53`), `.energy-seg` fill (`2.26`), continuous `.energy-bar` border (`1.53` vs `3.0`) | Accepted by owner 2026-11-21 |
+| `profiles` (1) | Worker edge (`color.theme.worker-edge`) on the page backdrop (`2.95` vs `3.0`): the profile portrait frame, the quote rule and the hub card's hover border (#020). Decorative frames; the hover also lifts the card | Proposed 2026-12-07, awaiting the owner |
 | `disabled` (2) | `.option:disabled .option-pill` (`2.60`), `.option:disabled .option-line` (`4.22` vs `4.5`) | WCAG 1.4.3 disabled-control exempt |
 
 ## 10. Changes and decision log
