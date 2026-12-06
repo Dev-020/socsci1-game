@@ -341,7 +341,7 @@ body {
 .screen-intro {
   margin: 0 0 var(--space-page-16);
   font-size: var(--font-size-page-20);
-  color: var(--color-text-muted);
+  color: var(--color-ink-primary);
 }
 
 /* The character's art on a sky-coloured square, framed in their edge colour. */
@@ -432,7 +432,7 @@ body {
 .profile-nickname {
   margin: 0 0 var(--space-page-8);
   font-size: var(--font-size-page-20);
-  color: var(--color-text-muted);
+  color: var(--color-ink-primary);
 }
 
 .profile-quote {
@@ -444,8 +444,9 @@ body {
   color: var(--color-ink-primary);
 }
 
+/* "Coming soon." in the quote stays in ink: the muted grey is too faint on the backdrop. */
 .profile-quote.muted {
-  color: var(--color-text-muted);
+  color: var(--color-ink-primary);
 }
 
 .profile-list {
