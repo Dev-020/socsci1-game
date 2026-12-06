@@ -12,7 +12,7 @@
    - `default`: hidden (`display: none`).
    - `turn` (`data-screen="turn"`): shows `options` and `speech`; hides `vehicle`, `result-box`, and `panel-btn`.
    - `moving` (`data-screen="moving"`): hides `options` and `speech`; shows animated `vehicle` inside `.scene`; ignores button clicks.
-   - `result` (`data-screen="result"`): hides `options` and `speech`; shows `result-move`, optional `result-event`, `continue-btn`, and conditional `return-btn`.
+   - `result` (`data-screen="result"`): hides `options` and `speech`; shows `result-move`, optional `result-event`, the `reaction` strip (`7.22`), `continue-btn`, and conditional `return-btn`.
    - `ending` (`data-screen="ending"`): remains visible underneath `.layer-ending` while hiding `options`.
 6. **Behaviour:** Choosing an affordable option transitions `turn` → `moving` → `result`; `continue-btn` advances to `turn` or `ending`; `return-btn` undoes one turn back to `turn`.
 7. **Accessibility:** Delegates contrast, focus, and keyboard interaction to child specs (`7.6`–`7.12`). Input clicks are gated while `moving` is active.

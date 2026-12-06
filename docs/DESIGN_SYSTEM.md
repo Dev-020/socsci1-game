@@ -93,7 +93,7 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
 **Rule:** Themes override semantic tokens only and carry their own WCAG AA contrast checks.
 - **Stage default:** `base.css` + `DEFAULT_THEME` (`src/theme.ts:16-21`), holding `id`, `name`, `energyBarStyle`, and `moneyDisplayStyle` (colour overrides live in the `stage.css:4-28` `[data-character]` blocks).
 - **Plain UI:** Light (`style.css:1-3`) and `@media (prefers-color-scheme: dark)` (`style.css:5-13`) using `color.plain.*` tokens.
-- **Student, Worker, PWD (#007, from the team's Canva mockups):** each theme overrides three tokens on `.stage[data-character]` and `body[data-character]` (`stage.css:4-28`): `color.surface.panel`, `color.surface.panel-hover` and `color.accent.primary`. Everything drawn with them follows (panel, ride pills, frames, life icons, tooltip, speech, result box, placeholder labels, scrollbar thumb). The console frame, sky, knobs, track and meters stay shared. Meter styles and badges stay at `DEFAULT_THEME` (`src/theme.ts:24-40`).
+- **Student, Worker, PWD (#007, from the team's Canva mockups):** each theme overrides three tokens on `.stage[data-character]` and `body[data-character]` (`stage.css:4-28`): `color.surface.panel`, `color.surface.panel-hover` and `color.accent.primary`. Everything drawn with them follows (panel, ride pills, frames, life icons, tooltip, speech bubble, reaction strip, result box, placeholder labels, scrollbar thumb). The console frame, sky, knobs, track and meters stay shared. Meter styles and badges stay at `DEFAULT_THEME` (`src/theme.ts:24-40`).
 
   | Theme | Fill | Hover | Edge |
   |---|---|---|---|
@@ -145,6 +145,7 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 | 7.19 | [Stage scroll area](design-system/components/stage-scroll.md) | C64 (planned) |
 | 7.20 | [Game Information page](design-system/components/info-page.md) | C59 (planned), C11 copy `info-btn` |
 | 7.21 | [Tutorial guide](design-system/components/tutorial-guide.md) | C65 (planned), C11 copy `tutorial-btn` |
+| 7.22 | [Reaction strip](design-system/components/reaction-strip.md) | C61 (planned) |
 
 ## 8. Patterns
 

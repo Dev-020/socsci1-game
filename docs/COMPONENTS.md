@@ -115,8 +115,8 @@ backlog: "#007"
 ```yaml
 name: result-reaction-panel
 kind: composite
-purpose: "Contextual character reaction comments, tooltips, or commuter trivia displayed on the turn result screen"
-spec: null
+purpose: "The reaction strip (.reaction): the commuter's reaction to the ride taken and any event, in a bubble under the result boxes with its tail at the portrait, sharing the speech bubble's .chatter shell, two-row clamp and learn more... tag. Built in #010, moves to Built at the next audit"
+spec: "design-system/components/reaction-strip.md"
 status: planned
 backlog: "#010"
 ```
