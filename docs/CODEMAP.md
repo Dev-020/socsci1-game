@@ -1,17 +1,17 @@
 ---
 type: codemap
-audit-id: 2026-11-30-ddfde9c
-commit: ddfde9c
-record: "local only (docs/audits/2026-11-30-ddfde9c/), not published"
-date: 2026-11-30
+audit-id: 2026-12-06-fc9e5a2
+commit: fc9e5a2
+record: "local only (docs/audits/2026-12-06-fc9e5a2/), not published"
+date: 2026-12-06
 depth: file
 built-by: "Claude Code (Opus 5.5) subagent, scoped re-audit"
 ---
 
 # socsci1-game codemap
 
-Built from audit `2026-11-30-ddfde9c` at commit `ddfde9c`. To check freshness:
-`git diff --name-only ddfde9c..HEAD`
+Built from audit `2026-12-06-fc9e5a2` at commit `fc9e5a2`. To check freshness:
+`git diff --name-only fc9e5a2..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
@@ -57,7 +57,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | `X1` CHANGELOG.md | file | `changelog-page` | `reads` | `src/changelog.ts:246` | CONFIRMED |
 | `X2` fonts/PressStart2P-Regular.ttf & fonts/VT323-Regular.ttf | file | `shared-styles` | `reads` | `base.css:3-13` | CONFIRMED |
-| `X3` assets/**/*.png (art in one folder per kind; only assets/conditions/ is in the repo, with 19 icons, so the other kinds show placeholders) | file | `game-ui` | `reads` | `src/ui-stage.ts:95` | CONFIRMED |
+| `X3` assets/**/*.png (art in one folder per kind; the repo has 28 files: 19 condition icons, 3 characters and 6 rides; scenes, events and the Bus ride still show placeholders) | file | `game-ui` | `reads` | `src/ui-stage.ts:95` | CONFIRMED |
 | `X4` tsconfig.json (TypeScript ES2020 build to js/) | config | `engine`, `game-ui`, `changelog-page`, `info-page` | `uses` | `tsconfig.json:8-9` | CONFIRMED |
 | `X5` Browser DOM, Fetch, URLSearchParams, History, ResizeObserver, performance.now APIs | tool | `game-ui`, `changelog-page`, `info-page` | `calls` | `src/ui.ts:6-7` | CONFIRMED |
 | `X6` GitHub compare/tree URLs (github.com/Dev-020/socsci1-game) | service | `changelog-page` | `uses` | `src/changelog.ts:144-159` | CONFIRMED |
@@ -139,7 +139,7 @@ No module units in the record.
 | `src/ui-plain.ts` | `game-ui` | Minimal wireframe UI controller for ?ui=plain rules testing, including a starting-conditions list and a Game info link | ★ 1/3 |
 | `src/format.ts` | `game-ui` | URL seed parsing, entropySeed generator, peso/signed formatters, event effect formatter, and starting-condition text helpers (effects text, [work] wording, category names) | ★ 4/1 |
 | `src/theme.ts` | `game-ui` | CharacterTheme contracts (meter styles, optional badge), DEFAULT_THEME, and per-character theme lookup; colours live in CSS, not here | |
-| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the title-screen tutorial button and game info link (.tutorial-btn, .info-btn), the ending buttons row, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]), and the tutorial guide (.tut-* dim layer, rings, bubble and tab, placed over the whole window and sized from --tut-font) | ★ 4/1, ⟳ Y2 |
+| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the title-screen tutorial button and game info link (.tutorial-btn, .info-btn), the ending buttons row, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, pixel-art rendering for the character and ride art (.card-art, .portrait and .vehicle images keep hard edges when scaled), the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]), and the tutorial guide (.tut-* dim layer, rings, bubble and tab, placed over the whole window and sized from --tut-font) | ★ 4/1, ⟳ Y2 |
 | `style.css` | `game-ui` | Minimal light/dark stylesheet for ?ui=plain mode | |
 | `base.css` | `shared-styles` | Shared @font-face declarations, :root design tokens (colour including the Worker and PWD theme colours, type, spacing, borders, breakpoints, motion including the reel timings, the Game Information card band and effect-tag colours, the tutorial guide colours, fade and pulse) and .stage-scoped --px tokens | ★ 9/1, ⟳ Y2 |
 | `changelog.html` | `changelog-page` | Standalone scrolling changelog HTML document loading base.css, changelog.css, and compiled js/changelog.js | ★ 0/3 |
@@ -207,6 +207,6 @@ Omitted: the map's depth is `file`. The record also holds 85 UI `symbol` units; 
 - **G2 (page hyperlinks):** The HTML `<a href>` links between the game and the changelog (`src/ui-stage.ts:754-755`, `src/ui-plain.ts:66`, `changelog.html:14`) and between the game and the Game Information page (`src/ui-stage.ts:179-180`, `src/ui-plain.ts:65`, `info.html:14`) are page navigation, not imports or calls. They are left out of the dependency edges, so the cycle checks show only module and style coupling.
 - **G3 (`module level`):** `src/` and `python/` are flat, with no `module` units, so central units and cycles were counted at `subsystem` and `file` level only.
 - **G4 (UI lens):** The UI lens (component status, raw style values, UI findings) wasn't re-run in this audit. Its latest results are from `a161d07`, before the conditions screen, the life row, the game info link, the Game Information page, the tutorial button, the ending buttons row and the tutorial guide were added, so those components have no UI lens result yet.
-- **G5 (`assets/`):** Only `assets/conditions/<category>/` is in the repository: 19 icons, one for each starting-condition option, at the paths `src/ui-stage.ts:95` builds. The character, scene, transport and event art that `src/ui-stage.ts` also asks for is not, so those boxes show placeholder labels. `X3` stands for the whole folder; no relation is drawn to single images.
+- **G5 (`assets/`):** The repository has 28 art files: 19 condition icons in `assets/conditions/<category>/` (one for each starting-condition option, at the paths `src/ui-stage.ts:95` builds), 3 characters in `assets/characters/` (Student, Worker and PWD, at the paths `src/ui-stage.ts:90` builds) and 6 rides in `assets/transport/` (Jeepney, Train, Motorcycle, Car, Walk and Tricycle, at the paths `src/ui-stage.ts:167,674` build). The scene and event art that `src/ui-stage.ts` also asks for (`:163`, `:656`, `:706`) and the Bus ride's art are not in the repository yet, so those boxes show placeholder labels. `X3` stands for the whole folder; no relation is drawn to single images.
 - **G6 (class-name and data-attribute coupling):** The TypeScript files set class names and `data-*` attributes (for example `src/ui-stage.ts:768-771`, `src/info.ts:50,132`) that the stylesheets select on, and `src/tutorial.ts` finds its highlight targets by the class names and `data-*` attributes `src/ui-stage.ts` sets (`src/tutorial.ts:91-268`). Only custom-property references and imports are recorded as relations, so the fan-in of `stage.css`, `style.css`, `changelog.css` and `info.css` is understated, and so is how closely `src/tutorial.ts` follows the stage's markup.
 - **L2 Modules** and **L4 Symbols** (beyond `file` depth).
