@@ -688,8 +688,8 @@ button:focus-visible {
   text-decoration: line-through;
 }
 
-/* What the commuter says (#010). Both bubbles share this shell; each is
-   anchored at its bottom edge, so opening a cut-off line grows it upward. */
+/* What the commuter says (#010). Both bubbles share this shell. The thought
+   bubble opens downward into the panel; the reaction strip opens upward. */
 .chatter {
   border: var(--border-width-stage-7) solid var(--color-accent-primary);
   border-radius: var(--radius-stage-34);
@@ -751,7 +751,7 @@ button:focus-visible {
 
 .speech {
   left: calc(1290 * var(--px));
-  bottom: calc(280 * var(--px)); /* the bottom of the old 640 + 160 box */
+  top: calc(640 * var(--px)); /* anchored at the top: an opened line grows down into the panel */
   width: calc(390 * var(--px));
   min-height: var(--space-stage-160);
   font-size: var(--font-size-stage-48);
@@ -1184,7 +1184,9 @@ button:focus-visible {
 .reaction {
   left: var(--layout-turn-content-x);
   bottom: calc(465 * var(--px));
-  width: calc(1220 * var(--px));
+  width: max-content; /* as long as the line, up to the full strip */
+  min-width: calc(300 * var(--px)); /* room for the tail and the learn more tag */
+  max-width: calc(1220 * var(--px));
   min-height: calc(106 * var(--px));
   padding: var(--space-stage-6) var(--space-stage-24);
   font-size: var(--font-size-stage-40);

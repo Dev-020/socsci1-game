@@ -5,7 +5,7 @@
 1. **Purpose:** Shows the commuter's reaction to the ride just taken and to any event, from the character's `reaction` lines in `src/chatter.ts`, or the default line *"saan kaya ako sasakay..?"* when none fits.
 2. **When to use:** `data-screen="result"` only, under the result boxes (`7.8`).
 3. **Anatomy:**
-   - **Strip box (`.reaction`):** the shared `.chatter` shell. Left edge `layout.turn-content.x`, bottom edge 465 above the stage bottom (resting on the panel's top edge), `1220` wide, minimum height `106`; anchored at its bottom edge so it grows upward when opened. Padding `space.stage.6` × `space.stage.24`; `font.size.stage.40`, `font.line-height.tight`, left-aligned.
+   - **Strip box (`.reaction`):** the shared `.chatter` shell. Left edge `layout.turn-content.x`, bottom edge 465 above the stage bottom (resting on the panel's top edge), as wide as its line (`max-content`), from `300` (room for the tail and the tag) up to `1220`, minimum height `106`; anchored at its bottom edge so it grows upward when opened. Padding `space.stage.6` × `space.stage.24`; `font.size.stage.40`, `font.line-height.tight`, left-aligned.
    - **Tail (`.reaction::before` / `::after`):** a downward triangle on the bottom edge pointing at the portrait. The outer triangle is `color.accent.primary`; an inner `color.surface.card` triangle covers the border above it, so the outline runs unbroken into the tail.
    - **Text (`.chatter-text`):** clamped to two rows with an ellipsis.
    - **Learn more tag (`.chatter-source`):** the same pill as `7.9`, on the strip's top border, right-aligned, when the line has a source.
@@ -18,4 +18,4 @@
 8. **Status:** `matches` (`C61`)
 
 **Copies today:**
-- `C61` (`reaction`): `src/ui-stage.ts:240`, `stage.css:1168`
+- `C61` (`reaction`): `src/ui-stage.ts`, `stage.css:1184`

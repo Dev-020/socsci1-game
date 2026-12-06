@@ -50,7 +50,7 @@
 | `C32` (`energy-value`) | `1070, 785, auto × auto` | `stage` | Numeric energy readout to the right of the energy bar. | — | `:605, :620` |
 | `C35` (`continue-btn`) | `1375, 657, 260 × 96` | `stage` | Upper right-column panel button advancing from the result state. | — | `:690–692, :704` |
 | `C36` (`return-btn`) | `1375, 772, 260 × 96` | `stage` | Lower right-column panel button undoing the last turn when allowed. | — | `:691–692, :709–710` |
-| `C25` (`speech`) | `1290, 640, 390 × 160` | `stage` | Commuter thought bubble occupying the panel's right slot during the turn state; anchored at its bottom edge (`bottom 280`), it grows upward when a long line opens. | — | `:745–755` |
+| `C25` (`speech`) | `1290, 640, 390 × 160` | `stage` | Commuter thought bubble occupying the panel's right slot during the turn state; anchored at its top edge, it grows downward into the panel when a long line opens. | — | `:752–762` |
 
 ### Overlays
 
@@ -58,7 +58,7 @@
 |---|---|---|---|---|---|
 | `C23` (`result-move`, `.with-event`) | `520, 280, 660 × 215`; `.with-event` `240, 280, 350 × 215` | `stage` | Turn movement summary card centered in the scene, shifting left when an event fires. | — | `:791–792, :805–806, :811–812` |
 | `C24` (`result-event`, `.event-art`) | `620, 280, 840 × 215`; `.event-art` `160 × 160` | `stage` (`.event-art` in `C24`) | Random event popup paired beside `.result-move.with-event` with a square art slot. | — | `:791–792, :820–821, :854–855` |
-| `C61` (`reaction`) | `240, 509, 1220 × 106` | `stage` | The commuter's reaction to the turn, under the result boxes, resting on the panel's top edge with its tail pointing at the portrait; anchored at its bottom edge (`bottom 465`), it grows upward when a long line opens. | — | `:1168–1206` |
+| `C61` (`reaction`) | `240, 509, 300–1220 × 106` (width fits the line) | `stage` | The commuter's reaction to the turn, under the result boxes, resting on the panel's top edge with its tail pointing at the portrait; anchored at its bottom edge (`bottom 465`), it grows upward when a long line opens. | — | `:1184–1224` |
 | `C38` (`ending-scrim`) | `222, 155, 1476 × 760` | `stage` | Translucent scrim covering the full scene viewport behind the ending modal. | — | `:882–885` |
 | `C39` (`ending-box`) | `500, 190, 920 × 690` | `stage` | Centered ending summary modal displaying win/loss title, outcome copy, and stats. | — | `:891–894` |
 | `C40` (`ending-btn`) | `auto, flow, 420 × 96` | `C39` (`ending-box`) | Play-again pill button centered in flow at the bottom of the ending modal. | — | `:931–932` |
