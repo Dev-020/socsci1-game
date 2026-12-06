@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+
+## [0.16.0] - 2026-12-07
 ### Added
 - The commuter now talks. On each turn the speech bubble shows what they're thinking: a passing thought, a bit of trivia, or a comment on the rides on offer. After each ride a new bubble under the results gives their reaction to the ride and to any event. Each character has their own lines in their own voice, and the lines change with the weather, the starting conditions and how low their money or energy is.
 - Lines with a real-world fact show a "learn more..." link to the source.
