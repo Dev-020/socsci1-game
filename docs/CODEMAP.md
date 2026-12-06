@@ -1,8 +1,8 @@
 ---
 type: codemap
-audit-id: 2026-12-06-fc9e5a2
-commit: fc9e5a2
-record: "local only (docs/audits/2026-12-06-fc9e5a2/), not published"
+audit-id: 2026-12-06-cb9513e
+commit: cb9513e
+record: "local only (docs/audits/2026-12-06-cb9513e/), not published"
 date: 2026-12-06
 depth: file
 built-by: "Claude Code (Opus 5.5) subagent, scoped re-audit"
@@ -10,8 +10,8 @@ built-by: "Claude Code (Opus 5.5) subagent, scoped re-audit"
 
 # socsci1-game codemap
 
-Built from audit `2026-12-06-fc9e5a2` at commit `fc9e5a2`. To check freshness:
-`git diff --name-only fc9e5a2..HEAD`
+Built from audit `2026-12-06-cb9513e` at commit `cb9513e`. To check freshness:
+`git diff --name-only cb9513e..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
@@ -139,7 +139,7 @@ No module units in the record.
 | `src/ui-plain.ts` | `game-ui` | Minimal wireframe UI controller for ?ui=plain rules testing, including a starting-conditions list and a Game info link | ★ 1/3 |
 | `src/format.ts` | `game-ui` | URL seed parsing, entropySeed generator, peso/signed formatters, event effect formatter, and starting-condition text helpers (effects text, [work] wording, category names) | ★ 4/1 |
 | `src/theme.ts` | `game-ui` | CharacterTheme contracts (meter styles, optional badge), DEFAULT_THEME, and per-character theme lookup; colours live in CSS, not here | |
-| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the title-screen tutorial button and game info link (.tutorial-btn, .info-btn), the ending buttons row, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, pixel-art rendering for the character and ride art (.card-art, .portrait and .vehicle images keep hard edges when scaled), the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]), and the tutorial guide (.tut-* dim layer, rings, bubble and tab, placed over the whole window and sized from --tut-font) | ★ 4/1, ⟳ Y2 |
+| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the title-screen tutorial button and game info link (.tutorial-btn, .info-btn), the ending buttons row, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, pixel-art rendering for the character and ride art (.card-art, .portrait and .vehicle images keep hard edges when scaled; a ride drops its frame and sky box once its art loads), the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]), and the tutorial guide (.tut-* dim layer, rings, bubble and tab, placed over the whole window and sized from --tut-font) | ★ 4/1, ⟳ Y2 |
 | `style.css` | `game-ui` | Minimal light/dark stylesheet for ?ui=plain mode | |
 | `base.css` | `shared-styles` | Shared @font-face declarations, :root design tokens (colour including the Worker and PWD theme colours, type, spacing, borders, breakpoints, motion including the reel timings, the Game Information card band and effect-tag colours, the tutorial guide colours, fade and pulse) and .stage-scoped --px tokens | ★ 9/1, ⟳ Y2 |
 | `changelog.html` | `changelog-page` | Standalone scrolling changelog HTML document loading base.css, changelog.css, and compiled js/changelog.js | ★ 0/3 |
