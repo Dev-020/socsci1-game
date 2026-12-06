@@ -57,8 +57,8 @@
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:922` (.panel-btn label (halo as ground)) |
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:937` (.panel-btn:hover label (halo as ground)) |
 | `--color-accent-primary` | `--color-surface-panel` | base.css | 3.00:1 | 3.0:1 | yes | `stage.css:916` (.panel-btn and .portrait border on panel) |
-| `--color-accent-primary` | `--color-scene-sky-top` | base.css | 7.39:1 | 3.0:1 | yes | `stage.css:1000` (.vehicle border on sky-top) |
-| `--color-accent-primary` | `--color-scene-sky-bottom` | base.css | 8.69:1 | 3.0:1 | yes | `stage.css:1000` (.vehicle border on sky-bottom) |
+| `--color-accent-primary` | `--color-scene-sky-top` | base.css | 7.39:1 | 3.0:1 | yes | `stage.css:1012` (.vehicle border on sky-top (placeholder only; no border once the ride's art loads)) |
+| `--color-accent-primary` | `--color-scene-sky-bottom` | base.css | 8.69:1 | 3.0:1 | yes | `stage.css:1012` (.vehicle border on sky-bottom (placeholder only; no border once the ride's art loads)) |
 | `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 3.0:1 | yes | `stage.css:1079` (.event-art border on result-event card) |
 | `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 3.0:1 | yes | `stage.css:1053` (.result-move .result-title (h3 >= 48*--px)) |
 | `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 4.5:1 | yes | `stage.css:1061` (.result-event .result-title (h3 < 48*--px)) |

@@ -76,11 +76,13 @@ A slot shows **placeholder** until its file is in `assets/`. The State column sa
 - **Resolution:** Export at **2× the wireframe box size** (listed in the table's `Export 2×` column) so artwork stays crisp on high-DPI displays.
 - **Fit & letterboxing:** Every `<img>` uses `object-fit: contain` (`stage.css:194`). Artwork whose aspect ratio does not match its slot is scaled to fit inside the box without cropping, leaving empty letterbox space around the shorter dimension. Match the table's aspect ratio.
 
+- **Pixel art (characters and rides):** The team draws these as pixel art. Each file is cut to the drawing, shrunk with nearest-neighbour scaling (never smoothed), and placed on its slot's canvas at **one whole-number scale per group**, so the rides keep their real sizes next to each other and the characters stand at the same height. Each group shares a ground line. Characters are centred on their lower half, so a ponytail or bag on one side doesn't push them off centre. In batch 1 that is ×10 per art pixel for characters and ×5 for rides. The game draws these images with `image-rendering: pixelated`.
+
 ## Transparency & Layering
 
 - **What shows behind loaded art today:** `.imgbox` renders a sky gradient (`linear-gradient(var(--color-scene-sky-top), var(--color-scene-sky-bottom))`, `stage.css:186`), and `.scene` renders the same sky gradient (`stage.css:151`) with `.scene > .imgbox { background: none; }` (`stage.css:158`).
 - **Transparent vs opaque PNGs:**
-  - **Vehicles (`C6`), characters (`C14`/`C27`), and condition icons (weather `C20`, `.cond-reel`, `.life-icon`):** Use **transparent PNGs** so the sky gradient (or card/slot background) shows cleanly around silhouettes.
+  - **Vehicles (`C6`), characters (`C14`/`C27`), and condition icons (weather `C20`, `.cond-reel`, `.life-icon`):** Use **transparent PNGs** so the sky gradient (or card/slot background) shows cleanly around silhouettes. A vehicle has no frame or sky box once its art loads, so a ride's art sits straight on the scene.
   - **Scenes (`C4`):** Use **opaque PNGs** so the scene artwork replaces the empty sky gradient across the `1476 × 760` viewport.
   - **Events (`C24`):** Either transparent (lets the sky-tinted `.imgbox` show behind the icon) or opaque square illustrations (`320 × 320` at 2×) work inside the `160 × 160` card slot.
 

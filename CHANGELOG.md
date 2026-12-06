@@ -7,6 +7,8 @@ All notable changes to the game. The format follows
 ## [Unreleased]
 ### Added
 - Art for the three characters (on the character select cards and in the bottom panel during a run) and for six rides: Jeepney, Train, Motorcycle, Car, Walk and Tricycle.
+### Changed
+- The ride crossing the screen no longer sits in a framed box; it moves across the scene on its own.
 
 ## [0.15.0] - 2026-11-30
 ### Added
