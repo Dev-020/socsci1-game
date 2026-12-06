@@ -9,9 +9,11 @@ All notable changes to the game. The format follows
 - The commuter now talks. On each turn the speech bubble shows what they're thinking: a passing thought, a bit of trivia, or a comment on the rides on offer. After each ride a new bubble under the results gives their reaction to the ride and to any event. Each character has their own lines in their own voice, and the lines change with the weather, the starting conditions and how low their money or energy is.
 - Lines with a real-world fact show a "learn more..." link to the source.
 - A line too long for its bubble is cut short. Hover over it, focus it or tap it to read the whole line.
+- Art for the three characters (on the character select cards and in the bottom panel during a run) and for six rides: Jeepney, Train, Motorcycle, Car, Walk and Tricycle.
 
 ### Changed
 - The result boxes are shorter, with slightly smaller text, to make room for the reaction bubble.
+- The ride crossing the screen no longer sits in a framed box; it moves across the scene on its own.
 
 ## [0.15.0] - 2026-11-30
 ### Added
