@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+### Added
+- Art for the three characters (on the character select cards and in the bottom panel during a run) and for six rides: Jeepney, Train, Motorcycle, Car, Walk and Tricycle.
 
 ## [0.15.0] - 2026-11-30
 ### Added

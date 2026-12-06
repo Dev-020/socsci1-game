@@ -199,6 +199,13 @@ button:focus-visible {
   object-fit: contain;
 }
 
+/* Character and ride art is pixel art: keep its hard edges when the stage scales it. */
+.card-art img,
+.portrait img,
+.vehicle img {
+  image-rendering: pixelated;
+}
+
 .imgbox-label {
   position: absolute;
   left: 50%;
@@ -1009,6 +1016,15 @@ button:focus-visible {
 
 .stage[data-screen="moving"] .vehicle {
   display: block;
+}
+
+/* Once the ride's art loads it stands on its own: no frame, no sky box. */
+.vehicle:has(.imgbox.loaded) {
+  border: none;
+}
+
+.vehicle .imgbox.loaded {
+  background: none;
 }
 
 /* ---------- result ---------- */

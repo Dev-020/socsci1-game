@@ -29,45 +29,45 @@ A slot shows **placeholder** until its file is in `assets/`. The State column sa
 <!-- generated:asset-slots -->
 | File path | Shows | Slot (`C` id, class) | Box (wireframe px) | Export 2× (px) | Aspect ratio | Portrait differs | Code line | State |
 |---|---|---|---|---|---|---|---|---|
-| `assets/scenes/scene-normal.png` | Scene backdrop (Normal weather) | `C4` (`.scene` > `.imgbox`) | 1476 × 760 | 2952 × 1520 | 369:190 (1.94:1) | — | `src/ui-stage.ts:161,641` | placeholder |
-| `assets/scenes/scene-rainy.png` | Scene backdrop (Rainy weather) | `C4` (`.scene` > `.imgbox`) | 1476 × 760 | 2952 × 1520 | 369:190 (1.94:1) | — | `src/ui-stage.ts:641` | placeholder |
-| `assets/scenes/scene-sunny.png` | Scene backdrop (Sunny weather) | `C4` (`.scene` > `.imgbox`) | 1476 × 760 | 2952 × 1520 | 369:190 (1.94:1) | — | `src/ui-stage.ts:641` | placeholder |
-| `assets/conditions/weather/cond-weather-normal.png` | Condition icon (weather: Normal) | `C20` (`.weather-box`), `.cond-reel` > `.cond-face` | 185 × 185 (weather box), 180 × 180 (card) | 370 × 370 | 1:1 | yes | `src/ui-stage.ts:94,219,642,464` | present |
-| `assets/conditions/weather/cond-weather-rainy.png` | Condition icon (weather: Rainy) | `C20` (`.weather-box`), `.cond-reel` > `.cond-face` | 185 × 185 (weather box), 180 × 180 (card) | 370 × 370 | 1:1 | yes | `src/ui-stage.ts:94,219,642,464` | present |
-| `assets/conditions/weather/cond-weather-sunny.png` | Condition icon (weather: Sunny) | `C20` (`.weather-box`), `.cond-reel` > `.cond-face` | 185 × 185 (weather box), 180 × 180 (card) | 370 × 370 | 1:1 | yes | `src/ui-stage.ts:94,219,642,464` | present |
-| `assets/transport/transport-jeep.png` | Transit vehicle (Jeepney) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:659` | placeholder |
-| `assets/transport/transport-train.png` | Transit vehicle (Train (LRT/MRT)) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:659` | placeholder |
-| `assets/transport/transport-motor.png` | Transit vehicle (Motorcycle) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:659` | placeholder |
-| `assets/transport/transport-car.png` | Transit vehicle (Private Car / Ride-Hail) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:659` | placeholder |
-| `assets/transport/transport-walk.png` | Transit vehicle (Walk) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:165,659` | placeholder |
-| `assets/transport/transport-tricycle.png` | Transit vehicle (Tricycle) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:659` | placeholder |
-| `assets/transport/transport-bus.png` | Transit vehicle (Bus) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:659` | placeholder |
-| `assets/characters/character-student.png` | Commuter (Student) | `C14` (`.card-art`), `C27` (`.portrait`) | 254 × 254 (card), 260 × 260 (portrait) | 520 × 520 | 1:1 | — | `src/ui-stage.ts:89,188,229,643` | placeholder |
-| `assets/characters/character-worker.png` | Commuter (Worker) | `C14` (`.card-art`), `C27` (`.portrait`) | 254 × 254 (card), 260 × 260 (portrait) | 520 × 520 | 1:1 | — | `src/ui-stage.ts:89,188,643` | placeholder |
-| `assets/characters/character-pwd.png` | Commuter (PWD) | `C14` (`.card-art`), `C27` (`.portrait`) | 254 × 254 (card), 260 × 260 (portrait) | 520 × 520 | 1:1 | — | `src/ui-stage.ts:89,188,643` | placeholder |
-| `assets/events/event-traffic.png` | Random event (Traffic Congestion) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/events/event-queue.png` | Random event (Station Queue) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/events/event-flood.png` | Random event (Road Obstruction / Flood) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/events/event-track-fault.png` | Random event (Track Fault / Station Power Outage) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/events/event-clear-traffic.png` | Random event (Clear Traffic Flow) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/events/event-surcharge.png` | Random event (Fare Surcharge) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/events/event.png` | Random event fallback (unmapped event) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:691` | placeholder |
-| `assets/conditions/work/cond-work-average.png` | Condition icon (work: Average) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/work/cond-work-stressful.png` | Condition icon (work: Stressful) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/work/cond-work-fulfilling.png` | Condition icon (work: Fulfilling) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/work/cond-work-shorter-free-days.png` | Condition icon (work: Shorter Free Days) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/work/cond-work-star-performer.png` | Condition icon (work: Star Performer) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/living/cond-living-rich.png` | Condition icon (living: Rich) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/living/cond-living-comfortable.png` | Condition icon (living: Comfortable) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/living/cond-living-poor.png` | Condition icon (living: Poor) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/family/cond-family-happy.png` | Condition icon (family: Happy) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/family/cond-family-strained.png` | Condition icon (family: Strained) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/family/cond-family-ordinary.png` | Condition icon (family: Ordinary) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/family/cond-family-provider.png` | Condition icon (family: Provider) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/family/cond-family-golden-child.png` | Condition icon (family: Golden Child) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/personal/cond-personal-nothing-outstanding.png` | Condition icon (personal: Nothing Outstanding) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/personal/cond-personal-fear-of-motorcycles.png` | Condition icon (personal: Fear of Motorcycles) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
-| `assets/conditions/personal/cond-personal-motion-sickness.png` | Condition icon (personal: Motion Sickness) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:94,464,578` | present |
+| `assets/scenes/scene-normal.png` | Scene backdrop (Normal weather) | `C4` (`.scene` > `.imgbox`) | 1476 × 760 | 2952 × 1520 | 369:190 (1.94:1) | — | `src/ui-stage.ts:163,656` | placeholder |
+| `assets/scenes/scene-rainy.png` | Scene backdrop (Rainy weather) | `C4` (`.scene` > `.imgbox`) | 1476 × 760 | 2952 × 1520 | 369:190 (1.94:1) | — | `src/ui-stage.ts:656` | placeholder |
+| `assets/scenes/scene-sunny.png` | Scene backdrop (Sunny weather) | `C4` (`.scene` > `.imgbox`) | 1476 × 760 | 2952 × 1520 | 369:190 (1.94:1) | — | `src/ui-stage.ts:656` | placeholder |
+| `assets/conditions/weather/cond-weather-normal.png` | Condition icon (weather: Normal) | `C20` (`.weather-box`), `.cond-reel` > `.cond-face` | 185 × 185 (weather box), 180 × 180 (card) | 370 × 370 | 1:1 | yes | `src/ui-stage.ts:95,229,657,479` | present |
+| `assets/conditions/weather/cond-weather-rainy.png` | Condition icon (weather: Rainy) | `C20` (`.weather-box`), `.cond-reel` > `.cond-face` | 185 × 185 (weather box), 180 × 180 (card) | 370 × 370 | 1:1 | yes | `src/ui-stage.ts:95,229,657,479` | present |
+| `assets/conditions/weather/cond-weather-sunny.png` | Condition icon (weather: Sunny) | `C20` (`.weather-box`), `.cond-reel` > `.cond-face` | 185 × 185 (weather box), 180 × 180 (card) | 370 × 370 | 1:1 | yes | `src/ui-stage.ts:95,229,657,479` | present |
+| `assets/transport/transport-jeep.png` | Transit vehicle (Jeepney) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:674` | present |
+| `assets/transport/transport-train.png` | Transit vehicle (Train (LRT/MRT)) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:674` | present |
+| `assets/transport/transport-motor.png` | Transit vehicle (Motorcycle) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:674` | present |
+| `assets/transport/transport-car.png` | Transit vehicle (Private Car / Ride-Hail) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:674` | present |
+| `assets/transport/transport-walk.png` | Transit vehicle (Walk) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:167,674` | present |
+| `assets/transport/transport-tricycle.png` | Transit vehicle (Tricycle) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:674` | present |
+| `assets/transport/transport-bus.png` | Transit vehicle (Bus) | `C6` (`.vehicle`) | 300 × 190 | 600 × 380 | 30:19 (1.58:1) | — | `src/ui-stage.ts:674` | placeholder |
+| `assets/characters/character-student.png` | Commuter (Student) | `C14` (`.card-art`), `C27` (`.portrait`) | 254 × 254 (card), 260 × 260 (portrait) | 520 × 520 | 1:1 | — | `src/ui-stage.ts:90,198,239,658` | present |
+| `assets/characters/character-worker.png` | Commuter (Worker) | `C14` (`.card-art`), `C27` (`.portrait`) | 254 × 254 (card), 260 × 260 (portrait) | 520 × 520 | 1:1 | — | `src/ui-stage.ts:90,198,658` | present |
+| `assets/characters/character-pwd.png` | Commuter (PWD) | `C14` (`.card-art`), `C27` (`.portrait`) | 254 × 254 (card), 260 × 260 (portrait) | 520 × 520 | 1:1 | — | `src/ui-stage.ts:90,198,658` | present |
+| `assets/events/event-traffic.png` | Random event (Traffic Congestion) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/events/event-queue.png` | Random event (Station Queue) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/events/event-flood.png` | Random event (Road Obstruction / Flood) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/events/event-track-fault.png` | Random event (Track Fault / Station Power Outage) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/events/event-clear-traffic.png` | Random event (Clear Traffic Flow) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/events/event-surcharge.png` | Random event (Fare Surcharge) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/events/event.png` | Random event fallback (unmapped event) | `C24` (`.event-art`) | 160 × 160 | 320 × 320 | 1:1 | — | `src/ui-stage.ts:706` | placeholder |
+| `assets/conditions/work/cond-work-average.png` | Condition icon (work: Average) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/work/cond-work-stressful.png` | Condition icon (work: Stressful) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/work/cond-work-fulfilling.png` | Condition icon (work: Fulfilling) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/work/cond-work-shorter-free-days.png` | Condition icon (work: Shorter Free Days) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/work/cond-work-star-performer.png` | Condition icon (work: Star Performer) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/living/cond-living-rich.png` | Condition icon (living: Rich) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/living/cond-living-comfortable.png` | Condition icon (living: Comfortable) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/living/cond-living-poor.png` | Condition icon (living: Poor) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/family/cond-family-happy.png` | Condition icon (family: Happy) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/family/cond-family-strained.png` | Condition icon (family: Strained) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/family/cond-family-ordinary.png` | Condition icon (family: Ordinary) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/family/cond-family-provider.png` | Condition icon (family: Provider) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/family/cond-family-golden-child.png` | Condition icon (family: Golden Child) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/personal/cond-personal-nothing-outstanding.png` | Condition icon (personal: Nothing Outstanding) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/personal/cond-personal-fear-of-motorcycles.png` | Condition icon (personal: Fear of Motorcycles) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
+| `assets/conditions/personal/cond-personal-motion-sickness.png` | Condition icon (personal: Motion Sickness) | `.cond-reel` > `.cond-face`, `.life-icon` | 180 × 180 (card), 62 × 62 (panel) | 360 × 360 | 1:1 | yes | `src/ui-stage.ts:95,479,593` | present |
 <!-- /generated:asset-slots -->
 
 ## Export Rules
