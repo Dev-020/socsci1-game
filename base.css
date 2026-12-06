@@ -156,6 +156,8 @@
   --space-page-48: 48px;
   --space-page-plain-max: 30rem;
   --space-page-changelog-max: 720px;
+  --size-page-portrait-hub: 96px; /* character portrait on a Characters & Lore hub card (#020) */
+  --size-page-portrait-profile: 160px; /* character portrait on a profile screen (#020) */
 
   /* Radius (page scale) */
   --radius-page-4: 4px;
@@ -169,6 +171,7 @@
   --border-width-page-1: 1px;
   --border-width-page-2: 2px;
   --border-width-page-3: 3px;
+  --border-width-page-band: 12px; /* the character's colour band down a hub card's left side (#020) */
 
   /* Breakpoints, motion & opacity */
   --breakpoint-page-mobile: 480px;

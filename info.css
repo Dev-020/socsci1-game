@@ -319,13 +319,166 @@ body {
   text-underline-offset: var(--space-page-4);
 }
 
+/* ---------- Characters & Lore (#020) ---------- */
+
+/* Each character's colours, from base.css: the band (panel) and the edge (accent).
+   Set on a hub card or a whole profile screen, so leaving the screen resets them. */
+[data-character="student"] {
+  --character-band: var(--color-surface-panel);
+  --character-edge: var(--color-accent-primary);
+}
+
+[data-character="worker"] {
+  --character-band: var(--color-theme-worker-panel);
+  --character-edge: var(--color-theme-worker-edge);
+}
+
+[data-character="pwd"] {
+  --character-band: var(--color-theme-pwd-panel);
+  --character-edge: var(--color-theme-pwd-edge);
+}
+
+.screen-intro {
+  margin: 0 0 var(--space-page-16);
+  font-size: var(--font-size-page-20);
+  color: var(--color-text-muted);
+}
+
+/* The character's art on a sky-coloured square, framed in their edge colour. */
+.char-portrait {
+  flex: none;
+  border: var(--border-width-page-3) solid var(--character-edge);
+  border-radius: var(--radius-page-12);
+  background: linear-gradient(var(--color-scene-sky-top), var(--color-scene-sky-bottom));
+  overflow: hidden;
+}
+
+.char-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.hub-portrait {
+  width: var(--size-page-portrait-hub);
+  height: var(--size-page-portrait-hub);
+}
+
+.profile-portrait {
+  width: var(--size-page-portrait-profile);
+  height: var(--size-page-portrait-profile);
+}
+
+/* A hub card: the menu card's look, with the character's band down the left. */
+.hub-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-page-16);
+  background: var(--color-surface-card);
+  border: var(--border-width-page-3) solid var(--color-ink-primary);
+  border-left: var(--border-width-page-band) solid var(--character-band);
+  border-radius: var(--radius-page-12);
+  box-shadow: var(--shadow-page-card);
+  padding: var(--space-page-16) var(--space-page-20);
+  color: var(--color-ink-primary);
+  text-decoration: none;
+  transition: transform var(--motion-duration-fast);
+}
+
+.hub-card:hover,
+.hub-card:focus-visible {
+  transform: translate(-2px, -2px);
+  border-color: var(--character-edge);
+  border-left-color: var(--character-band);
+}
+
+.hub-card-text {
+  min-width: 0;
+}
+
+.hub-card-text .card-text {
+  margin: 0;
+}
+
+.hub-card-title {
+  margin: 0 0 var(--space-page-8);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-page-18);
+  line-height: var(--font-line-height-heading);
+}
+
+/* A profile screen wears its character's colours: card bands and the quote rule. */
+.profile .info-card {
+  --card-band: var(--character-band);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-page-20);
+  margin-bottom: var(--space-page-20);
+}
+
+.profile-names {
+  min-width: 0;
+}
+
+.profile-title {
+  margin-bottom: var(--space-page-8);
+}
+
+.profile-nickname {
+  margin: 0 0 var(--space-page-8);
+  font-size: var(--font-size-page-20);
+  color: var(--color-text-muted);
+}
+
+.profile-quote {
+  margin: 0;
+  padding-left: var(--space-page-12);
+  border-left: var(--border-width-page-3) solid var(--character-edge);
+  font-size: var(--font-size-page-22);
+  line-height: var(--font-line-height-body);
+  color: var(--color-ink-primary);
+}
+
+.profile-quote.muted {
+  color: var(--color-text-muted);
+}
+
+.profile-list {
+  margin: 0 0 var(--space-page-10);
+  padding-left: var(--space-page-24);
+  font-size: var(--font-size-page-20);
+  line-height: var(--font-line-height-body);
+}
+
+.profile .stats {
+  margin-bottom: var(--space-page-12);
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: var(--space-page-10);
+  font-size: var(--font-size-page-20);
+}
+
+.profile > .card-link {
+  margin-top: var(--space-page-20);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .menu-card {
+  .menu-card,
+  .hub-card {
     transition: none;
   }
 
   .menu-card:hover,
-  .menu-card:focus-visible {
+  .menu-card:focus-visible,
+  .hub-card:hover,
+  .hub-card:focus-visible {
     transform: none;
   }
 }
@@ -359,6 +512,29 @@ body {
     margin-right: calc(-1 * var(--space-page-14));
     padding-left: var(--space-page-14);
     padding-right: var(--space-page-14);
+  }
+
+  .screen-intro,
+  .profile-list,
+  .profile-nickname,
+  .card-link {
+    font-size: var(--font-size-page-18);
+  }
+
+  .profile-quote {
+    font-size: var(--font-size-page-20);
+  }
+
+  .hub-card {
+    padding-left: var(--space-page-14);
+    padding-right: var(--space-page-14);
+  }
+
+  /* The profile header stacks: portrait above the name and quote. */
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-page-14);
   }
 
   /* Labels above values, so long fares don't squeeze. */

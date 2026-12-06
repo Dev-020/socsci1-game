@@ -26,7 +26,7 @@
         </a>
         <a href="#lore" class="menu-card">
           <h2 class="menu-card-title">Characters &amp; Lore</h2>
-          <p class="menu-card-text">Who the characters are, and what commuting in Metro Manila is like for them.</p>
+          <p class="menu-card-text">Meet the characters: who they are, their days, and what commuting in Metro Manila is like for them.</p>
         </a>
       </section>
 
@@ -72,10 +72,12 @@
         </section>
       </section>
 
-      <!-- Screen: characters and lore (info.html#lore) -->
+      <!-- Screen: characters hub (info.html#lore). Each card opens a profile screen
+           (info.html#student, #worker, #pwd), which src/info.ts builds after this one. -->
       <section id="lore" class="info-screen" data-screen="lore" tabindex="-1" hidden>
         <a href="#" class="screen-back">← Game Information</a>
         <h2 class="screen-title">Characters &amp; Lore</h2>
+        <p class="screen-intro">Pick a character to read their story.</p>
         <div class="card-list" data-fill="lore"></div>
       </section>
     </main>

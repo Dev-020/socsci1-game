@@ -1,5 +1,6 @@
 // Game Information page: lists every character, ride, random event and
-// starting condition with its stats, plus the character lore. Display only:
+// starting condition with its stats, plus the Characters & Lore hub and one
+// profile screen per character (#020). Display only:
 // every number is read from data.ts (fares through game.ts's fare()), so the
 // page always matches the game. Never shows odds or counts of combinations.
 import { CHARACTERS, CONDITIONS, EVENTS, PWD_EXTRA_DRAIN, PWD_PENALTY_MODES, TOTAL_DISTANCE_KM, TRANSIT } from "./data.js";
@@ -29,6 +30,11 @@ function stats(rows) {
         list.append(el("dt", "", label), el("dd", "", value));
     return list;
 }
+function pageLink(href, text) {
+    const link = el("a", "item-link card-link", text);
+    link.href = href;
+    return link;
+}
 function card(title, className = "") {
     const box = el("article", `info-card ${className}`.trim());
     box.append(el("h3", "card-title", title));
@@ -47,6 +53,9 @@ function characterCard(character) {
         rows.push(["Extra energy cost", `+${PWD_EXTRA_DRAIN} on ${names}`]);
     }
     box.append(stats(rows));
+    box.id = `stats-${slug(character.name)}`;
+    box.tabIndex = -1;
+    box.append(pageLink(`#${slug(character.name)}`, "Read their story →"));
     return box;
 }
 function fareText(ride) {
@@ -114,50 +123,134 @@ function conditionCard(category) {
     box.append(list);
     return box;
 }
-// ---------- Lore ----------
-function loreCard(character) {
-    const box = card(character.name, `info-card-character character-${slug(character.name)}`);
+// ---------- Characters & Lore (#020) ----------
+const COMING_SOON = "Coming soon.";
+// The name players see: the PWD is a PWD student (same rule as the stage).
+function characterTitle(character) {
+    return character.name === "PWD" ? "PWD student" : character.name;
+}
+function portrait(character, className) {
+    const frame = el("div", `char-portrait ${className}`);
+    const img = el("img");
+    img.src = `assets/characters/character-${slug(character.name)}.png`;
+    img.alt = ""; // the name sits next to it
+    img.addEventListener("error", () => img.remove());
+    frame.append(img);
+    return frame;
+}
+function comingSoon() {
+    return el("p", "card-text muted", COMING_SOON);
+}
+function paragraphs(texts) {
+    return texts.length > 0 ? texts.map((text) => el("p", "card-text", text)) : [comingSoon()];
+}
+function bullets(items) {
+    if (items.length === 0)
+        return comingSoon();
+    const list = el("ul", "profile-list");
+    for (const item of items)
+        list.append(el("li", "", item));
+    return list;
+}
+function heading(text) {
+    return el("h4", "lore-heading", text);
+}
+// One card on the Characters & Lore hub: opens that character's profile.
+function hubCard(character) {
     const lore = LORE[character.name];
-    if (!lore || (lore.background.length === 0 && lore.commuting.length === 0)) {
-        box.append(el("p", "card-text muted", "Coming soon."));
+    const link = el("a", "hub-card");
+    link.href = `#${slug(character.name)}`;
+    link.dataset.character = slug(character.name);
+    const text = el("div", "hub-card-text");
+    text.append(el("h3", "hub-card-title", characterTitle(character)));
+    const hook = lore?.profile.hook ?? "";
+    text.append(el("p", `card-text${hook ? "" : " muted"}`, hook || COMING_SOON));
+    link.append(portrait(character, "hub-portrait"), text);
+    return link;
+}
+function profileCard(lore) {
+    const box = card("Profile");
+    if (!lore) {
+        box.append(comingSoon());
         return box;
     }
-    const part = (heading, paragraphs) => {
-        if (paragraphs.length === 0)
-            return;
-        box.append(el("h4", "lore-heading", heading));
-        for (const text of paragraphs)
-            box.append(el("p", "card-text", text));
-    };
-    part("Background", lore.background);
-    part("Commuting in Metro Manila", lore.commuting);
-    if (lore.sources.length > 0) {
-        box.append(el("h4", "lore-heading", "Sources"));
-        const list = el("ol", "source-list");
-        for (const source of lore.sources) {
-            const item = el("li");
-            if (source.url && /^https?:\/\//i.test(source.url)) {
-                const link = el("a", "item-link", source.title);
-                link.href = source.url;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                item.append(link);
-            }
-            else {
-                item.textContent = source.title;
-            }
-            list.append(item);
-        }
-        box.append(list);
-    }
+    const { profile } = lore;
+    const or = (value) => value || COMING_SOON;
+    box.append(stats([
+        ["Age", or(profile.age)],
+        ["School or work", or(profile.occupation)],
+        ["Home", or(profile.home)],
+        ["Daily route", or(profile.route)],
+    ]));
+    box.append(heading("What they carry"), bullets(profile.carries));
+    box.append(heading("A typical day"), ...paragraphs(profile.typicalDay));
+    box.append(heading("Likes"), bullets(profile.likes));
+    box.append(heading("Dislikes"), bullets(profile.dislikes));
+    box.append(heading("Worries"), bullets(profile.worries));
     return box;
+}
+function sourcesCard(lore) {
+    const box = card("Sources");
+    if (!lore || lore.sources.length === 0) {
+        box.append(comingSoon());
+        return box;
+    }
+    const list = el("ol", "source-list");
+    for (const source of lore.sources) {
+        const item = el("li");
+        if (source.url && /^https?:\/\//i.test(source.url)) {
+            const link = el("a", "item-link", source.title);
+            link.href = source.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            item.append(link);
+        }
+        else {
+            item.textContent = source.title;
+        }
+        list.append(item);
+    }
+    box.append(list);
+    return box;
+}
+function textCard(title, texts) {
+    const box = card(title);
+    box.append(...paragraphs(texts ?? []));
+    return box;
+}
+// A character's profile screen (info.html#<slug>), in that character's colours.
+function profileScreen(character) {
+    const id = slug(character.name);
+    const lore = LORE[character.name];
+    const screen = el("section", "info-screen profile");
+    screen.id = id;
+    screen.dataset.screen = "profile";
+    screen.dataset.character = id;
+    screen.tabIndex = -1;
+    screen.hidden = true;
+    const back = el("a", "screen-back", "← Characters & Lore");
+    back.href = "#lore";
+    const header = el("header", "profile-header");
+    const names = el("div", "profile-names");
+    names.append(el("h2", "screen-title profile-title", characterTitle(character)));
+    const nickname = lore?.profile.nickname;
+    if (nickname)
+        names.append(el("p", "profile-nickname", `"${nickname}"`));
+    const quote = lore?.profile.quote ?? "";
+    names.append(el("blockquote", `profile-quote${quote ? "" : " muted"}`, quote || COMING_SOON));
+    header.append(portrait(character, "profile-portrait"), names);
+    const list = el("div", "card-list");
+    list.append(profileCard(lore), textCard("Background", lore?.background), textCard("Commuting in Metro Manila", lore?.commuting), sourcesCard(lore));
+    screen.append(back, header, list, pageLink(`#stats-${id}`, "See their stats in Game Data →"));
+    return screen;
 }
 function fill(name, cards) {
     document.querySelector(`[data-fill="${name}"]`)?.replaceChildren(...cards);
 }
 // ---------- screens ----------
-// The hash picks the screen: none = menu, #lore = lore, #data or any of its
-// section ids = game data (scrolled to that section). Every id is plain ASCII,
+// The hash picks the screen: none = menu, #lore = the characters hub,
+// #student / #worker / #pwd = that character's profile, #data or any of its
+// section ids (#stats-<character> included) = game data (scrolled to that section). Every id is plain ASCII,
 // so the hash is used as it is. On a change, focus moves to the new screen or
 // section, so keyboard and screen-reader users aren't left on a hidden link.
 function showScreen(moveFocus) {
@@ -179,6 +272,7 @@ fill("characters", CHARACTERS.map(characterCard));
 fill("rides", RIDES.map(rideCard));
 fill("events", EVENTS.map(eventCard));
 fill("conditions", CONDITIONS.map(conditionCard));
-fill("lore", CHARACTERS.map(loreCard));
+fill("lore", CHARACTERS.map(hubCard));
+document.getElementById("app")?.append(...CHARACTERS.map(profileScreen));
 window.addEventListener("hashchange", () => showScreen(true));
 showScreen(false);
