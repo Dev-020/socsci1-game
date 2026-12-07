@@ -1,8 +1,8 @@
 ---
 type: codemap
-audit-id: 2026-12-07-0f2098e
-commit: 0f2098e
-record: "local only (docs/audits/2026-12-07-0f2098e/), not published"
+audit-id: 2026-12-07-c9d017a
+commit: c9d017a
+record: "local only (docs/audits/2026-12-07-c9d017a/), not published"
 date: 2026-12-07
 depth: file
 built-by: "Claude Code (Opus 5.5) subagent, scoped re-audit"
@@ -10,8 +10,8 @@ built-by: "Claude Code (Opus 5.5) subagent, scoped re-audit"
 
 # socsci1-game codemap
 
-Built from audit `2026-12-07-0f2098e` at commit `0f2098e`. To check freshness:
-`git diff --name-only 0f2098e..HEAD`
+Built from audit `2026-12-07-c9d017a` at commit `c9d017a`. To check freshness:
+`git diff --name-only c9d017a..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
