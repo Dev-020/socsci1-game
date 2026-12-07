@@ -55,7 +55,7 @@ function card(title: string, className = ""): HTMLElement {
 // ---------- Game Data ----------
 
 function characterCard(character: Character): HTMLElement {
-  const box = card(character.name, `info-card-character character-${slug(character.name)}`);
+  const box = card(characterTitle(character), `info-card-character character-${slug(character.name)}`);
   const rows: [string, string][] = [
     ["Starting money", peso(character.money)],
     ["Max energy", String(character.maxEnergy)],

@@ -42,7 +42,7 @@ function card(title, className = "") {
 }
 // ---------- Game Data ----------
 function characterCard(character) {
-    const box = card(character.name, `info-card-character character-${slug(character.name)}`);
+    const box = card(characterTitle(character), `info-card-character character-${slug(character.name)}`);
     const rows = [
         ["Starting money", peso(character.money)],
         ["Max energy", String(character.maxEnergy)],
