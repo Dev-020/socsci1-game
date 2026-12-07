@@ -2,9 +2,36 @@
 import { CHARACTERS, TOTAL_DISTANCE_KM, VERSION } from "./data.js";
 import { Game } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, peso, seedFromLink, entropySeed } from "./format.js";
+import { pickEpilogue } from "./chatter.js";
 let app;
 let game = null;
 let lastTurn = null;
+let startMoney = 0; // money at the start of the run, after the conditions
+let runLog = []; // every turn of this run, for the epilogue
+// Text from the line bank goes into HTML, so its few special characters are escaped.
+function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+// The story of how the run ended (#017), the same line the stage shows.
+function epilogueHtml(current) {
+    if (!current.outcome)
+        return "";
+    const { player } = current;
+    const text = pickEpilogue({
+        character: player.name,
+        seed: current.seed,
+        outcome: current.outcome,
+        conditions: current.conditions.map((picked) => picked.option.key),
+        energy: player.energy,
+        maxEnergy: player.maxEnergy,
+        money: player.money,
+        startMoney,
+        distanceLeft: current.distanceLeft,
+        totalDistance: TOTAL_DISTANCE_KM,
+        log: runLog,
+    });
+    return `<p class="epilogue"><em>${escapeHtml(text)}</em></p>`;
+}
 function bar(label, value, percent) {
     return `
     <div class="stat">
@@ -105,8 +132,9 @@ function renderOutcome(current) {
       <p>Not enough energy and money to reach the destination.</p>
       ${money}${energy}${distance}`;
     }
+    // The epilogue goes right under the heading.
     app.innerHTML = `
-    ${body}
+    ${body.replace("</h1>", `</h1>${epilogueHtml(current)}`)}
     <p class="muted">Seed: ${seed}</p>
     ${reportHtml()}
     ${conditionsHtml(current)}
@@ -130,13 +158,19 @@ export function startPlainUi(root) {
         if (character !== undefined) {
             const seed = seedFromLink() ?? entropySeed(performance.now());
             game = new Game(CHARACTERS[Number(character)], seed);
+            startMoney = game.player.money;
+            runLog = [];
             lastTurn = null;
         }
         else if (offer !== undefined && game) {
-            lastTurn = game.choose(game.offers[Number(offer)]);
+            const picked = game.offers[Number(offer)];
+            lastTurn = game.choose(picked);
+            if (lastTurn)
+                runLog.push({ ride: picked.option.key, event: lastTurn.event?.name });
         }
         else if (restart !== undefined) {
             game = null;
+            runLog = [];
             lastTurn = null;
         }
         render();

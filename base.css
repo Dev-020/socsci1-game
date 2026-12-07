@@ -26,6 +26,7 @@
   --color-surface-disabled: #c9c0d1;
   --color-surface-placeholder: rgba(255, 255, 255, 0.55);
   --color-surface-scrim: rgba(27, 27, 94, 0.45);
+  --color-surface-scrim-soft: rgba(27, 27, 94, 0.3); /* the epilogue's lighter darkening */
   --color-surface-code: #f0edf8;
   --color-surface-subtle: #fbf7ff;
   --color-surface-subtle-hover: #f5edff;
@@ -183,6 +184,7 @@
   --motion-duration-drive: 1.4s;
   --motion-delay-swipe-settle: 120ms;
   --motion-timeout-move: 2000ms;
+  --motion-duration-epilogue-char: 35ms; /* the epilogue types one character this often */
   --motion-delay-reel-hold: 0.2s; /* the condition cards stand still this long before rolling */
   --motion-duration-reel-spin-up: 0.8s; /* the reels ease up to full speed */
   --motion-duration-reel-spin: 3s; /* from the start of rolling until the leftmost reel starts to stop */

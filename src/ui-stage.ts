@@ -9,10 +9,10 @@ import type { Offer, PickedCondition, TurnReport } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, seedFromLink, entropySeed } from "./format.js";
 import { getCharacterTheme } from "./theme.js";
 import { Tutorial } from "./tutorial.js";
-import { pickLine } from "./chatter.js";
-import type { ChatterContext, Line } from "./chatter.js";
+import { pickEpilogue, pickLine } from "./chatter.js";
+import type { ChatterContext, Line, RunStep } from "./chatter.js";
 
-export type Screen = "title" | "select" | "conditions" | "turn" | "moving" | "result" | "ending";
+export type Screen = "title" | "select" | "conditions" | "turn" | "moving" | "result" | "epilogue" | "ending";
 
 const ENERGY_SEGMENTS = 10;
 
@@ -158,6 +158,8 @@ export function startStageUi(app: HTMLElement): void {
   let offeredAtChoice: string[] = []; // the rides on offer when the last ride was picked
   let pinnedBubble: HTMLElement | null = null; // a cut-off bubble kept open by a click or tap
   let tutorial: Tutorial | null = null; // the guide, while the tutorial run (?tutorial) is on
+  let runLog: RunStep[] = []; // every turn of this run, for the epilogue (the game doesn't keep it)
+  let typingTimer = 0; // the epilogue's typing, while it runs
 
   const stage = el("div", "stage");
   app.replaceChildren(stage);
@@ -298,6 +300,23 @@ export function startStageUi(app: HTMLElement): void {
     returnButton,
   );
 
+  // ----- epilogue (#017): the story of how the run ended, before the results -----
+  const epilogueLayer = el("div", "layer layer-epilogue");
+  const epilogueBox = el("div", "abs epilogue-box");
+  epilogueBox.tabIndex = 0; // Space or Enter on it shows the whole line at once
+  const epilogueText = el("p", "epilogue-text");
+  const epilogueTyped = el("span", "epilogue-typed");
+  const epilogueCursor = el("span", "epilogue-cursor", "▌");
+  // Screen readers read the whole line once, not letter by letter.
+  epilogueTyped.setAttribute("aria-hidden", "true");
+  epilogueCursor.setAttribute("aria-hidden", "true");
+  const epilogueFull = el("span", "visually-hidden");
+  epilogueText.append(epilogueFull, epilogueTyped, epilogueCursor);
+  const epilogueButton = el("button", "panel-btn epilogue-btn", "continue >>");
+  epilogueButton.dataset.epilogueContinue = "";
+  epilogueBox.append(epilogueText, epilogueButton);
+  epilogueLayer.append(el("div", "abs epilogue-scrim"), epilogueBox);
+
   // ----- ending -----
   const endingLayer = el("div", "layer layer-ending");
   const endingBox = el("div", "abs ending-box");
@@ -314,7 +333,7 @@ export function startStageUi(app: HTMLElement): void {
   endingBox.append(endingTitle, endingText, endingStats, endingActions);
   endingLayer.append(el("div", "abs ending-scrim"), endingBox);
 
-  stage.append(titleLayer, selectLayer, conditionsLayer, turnLayer, endingLayer, footnote);
+  stage.append(titleLayer, selectLayer, conditionsLayer, turnLayer, epilogueLayer, endingLayer, footnote);
 
   // ----- updating what is on screen -----
 
@@ -846,13 +865,72 @@ export function startStageUi(app: HTMLElement): void {
     footnote.textContent = `seed: ${seed}`;
   }
 
+  // ----- the epilogue's typing -----
+
+  function stopTyping(): void {
+    window.clearInterval(typingTimer);
+    typingTimer = 0;
+  }
+
+  // Shows the whole line at once (a click, Space or Enter while it types).
+  function finishTyping(): void {
+    stopTyping();
+    epilogueTyped.textContent = epilogueFull.textContent;
+    epilogueBox.classList.remove("is-typing");
+  }
+
+  function showEpilogue(current: Game): void {
+    const { player, outcome } = current;
+    if (!outcome) return;
+    epilogueBox.dataset.result = ENDINGS[outcome].css;
+    const text = pickEpilogue({
+      character: player.name,
+      seed: current.seed,
+      outcome,
+      conditions: current.conditions.map((picked) => picked.option.key),
+      energy: player.energy,
+      maxEnergy: player.maxEnergy,
+      money: player.money,
+      startMoney,
+      distanceLeft: current.distanceLeft,
+      totalDistance: TOTAL_DISTANCE_KM,
+      log: runLog,
+    });
+    epilogueFull.textContent = text;
+    epilogueTyped.textContent = "";
+    stopTyping();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishTyping();
+    } else {
+      epilogueBox.classList.add("is-typing");
+      const step = cssTimeMs("--motion-duration-epilogue-char");
+      let shown = 0;
+      typingTimer = window.setInterval(() => {
+        shown += 1;
+        epilogueTyped.textContent = text.slice(0, shown);
+        if (shown >= text.length) finishTyping();
+      }, step);
+    }
+    footnote.textContent = `seed: ${current.seed}`;
+    // Focus waits for the layer to show; the box takes Space and Enter.
+    requestAnimationFrame(() => epilogueBox.focus({ preventScroll: true }));
+  }
+
+  epilogueBox.addEventListener("keydown", (keyEvent) => {
+    if ((keyEvent.key === "Enter" || keyEvent.key === " ") && keyEvent.target === epilogueBox) {
+      keyEvent.preventDefault();
+      finishTyping();
+    }
+  });
+
   function render(): void {
     stage.dataset.screen = screen;
+    if (screen !== "epilogue") stopTyping();
     if (screen !== "turn" && screen !== "result") hideTip();
     collapseBubble(speech);
     collapseBubble(reaction);
-    // Nothing behind the ending box can be reached, and the life icons rest while the vehicle moves.
-    turnLayer.inert = screen === "ending";
+    // Nothing behind the epilogue or the ending box can be reached, and the life icons rest while the vehicle moves.
+    turnLayer.inert = screen === "epilogue" || screen === "ending";
     lifeRow.inert = screen === "moving";
     const metaTheme = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
     const syncThemeColor = (): void => {
@@ -896,6 +974,7 @@ export function startStageUi(app: HTMLElement): void {
       else if (screen === "turn") showTurn(game);
       else if (screen === "moving") showMoving();
       else if (screen === "result") showResult(game);
+      else if (screen === "epilogue") showEpilogue(game);
       else showEnding(game);
     }
     tutorial?.update({ screen, game, lastTurn });
@@ -938,6 +1017,11 @@ export function startStageUi(app: HTMLElement): void {
       revealAll();
       return;
     }
+    // A click while the epilogue types shows the whole line; continue >> still goes on.
+    if (screen === "epilogue" && typingTimer && !(clickEvent.target as HTMLElement).closest(".epilogue-btn")) {
+      finishTyping();
+      return;
+    }
     const button = (clickEvent.target as HTMLElement).closest("button");
     if (!button || screen === "moving") return; // no clicks while the vehicle moves
 
@@ -956,6 +1040,7 @@ export function startStageUi(app: HTMLElement): void {
         ? new Game(picked, TUTORIAL.seed, TUTORIAL)
         : new Game(picked, seedFromLink() ?? entropySeed(performance.now()));
       startMoney = game.player.money; // after the starting conditions
+      runLog = [];
       lastTurn = null;
       chosen = null;
       screen = "conditions";
@@ -971,11 +1056,16 @@ export function startStageUi(app: HTMLElement): void {
       chosen = picked;
       lastTurn = report;
       offeredAtChoice = offeredNow;
+      runLog.push({ ride: picked.option.key, event: report.event?.name });
       screen = "moving";
     } else if (button.dataset.continue !== undefined && game && screen === "result") {
-      screen = game.outcome ? "ending" : "turn";
+      // The tutorial skips the epilogue: it teaches the basics and leaves the story for real runs.
+      screen = !game.outcome ? "turn" : tutorial ? "ending" : "epilogue";
+    } else if (button.dataset.epilogueContinue !== undefined && game && screen === "epilogue") {
+      screen = "ending";
     } else if (button.dataset.return !== undefined && game && screen === "result") {
       if (!game.undo()) return;
+      runLog.pop();
       lastTurn = null;
       chosen = null;
       screen = "turn";
@@ -983,6 +1073,7 @@ export function startStageUi(app: HTMLElement): void {
       // Leaving the tutorial's ending starts a normal run, or goes back to the title.
       endTutorial();
       game = null;
+      runLog = [];
       lastTurn = null;
       chosen = null;
       screen = restart !== undefined ? "select" : "title";

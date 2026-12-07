@@ -242,6 +242,8 @@ button:focus-visible {
 .stage[data-screen="turn"] .layer-turn,
 .stage[data-screen="moving"] .layer-turn,
 .stage[data-screen="result"] .layer-turn,
+.stage[data-screen="epilogue"] .layer-turn,
+.stage[data-screen="epilogue"] .layer-epilogue,
 .stage[data-screen="ending"] .layer-turn,
 .stage[data-screen="ending"] .layer-ending {
   display: block;
@@ -1019,8 +1021,89 @@ button:focus-visible {
 }
 
 .stage[data-screen="result"] .speech,
-.stage[data-screen="moving"] .speech {
+.stage[data-screen="moving"] .speech,
+.stage[data-screen="epilogue"] .speech {
   display: none;
+}
+
+/* ---------- epilogue (#017): the story of how the run ended ---------- */
+
+.epilogue-scrim {
+  left: var(--layout-screen-x);
+  top: var(--layout-screen-y);
+  width: var(--layout-screen-w);
+  height: var(--layout-screen-h);
+  border-radius: var(--radius-stage-34);
+  background: var(--color-surface-scrim-soft);
+}
+
+.epilogue-box {
+  left: calc(300 * var(--px));
+  top: calc(230 * var(--px));
+  width: calc(1320 * var(--px));
+  min-height: calc(330 * var(--px));
+  border: var(--border-width-stage-7) solid var(--color-accent-primary);
+  border-radius: var(--radius-stage-34);
+  background: var(--color-surface-card);
+  color: var(--color-ink-primary);
+  padding: var(--space-stage-34) var(--space-stage-40);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stage-18);
+}
+
+.epilogue-box[data-result="win"] {
+  border-color: var(--color-status-win);
+}
+
+.epilogue-box[data-result="lose"] {
+  border-color: var(--color-status-danger);
+}
+
+.epilogue-box:focus-visible {
+  outline: var(--border-width-stage-4) solid var(--color-ink-primary);
+  outline-offset: var(--space-stage-6);
+}
+
+.epilogue-text {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-stage-52);
+  line-height: var(--font-line-height-snug);
+  text-align: left;
+}
+
+/* the block cursor shows only while the line types */
+.epilogue-cursor {
+  display: none;
+  color: var(--color-accent-primary);
+}
+
+.epilogue-box.is-typing .epilogue-cursor {
+  display: inline;
+  animation: blink var(--motion-duration-slow) steps(1) infinite;
+}
+
+/* continue >> sits at the box's bottom right, in the panel buttons' look */
+.epilogue-btn {
+  display: block;
+  align-self: flex-end;
+}
+
+/* the panel buttons' light hover doesn't show on the white box */
+.epilogue-btn:hover,
+.epilogue-btn:focus-visible {
+  background: var(--color-surface-panel-hover);
+}
+
+/* in the page for screen readers, not on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- motion ---------- */
@@ -1059,6 +1142,7 @@ button:focus-visible {
 
 .stage[data-screen="moving"] .options,
 .stage[data-screen="result"] .options,
+.stage[data-screen="epilogue"] .options,
 .stage[data-screen="ending"] .options {
   display: none;
 }
@@ -1508,8 +1592,15 @@ button:focus-visible {
 
 .stage[data-screen="result"] .result-box:not([hidden]),
 .stage[data-screen="result"] .reaction:not([hidden]),
+.epilogue-box,
 .ending-box {
   animation: pop var(--motion-duration-normal);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* ---------- phone held upright: a swipe row that loops ---------- */
