@@ -176,17 +176,18 @@ function profileCard(lore) {
     }
     const { profile } = lore;
     const or = (value) => value || COMING_SOON;
-    box.append(stats([
+    // Dashed lines split the fields into groups, like the condition options in Game Data.
+    const group = (...parts) => {
+        const part = el("div", "profile-group");
+        part.append(...parts);
+        return part;
+    };
+    box.append(group(stats([
         ["Age", or(profile.age)],
         ["School or work", or(profile.occupation)],
         ["Home", or(profile.home)],
         ["Daily route", or(profile.route)],
-    ]));
-    box.append(heading("What they carry"), bullets(profile.carries));
-    box.append(heading("A typical day"), ...paragraphs(profile.typicalDay));
-    box.append(heading("Likes"), bullets(profile.likes));
-    box.append(heading("Dislikes"), bullets(profile.dislikes));
-    box.append(heading("Worries"), bullets(profile.worries));
+    ])), group(heading("What they carry"), bullets(profile.carries)), group(heading("A typical day"), ...paragraphs(profile.typicalDay)), group(heading("Likes"), bullets(profile.likes), heading("Dislikes"), bullets(profile.dislikes)), group(heading("Worries"), bullets(profile.worries)));
     return box;
 }
 function sourcesCard(lore) {

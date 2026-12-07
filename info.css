@@ -456,8 +456,18 @@ body {
   line-height: var(--font-line-height-body);
 }
 
-.profile .stats {
-  margin-bottom: var(--space-page-12);
+.profile-group {
+  padding: var(--space-page-10) 0;
+  border-top: var(--border-width-page-2) dashed var(--color-border-subtle);
+}
+
+.profile-group:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.profile-group > :last-child {
+  margin-bottom: 0;
 }
 
 .card-link {

@@ -212,19 +212,26 @@ function profileCard(lore: CharacterLore | undefined): HTMLElement {
   }
   const { profile } = lore;
   const or = (value: string): string => value || COMING_SOON;
+  // Dashed lines split the fields into groups, like the condition options in Game Data.
+  const group = (...parts: HTMLElement[]): HTMLElement => {
+    const part = el("div", "profile-group");
+    part.append(...parts);
+    return part;
+  };
   box.append(
-    stats([
-      ["Age", or(profile.age)],
-      ["School or work", or(profile.occupation)],
-      ["Home", or(profile.home)],
-      ["Daily route", or(profile.route)],
-    ]),
+    group(
+      stats([
+        ["Age", or(profile.age)],
+        ["School or work", or(profile.occupation)],
+        ["Home", or(profile.home)],
+        ["Daily route", or(profile.route)],
+      ]),
+    ),
+    group(heading("What they carry"), bullets(profile.carries)),
+    group(heading("A typical day"), ...paragraphs(profile.typicalDay)),
+    group(heading("Likes"), bullets(profile.likes), heading("Dislikes"), bullets(profile.dislikes)),
+    group(heading("Worries"), bullets(profile.worries)),
   );
-  box.append(heading("What they carry"), bullets(profile.carries));
-  box.append(heading("A typical day"), ...paragraphs(profile.typicalDay));
-  box.append(heading("Likes"), bullets(profile.likes));
-  box.append(heading("Dislikes"), bullets(profile.dislikes));
-  box.append(heading("Worries"), bullets(profile.worries));
   return box;
 }
 
