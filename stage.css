@@ -688,21 +688,81 @@ button:focus-visible {
   text-decoration: line-through;
 }
 
-.speech {
-  left: calc(1290 * var(--px));
-  top: calc(640 * var(--px));
-  width: calc(390 * var(--px));
-  height: var(--space-stage-160);
+/* What the commuter says (#010). Both bubbles share this shell. The thought
+   bubble opens downward into the panel; the reaction strip opens upward. */
+.chatter {
   border: var(--border-width-stage-7) solid var(--color-accent-primary);
   border-radius: var(--radius-stage-34);
   background: var(--color-surface-card);
   color: var(--color-accent-primary);
+  display: flex;
+  align-items: center;
+}
+
+.chatter-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+
+.chatter.is-clamped {
+  cursor: help;
+}
+
+.chatter.is-expanded {
+  z-index: 6;
+}
+
+.chatter.is-expanded .chatter-text {
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+
+/* Sourced lines: a small link pill on the bubble's top border. */
+.chatter-source {
+  position: absolute;
+  top: 0;
+  right: var(--space-stage-24);
+  transform: translateY(-50%);
+  padding: var(--space-stage-2) var(--space-stage-12);
+  border: var(--border-width-stage-4) solid var(--color-accent-primary);
+  border-radius: var(--radius-stage-16);
+  background: var(--color-surface-card);
+  color: var(--color-accent-primary);
+  font-size: var(--font-size-stage-30);
+  line-height: var(--font-line-height-tight);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chatter.has-source {
+  padding-top: var(--space-stage-18); /* clears the link pill when the bubble opens */
+}
+
+.chatter-source:hover,
+.chatter-source:focus-visible {
+  text-decoration: underline;
+}
+
+.speech {
+  left: calc(1290 * var(--px));
+  top: calc(640 * var(--px)); /* anchored at the top: an opened line grows down into the panel */
+  width: calc(390 * var(--px));
+  min-height: var(--space-stage-160);
   font-size: var(--font-size-stage-48);
   line-height: var(--font-line-height-snug);
-  display: grid;
-  place-items: center;
+  justify-content: center;
   text-align: center;
   padding: var(--space-stage-10) var(--space-stage-20);
+}
+
+.speech.is-small {
+  font-size: var(--font-size-stage-40);
 }
 
 /* ---------- bottom panel ---------- */
@@ -891,6 +951,7 @@ button:focus-visible {
 }
 
 .cond-tip {
+  z-index: 7; /* above an open commuter bubble (.chatter.is-expanded) */
   left: var(--layout-panel-col-x);
   bottom: calc(495 * var(--px)); /* just above the panel */
   width: calc(620 * var(--px));
@@ -1032,12 +1093,12 @@ button:focus-visible {
 .result-box {
   display: none;
   top: calc(280 * var(--px));
-  height: calc(300 * var(--px));
+  height: calc(215 * var(--px)); /* leaves room for the reaction strip below */
   border: var(--border-width-stage-7) solid var(--color-accent-primary);
   border-radius: var(--radius-stage-34);
   background: var(--color-surface-card);
   color: var(--color-accent-primary);
-  padding: var(--space-stage-14) var(--space-stage-24);
+  padding: var(--space-stage-8) var(--space-stage-24);
 }
 
 .stage[data-screen="result"] .result-box:not([hidden]) {
@@ -1055,13 +1116,10 @@ button:focus-visible {
   width: calc(350 * var(--px));
 }
 
-.result-move.with-event .result-line {
-  font-size: var(--font-size-stage-46);
-}
-
 .result-event {
   left: calc(620 * var(--px));
   width: calc(840 * var(--px));
+  padding-block: var(--space-stage-4);
   display: none;
 }
 
@@ -1072,23 +1130,23 @@ button:focus-visible {
 }
 
 .result-title {
-  margin: 0 0 var(--space-stage-8);
-  font-size: var(--font-size-stage-62);
+  margin: 0 0 var(--space-stage-6);
+  font-size: var(--font-size-stage-50);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-tight);
   text-transform: lowercase;
 }
 
 .result-event .result-title {
-  margin-bottom: var(--space-stage-6);
-  font-size: var(--font-size-stage-42);
+  margin-bottom: var(--space-stage-4);
+  font-size: var(--font-size-stage-38);
   line-height: var(--font-line-height-tight);
 }
 
 .result-line {
   margin: 0;
-  font-size: var(--font-size-stage-52);
-  line-height: var(--font-line-height-snug);
+  font-size: var(--font-size-stage-42);
+  line-height: var(--font-line-height-tight);
   color: var(--color-ink-primary);
 }
 
@@ -1106,8 +1164,8 @@ button:focus-visible {
 }
 
 .event-desc {
-  margin: 0 0 var(--space-stage-6);
-  font-size: var(--font-size-stage-38);
+  margin: 0 0 var(--space-stage-4);
+  font-size: var(--font-size-stage-30);
   line-height: var(--font-line-height-tight);
   color: var(--color-ink-primary);
   text-transform: lowercase;
@@ -1115,10 +1173,55 @@ button:focus-visible {
 
 .event-effects {
   margin: 0;
-  font-size: var(--font-size-stage-38);
+  font-size: var(--font-size-stage-34);
   line-height: var(--font-line-height-tight);
   color: var(--color-console-frame-dark);
   text-transform: lowercase;
+}
+
+/* The commuter's reaction to the turn, under the result boxes, its tail
+   pointing down at the portrait. It sits on the panel's top edge. */
+.reaction {
+  left: var(--layout-turn-content-x);
+  bottom: calc(465 * var(--px));
+  width: max-content; /* as long as the line, up to the full strip */
+  min-width: calc(300 * var(--px)); /* room for the tail and the learn more tag */
+  max-width: calc(1220 * var(--px));
+  min-height: calc(106 * var(--px));
+  padding: var(--space-stage-6) var(--space-stage-24);
+  font-size: var(--font-size-stage-40);
+  line-height: var(--font-line-height-tight);
+  display: none;
+}
+
+.stage[data-screen="result"] .reaction:not([hidden]) {
+  display: flex;
+}
+
+.reaction.is-small {
+  font-size: var(--font-size-stage-34);
+}
+
+/* The tail: an outline triangle, then a card-coloured one that also opens the border above it. */
+.reaction::before,
+.reaction::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  border-style: solid;
+  border-color: var(--color-accent-primary) transparent transparent;
+}
+
+.reaction::before {
+  left: calc(118 * var(--px));
+  border-width: calc(34 * var(--px)) calc(24 * var(--px)) 0;
+}
+
+.reaction::after {
+  left: calc(129 * var(--px));
+  margin-top: calc(-8 * var(--px));
+  border-width: calc(28 * var(--px)) calc(13 * var(--px)) 0;
+  border-top-color: var(--color-surface-card);
 }
 
 /* ---------- ending ---------- */
@@ -1179,6 +1282,7 @@ button:focus-visible {
 
 .ending-stats .result-line {
   font-size: var(--font-size-stage-50);
+  line-height: var(--font-line-height-snug);
 }
 
 /* one button, or two side by side in the tutorial */
@@ -1403,6 +1507,7 @@ button:focus-visible {
 }
 
 .stage[data-screen="result"] .result-box:not([hidden]),
+.stage[data-screen="result"] .reaction:not([hidden]),
 .ending-box {
   animation: pop var(--motion-duration-normal);
 }

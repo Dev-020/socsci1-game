@@ -1,23 +1,23 @@
 ---
 type: codemap
-audit-id: 2026-12-06-cb9513e
-commit: cb9513e
-record: "local only (docs/audits/2026-12-06-cb9513e/), not published"
-date: 2026-12-06
+audit-id: 2026-12-07-9647696
+commit: 9647696
+record: "local only (docs/audits/2026-12-07-9647696/), not published"
+date: 2026-12-07
 depth: file
-built-by: "Claude Code (Opus 5.5) subagent, scoped re-audit"
+built-by: "Claude Code (Opus 5.5) subagent, full re-audit"
 ---
 
 # socsci1-game codemap
 
-Built from audit `2026-12-06-cb9513e` at commit `cb9513e`. To check freshness:
-`git diff --name-only cb9513e..HEAD`
+Built from audit `2026-12-07-9647696` at commit `9647696`. To check freshness:
+`git diff --name-only 9647696..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## L0 System
 
-**socsci1-game**: Metro Manila commuting game web app (HTML/CSS/TypeScript) with a guided tutorial run, a Game Information page, a changelog page and an archived Python CLI prototype. Entry: `index.html:1` (also `info.html:1`, `changelog.html:1`, `python/main.py:19`).
+**socsci1-game**: Metro Manila commuting game web app (HTML/CSS/TypeScript) with a guided tutorial run, the commuter's thoughts and reactions, a Game Information page, a changelog page and an archived Python CLI prototype. Entry: `index.html:1` (also `info.html:1`, `changelog.html:1`, `python/main.py:19`).
 
 ```mermaid
 flowchart TD
@@ -37,6 +37,7 @@ flowchart TD
   X6["X6 GitHub URLs"]
   X7["X7 Python stdlib"]
   X8["X8 Browser HTML elements"]
+  X9["X9 Source pages for fact lines"]
 
   changelog-page -->|reads| X1
   shared-styles -->|reads| X2
@@ -51,18 +52,20 @@ flowchart TD
   changelog-page -->|uses| X6
   python-prototype -->|imports| X7
   game-ui -->|renders| X8
+  game-ui -->|uses| X9
 ```
 
 | Outside | Kind | Used by | Type | Evidence | Confidence |
 |---|---|---|---|---|---|
 | `X1` CHANGELOG.md | file | `changelog-page` | `reads` | `src/changelog.ts:246` | CONFIRMED |
 | `X2` fonts/PressStart2P-Regular.ttf & fonts/VT323-Regular.ttf | file | `shared-styles` | `reads` | `base.css:3-13` | CONFIRMED |
-| `X3` assets/**/*.png (art in one folder per kind; the repo has 28 files: 19 condition icons, 3 characters and 6 rides; scenes, events and the Bus ride still show placeholders) | file | `game-ui` | `reads` | `src/ui-stage.ts:95` | CONFIRMED |
+| `X3` assets/**/*.png (art in one folder per kind; the repo has 28 files: 19 condition icons, 3 characters and 6 rides; scenes, events and the Bus ride still show placeholders) | file | `game-ui` | `reads` | `src/ui-stage.ts:96` | CONFIRMED |
 | `X4` tsconfig.json (TypeScript ES2020 build to js/) | config | `engine`, `game-ui`, `changelog-page`, `info-page` | `uses` | `tsconfig.json:8-9` | CONFIRMED |
 | `X5` Browser DOM, Fetch, URLSearchParams, History, ResizeObserver, performance.now APIs | tool | `game-ui`, `changelog-page`, `info-page` | `calls` | `src/ui.ts:6-7` | CONFIRMED |
 | `X6` GitHub compare/tree URLs (github.com/Dev-020/socsci1-game) | service | `changelog-page` | `uses` | `src/changelog.ts:144-159` | CONFIRMED |
 | `X7` Python standard library (os, sys, copy, random, math, dataclasses, typing) | library | `python-prototype` | `imports` | `python/main.py:6` | CONFIRMED |
-| `X8` Browser HTML elements (button, a, h1-h3, p, …) | tool | `game-ui` | `renders` | `src/ui-stage.ts:754` | CONFIRMED |
+| `X8` Browser HTML elements (button, a, h1-h3, p, …) | tool | `game-ui` | `renders` | `src/ui-stage.ts:869` | CONFIRMED |
+| `X9` Real-world source pages for the commuter's fact lines (Senate legislative library, NCDA, Wikipedia, news sites, a government accessibility guide); shown as learn more links, never fetched | service | `game-ui` | `uses` | `src/chatter.ts:61-75` | CONFIRMED |
 
 ## L1 Subsystems
 
@@ -96,7 +99,7 @@ flowchart TD
 
 | Layer | Unit | Purpose | Marks |
 |---|---|---|---|
-| Pages & Presentation (rank 1) | `game-ui` | Main game page, UI router, stage and plain screen controllers (including the starting-conditions screen, the title-screen link to the Game Information page and the tutorial run), the tutorial guide, screen text and seed helpers, theme contracts, and game styles | ★ 2/2, ⟳ Y1, ⧉ B1 |
+| Pages & Presentation (rank 1) | `game-ui` | Main game page, UI router, stage and plain screen controllers (including the starting-conditions screen, the title-screen link to the Game Information page and the tutorial run), the tutorial guide, the commuter's line bank and picker, screen text and seed helpers, theme contracts, and game styles | ★ 2/2, ⟳ Y1, ⧉ B1 |
 | Pages & Presentation (rank 1) | `info-page` | Standalone Game Information page: menu, game data and lore screens listing every character, ride (Bus hidden), random event and starting condition with its stats, read from the game data, plus character lore | ★ 0/3, ⧉ B1 |
 | Pages & Presentation (rank 1) | `changelog-page` | Standalone changelog page that fetches and renders CHANGELOG.md | ★ 0/1, ⧉ B1 |
 | Pages & Presentation (rank 1) | `shared-styles` | Shared @font-face rules and design tokens loaded by every page | ★ 3/1, ⟳ Y1, ⧉ B1 |
@@ -120,7 +123,15 @@ flowchart TD
 | `B1` | deployable | Static Web App (GitHub Pages / local HTTP server) | `game-ui`, `info-page`, `changelog-page`, `engine`, `shared-styles` | `index.html:1, info.html:1, changelog.html:1, tsconfig.json:8-9` |
 | `B2` | process | Archived Python CLI Prototype | `python-prototype` | `python/main.py:19-20` |
 
-**Cycles:** `Y1` (subsystem) `game-ui` ↔ `shared-styles`; `Y2` (file) `base.css` ↔ `stage.css`. Both come from the same two relations: `stage.css` uses `base.css` tokens (`stage.css:38`), and the `.stage` token block in `base.css` is built on `--px`, which only `stage.css` defines (`base.css:206-208`, `stage.css:57`). `Y3` (file) `src/ui-stage.ts` ↔ `src/tutorial.ts`, inside `game-ui`: the stage imports the tutorial guide (`src/ui-stage.ts:11`), and the guide imports the stage's `Screen` type back (`src/tutorial.ts:10`). That import is type only and is erased from the compiled `js/`, so it creates no cycle at run time.
+**Cycles:**
+
+- `Y1` (subsystem): `game-ui` ↔ `shared-styles`.
+- `Y2` (file): `base.css` ↔ `stage.css`.
+- `Y3` (file): `src/ui-stage.ts` ↔ `src/tutorial.ts`, inside `game-ui`.
+
+`Y1` and `Y2` come from the same two relations. `stage.css` uses `base.css` tokens (`stage.css:38`), and the `.stage` token block in `base.css` is built on `--px`, which only `stage.css` defines (`base.css:206-208`, `stage.css:57`).
+
+In `Y3`, the stage imports the tutorial guide (`src/ui-stage.ts:11`), and the guide imports the stage's `Screen` type back (`src/tutorial.ts:10`). That import is type only, and it is erased from the compiled `js/`, so it makes no cycle at run time.
 
 ## L2 Modules
 
@@ -134,12 +145,13 @@ No module units in the record.
 | `src/game.ts` | `engine` | Display-free Game engine class, Taylor-series seededRoll, fare math, energyDrain with condition percentages and flat changes, the starting-condition pick (one seeded roll, purpose 1, over every combination of options), rides removed for the run, offer filtering, the 3-of-the-available offer draw (one seeded roll, purpose 7, over every set of 3; Walk added last when none is affordable), 1-turn undo, and an optional tutorial script that sets the conditions and, for the turns it covers, the rides shown (with fixed km) and the events in place of the rolls | ★ 4/1 |
 | `index.html` | `game-ui` | Root HTML document hosting #app and loading base.css, stage.css, and compiled js/ui.js | ★ 0/3 |
 | `src/ui.ts` | `game-ui` | Game page entry router switching between stage UI and ?ui=plain wireframe UI; sets the theme-color meta from the backdrop token | ★ 1/4 |
-| `src/ui-stage.ts` | `game-ui` | Arcade cabinet stage controller managing 7 in-page screens (including the starting-conditions reel reveal, a title-screen game info link to info.html and a tutorial button), animations, swipe loop, the life row with its condition tooltip, theme binding, and the tutorial run (`?tutorial`: starts and ends the guide, plays `TUTORIAL`, tells the guide about every render, and gives the ending a back to title button) | ★ 2/7, ⟳ Y3 |
+| `src/ui-stage.ts` | `game-ui` | Arcade cabinet stage controller managing 7 in-page screens (including the starting-conditions reel reveal, a title-screen game info link to info.html and a tutorial button), animations, swipe loop, the life row with its condition tooltip, the commuter's thought bubble (turn screen) and reaction strip (result screen) with lines from `src/chatter.ts` that cut to two rows and open on hover, focus or tap, theme binding, and the tutorial run (`?tutorial`: starts and ends the guide, plays `TUTORIAL`, tells the guide about every render, and gives the ending a back to title button) | ★ 2/8, ⟳ Y3 |
+| `src/chatter.ts` | `game-ui` | What the commuter says, display only. The line bank (`CHATTER`) holds line groups for each character, for turn-screen thoughts and result-screen reactions. A group can be tied to a ride on offer, the ride taken, starting conditions, a low meter, a turn or an event, and some have a real-world source link. The line picker (`pickLine`) narrows reactions to the most specific level that fits, then picks one line by an FNV-1a hash of seed, turn and bubble, never the game's rolls. Turn 1's thought, and any bubble with no fitting line, says the default line | |
 | `src/tutorial.ts` | `game-ui` | Tutorial guide over the real stage screens, display only: 20 steps (explain then next, or wait for the player to press the highlighted thing) with their wording, a see-through guide bubble that places itself clear of the highlights and collapses to a tab, highlight rings, a dim layer on explanation steps, faded locked cards, a click lock that lets through only what each step allows, and skip tutorial; the scripted run itself is `TUTORIAL` in src/data.ts | ★ 1/5, ⟳ Y3 |
 | `src/ui-plain.ts` | `game-ui` | Minimal wireframe UI controller for ?ui=plain rules testing, including a starting-conditions list and a Game info link | ★ 1/3 |
 | `src/format.ts` | `game-ui` | URL seed parsing, entropySeed generator, peso/signed formatters, event effect formatter, and starting-condition text helpers (effects text, [work] wording, category names) | ★ 4/1 |
 | `src/theme.ts` | `game-ui` | CharacterTheme contracts (meter styles, optional badge), DEFAULT_THEME, and per-character theme lookup; colours live in CSS, not here | |
-| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the title-screen tutorial button and game info link (.tutorial-btn, .info-btn), the ending buttons row, animations, the conditions screen reels, the life row and its tooltip, stage scroll areas, portrait swipe carousel, pixel-art rendering for the character and ride art (.card-art, .portrait and .vehicle images keep hard edges when scaled; a ride drops its frame and sky box once its art loads), the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]), and the tutorial guide (.tut-* dim layer, rings, bubble and tab, placed over the whole window and sized from --tut-font) | ★ 4/1, ⟳ Y2 |
+| `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the title-screen tutorial button and game info link (.tutorial-btn, .info-btn), the ending buttons row, animations, the conditions screen reels, the life row and its tooltip, the commuter's bubbles (a .chatter shell shared by the .speech thought bubble and the .reaction strip with its tail, the two-row cut and open state, and the .chatter-source learn more tag), shorter result boxes that leave room for the reaction strip, stage scroll areas, portrait swipe carousel, pixel-art rendering for the character and ride art (.card-art, .portrait and .vehicle images keep hard edges when scaled; a ride drops its frame and sky box once its art loads), the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on [data-character]), and the tutorial guide (.tut-* dim layer, rings, bubble and tab, placed over the whole window and sized from --tut-font) | ★ 4/1, ⟳ Y2 |
 | `style.css` | `game-ui` | Minimal light/dark stylesheet for ?ui=plain mode | |
 | `base.css` | `shared-styles` | Shared @font-face declarations, :root design tokens (colour including the Worker and PWD theme colours, type, spacing, borders, breakpoints, motion including the reel timings, the Game Information card band and effect-tag colours, the tutorial guide colours, fade and pulse) and .stage-scoped --px tokens | ★ 9/1, ⟳ Y2 |
 | `changelog.html` | `changelog-page` | Standalone scrolling changelog HTML document loading base.css, changelog.css, and compiled js/changelog.js | ★ 0/3 |
@@ -166,9 +178,10 @@ No module units in the record.
 | `src/ui-stage.ts` | `src/game.ts` | `imports` | 1 | `src/ui-stage.ts:7` | CONFIRMED | |
 | `src/ui-stage.ts` | `src/format.ts` | `imports` | 1 | `src/ui-stage.ts:9` | CONFIRMED | |
 | `src/ui-stage.ts` | `src/theme.ts` | `imports` | 1 | `src/ui-stage.ts:10` | CONFIRMED | |
-| `src/ui-stage.ts` | `base.css` | `reads` | 1 | `src/ui-stage.ts:39` | CONFIRMED | |
-| `src/ui-stage.ts` | `stage.css` | `reads`, `configures` | 2 | `src/ui-stage.ts:327` | CONFIRMED | |
-| `src/ui-stage.ts` | `src/tutorial.ts` | `imports` | 1 | `src/ui-stage.ts:11` | CONFIRMED | ⟳ Y3 |
+| `src/ui-stage.ts` | `base.css` | `reads` | 1 | `src/ui-stage.ts:40` | CONFIRMED | |
+| `src/ui-stage.ts` | `stage.css` | `reads`, `configures` | 2 | `src/ui-stage.ts:333` | CONFIRMED | |
+| `src/ui-stage.ts` | `src/tutorial.ts` | `imports`, `renders` | 3 | `src/ui-stage.ts:11` | CONFIRMED | ⟳ Y3 |
+| `src/ui-stage.ts` | `src/chatter.ts` | `imports`, `calls` | 3 | `src/ui-stage.ts:12` | CONFIRMED | |
 | `src/tutorial.ts` | `src/data.ts` | `imports` | 1 | `src/tutorial.ts:6-7` | CONFIRMED | |
 | `src/tutorial.ts` | `src/game.ts` | `imports` | 1 | `src/tutorial.ts:8` | CONFIRMED | |
 | `src/tutorial.ts` | `src/format.ts` | `imports` | 1 | `src/tutorial.ts:9` | CONFIRMED | |
@@ -199,14 +212,24 @@ No module units in the record.
 
 ## L4 Symbols
 
-Omitted: the map's depth is `file`. The record also holds 85 UI `symbol` units; [COMPONENTS.md](COMPONENTS.md) lists the UI components they make up.
+Omitted: the map's depth is `file`. The record also holds 89 `symbol` units (UI components, the tutorial's steps and guide, and the commuter's line bank and picker); [COMPONENTS.md](COMPONENTS.md) lists the UI components they make up.
 
 ## Not shown
 
-- **G1 (`js/`):** Compiled ES module output emitted by `tsc` from `src/`. It is left out so the `src/` units aren't listed twice; `index.html:13`, `changelog.html:26` and `info.html:82` map directly to `src/ui.ts`, `src/changelog.ts` and `src/info.ts`; `js/ui-stage.js` imports `js/tutorial.js` the same way. The type-only imports from `src/tutorial.ts` to `src/game.ts` and `src/ui-stage.ts` are erased there.
-- **G2 (page hyperlinks):** The HTML `<a href>` links between the game and the changelog (`src/ui-stage.ts:754-755`, `src/ui-plain.ts:66`, `changelog.html:14`) and between the game and the Game Information page (`src/ui-stage.ts:179-180`, `src/ui-plain.ts:65`, `info.html:14`) are page navigation, not imports or calls. They are left out of the dependency edges, so the cycle checks show only module and style coupling.
+- **G1 (`js/`):** Compiled ES module output emitted by `tsc` from `src/`. It is left out so the `src/` units aren't listed twice. `index.html:13`, `changelog.html:26` and `info.html:82` map directly to `src/ui.ts`, `src/changelog.ts` and `src/info.ts`, and `js/ui-stage.js` imports `js/tutorial.js` and `js/chatter.js` the same way. The type-only imports (from `src/tutorial.ts` to `src/game.ts` and `src/ui-stage.ts`, and the `ChatterContext` and `Line` types `src/ui-stage.ts` takes from `src/chatter.ts`) are erased there.
+- **G2 (page hyperlinks):** These HTML `<a href>` links are page navigation, not imports or calls:
+  - between the game and the changelog (`src/ui-stage.ts:869-870`, `src/ui-plain.ts:66`, `changelog.html:14`);
+  - between the game and the Game Information page (`src/ui-stage.ts:182-183`, `src/ui-plain.ts:65`, `info.html:14`).
+
+  They are left out of the dependency edges, so the cycle checks show only module and style coupling. The commuter's learn more links go to outside pages (`X9`).
 - **G3 (`module level`):** `src/` and `python/` are flat, with no `module` units, so central units and cycles were counted at `subsystem` and `file` level only.
-- **G4 (UI lens):** The UI lens (component status, raw style values, UI findings) wasn't re-run in this audit. Its latest results are from `a161d07`, before the conditions screen, the life row, the game info link, the Game Information page, the tutorial button, the ending buttons row and the tutorial guide were added, so those components have no UI lens result yet.
-- **G5 (`assets/`):** The repository has 28 art files: 19 condition icons in `assets/conditions/<category>/` (one for each starting-condition option, at the paths `src/ui-stage.ts:95` builds), 3 characters in `assets/characters/` (Student, Worker and PWD, at the paths `src/ui-stage.ts:90` builds) and 6 rides in `assets/transport/` (Jeepney, Train, Motorcycle, Car, Walk and Tricycle, at the paths `src/ui-stage.ts:167,674` build). The scene and event art that `src/ui-stage.ts` also asks for (`:163`, `:656`, `:706`) and the Bus ride's art are not in the repository yet, so those boxes show placeholder labels. `X3` stands for the whole folder; no relation is drawn to single images.
-- **G6 (class-name and data-attribute coupling):** The TypeScript files set class names and `data-*` attributes (for example `src/ui-stage.ts:768-771`, `src/info.ts:50,132`) that the stylesheets select on, and `src/tutorial.ts` finds its highlight targets by the class names and `data-*` attributes `src/ui-stage.ts` sets (`src/tutorial.ts:91-268`). Only custom-property references and imports are recorded as relations, so the fan-in of `stage.css`, `style.css`, `changelog.css` and `info.css` is understated, and so is how closely `src/tutorial.ts` follows the stage's markup.
+- **G4 (UI lens):** The UI lens (component status, raw style values, UI findings) wasn't re-run in this audit. Its latest results are from `a161d07`, before these components were added, so none of them has a UI lens result yet: the conditions screen, the life row, the game info link, the Game Information page, the tutorial button, the ending buttons row, the tutorial guide, the thought bubble's new behaviour and the reaction strip.
+- **G5 (`assets/`):** The repository has 28 art files:
+  - 19 condition icons in `assets/conditions/<category>/`, one for each starting-condition option, at the paths `src/ui-stage.ts:96` builds;
+  - 3 characters in `assets/characters/` (Student, Worker and PWD), at the paths `src/ui-stage.ts:91` builds;
+  - 6 rides in `assets/transport/` (Jeepney, Train, Motorcycle, Car, Walk and Tricycle), at the paths `src/ui-stage.ts:170,782` build.
+
+  `src/ui-stage.ts` also asks for scene and event art (`:166`, `:762`, `:815`), and for the Bus ride's art. These aren't in the repository yet, so those boxes show placeholder labels. `X3` stands for the whole folder; no relation is drawn to single images.
+- **G6 (class-name and data-attribute coupling):** Only custom-property references and imports are recorded as relations. But the TypeScript files also set class names and `data-*` attributes that the stylesheets select on (for example `src/ui-stage.ts:883-886`, `src/info.ts:50,132`). `src/tutorial.ts` also finds its highlight targets by the class names and `data-*` attributes that `src/ui-stage.ts` sets (`src/tutorial.ts:91-268`). So the fan-in of `stage.css`, `style.css`, `changelog.css` and `info.css` is understated, and so is how closely `src/tutorial.ts` follows the stage's markup.
+- **G7 (`src/chatter.ts` keys):** The line bank names rides, starting-condition options, events and characters as plain strings (`src/chatter.ts:80-337`), not by import from `src/data.ts`. So no edge is drawn from `src/chatter.ts` to `src/data.ts`. Every string matches `src/data.ts` at this commit. The lines' wording and the low-meter share (`src/chatter.ts:50`) are content, not structure, so they were not judged.
 - **L2 Modules** and **L4 Symbols** (beyond `file` depth).

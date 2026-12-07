@@ -30,8 +30,9 @@ The project adheres to a strict division of responsibilities:
    - Defines character visual profiles, meter rendering styles (`segmented` vs `continuous`), and accent palettes.
    - Follows a template pattern where new characters copy from `DEFAULT_THEME`.
 
-5. **Presentation ([`src/ui-stage.ts`](../src/ui-stage.ts), [`src/tutorial.ts`](../src/tutorial.ts), [`src/changelog.ts`](../src/changelog.ts)):**
+5. **Presentation ([`src/ui-stage.ts`](../src/ui-stage.ts), [`src/chatter.ts`](../src/chatter.ts), [`src/tutorial.ts`](../src/tutorial.ts), [`src/changelog.ts`](../src/changelog.ts)):**
    - Renders interactive screens and binds user input.
+   - `src/chatter.ts` holds what the commuter says (the line bank) and picks a line. It is display only: it reads the game's state but never changes it and never uses the game's random rolls.
    - Changelog DOM is assembled safely via `textContent` and node building without `innerHTML`.
    - Does **not** compute game rules or balance math.
 
@@ -148,10 +149,37 @@ Defined in [`src/data.ts`](../src/data.ts), [`src/theme.ts`](../src/theme.ts), a
 | **Change transit option availability rules** | [`src/game.ts`](../src/game.ts) | `private availableOptions()` |
 | **Tune vehicle drive animation duration** | [`src/ui-stage.ts`](../src/ui-stage.ts) & [`stage.css`](../stage.css) | `MOVE_TIMEOUT_MS`, `.vehicle.moving` |
 | **Modify mobile swipe carousel behavior** | [`src/ui-stage.ts`](../src/ui-stage.ts) | `setupOptionLoop()`, `PORTRAIT_PHONE` |
-| **Update speech bubble text** | [`src/ui-stage.ts`](../src/ui-stage.ts) | `const SPEECH` |
+| **Add or edit what the commuter says** (thoughts and reactions) | [`src/chatter.ts`](../src/chatter.ts) | `export const CHATTER`; see [Adding a line](#adding-a-line) |
 | **Change the tutorial's scripted run** (conditions, rides, events) | [`src/data.ts`](../src/data.ts) | `export const TUTORIAL` |
 | **Change the tutorial's steps or wording** | [`src/tutorial.ts`](../src/tutorial.ts) | `const STEPS` |
 | **Modify colors, pixel fonts, or card layouts** | [`base.css`](../base.css) & [`stage.css`](../stage.css) | Root CSS variables, `.stage[data-character="..."]`, `.stage-screen` |
+
+### Adding a line
+
+The commuter talks in two places: a **thought** in the speech bubble on the turn screen, and a **reaction** in the strip under the result boxes. Both come from `CHATTER` in [`src/chatter.ts`](../src/chatter.ts), which has one list per character (`Student`, `Worker`, `PWD`), written in that character's voice. A run reads only its own character's list.
+
+Each entry is a group of lines that share the same "when":
+
+```ts
+{ type: "reaction", chosen: "jeep", conditions: ["rainy"], lines: ["the jeep's tarp is doing nothing."] },
+{ type: "thought", offered: "train", lines: ["did you know...?"], source: "https://..." },
+```
+
+| Field | Means the line fits when... |
+|---|---|
+| `type` | `"thought"` (turn screen) or `"reaction"` (result screen). Required. |
+| `offered` | that ride is one of this turn's choices. |
+| `conditions` | the run has **all** of these starting conditions (weather is a condition). Use the option keys from `CONDITIONS` in `src/data.ts`. |
+| `low` | `"energy"` or `"money"` is at or under a quarter of the run's maximum energy or starting money. |
+| `turn` | it is exactly that turn. Turn 1's thought is always the opener *"saan kaya ako sasakay..?"*. |
+| `chosen` | (reactions only) the player took that ride. |
+| `event` | (reactions only) that event fired; a list matches any of them. Use the names from `EVENTS`. |
+| `lines` | the lines themselves. Every line is **lowercase** and should fit two rows; longer ones are cut and open on hover. |
+| `source` | a link (https) for a fact. The bubble then shows a **learn more...** tag. |
+
+A field left out matches anything. **Which line shows:** all fitting thoughts are pooled. For reactions, an event line wins; then a ride-with-conditions, `low` or `turn` line; then the ride's own lines and general lines (no `chosen`, no `event`) together. One line is picked from that pool, seeded by the run and turn, so returning and replaying a turn gives the same line. If nothing fits, the opener shows.
+
+Keep every character covered: a reaction for each event, for each ride the game offers, and at least one general reaction. A condition that removes a ride (for example a fear of motorcycles) means a group pairing them can never show.
 
 ---
 

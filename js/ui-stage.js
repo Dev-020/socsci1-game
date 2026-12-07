@@ -6,8 +6,8 @@ import { Game } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, seedFromLink, entropySeed } from "./format.js";
 import { getCharacterTheme } from "./theme.js";
 import { Tutorial } from "./tutorial.js";
+import { pickLine } from "./chatter.js";
 const ENERGY_SEGMENTS = 10;
-const SPEECH = "saan kaya ako sasakay..?";
 // If the vehicle's animationend never fires, move on after this long.
 const MOVE_TIMEOUT_MS = 2000; // motion.timeout.move
 const SWIPE_SETTLE_MS = 120; // motion.delay.swipe-settle
@@ -118,6 +118,8 @@ export function startStageUi(app) {
     let reels = [];
     let lifeFor = null; // the game the life icons were built for
     let pinnedTip = null; // the life icon whose tooltip was opened by a click or tap
+    let offeredAtChoice = []; // the rides on offer when the last ride was picked
+    let pinnedBubble = null; // a cut-off bubble kept open by a click or tap
     let tutorial = null; // the guide, while the tutorial run (?tutorial) is on
     const stage = el("div", "stage");
     app.replaceChildren(stage);
@@ -170,7 +172,9 @@ export function startStageUi(app) {
     const options = el("div", "abs options");
     const resultMove = el("div", "abs result-box result-move");
     const resultEvent = el("div", "abs result-box result-event");
-    const speech = el("div", "abs speech", SPEECH);
+    // What the commuter says (#010): a thought on the turn screen, a reaction on the result screen.
+    const speech = el("div", "abs speech chatter");
+    const reaction = el("div", "abs reaction chatter");
     const panel = el("div", "abs panel");
     const portrait = el("div", "abs portrait");
     const portraitArt = placeholderImage("assets/characters/character-student.png", "character");
@@ -201,7 +205,7 @@ export function startStageUi(app) {
     continueButton.dataset.continue = "";
     const returnButton = el("button", "abs panel-btn return-btn", "<< return");
     returnButton.dataset.return = "";
-    turnLayer.append(weatherBox, options, resultMove, resultEvent, panel, speech, portrait, playerName, commuterBadge, el("div", "abs stat-label money-label", "money"), moneyBar, moneyValue, el("div", "abs stat-label energy-label", "energy"), energyBar, energyValue, el("div", "abs stat-label life-label", "life"), lifeRow, conditionTip, continueButton, returnButton);
+    turnLayer.append(weatherBox, options, resultMove, resultEvent, panel, reaction, speech, portrait, playerName, commuterBadge, el("div", "abs stat-label money-label", "money"), moneyBar, moneyValue, el("div", "abs stat-label energy-label", "energy"), energyBar, energyValue, el("div", "abs stat-label life-label", "life"), lifeRow, conditionTip, continueButton, returnButton);
     // ----- ending -----
     const endingLayer = el("div", "layer layer-ending");
     const endingBox = el("div", "abs ending-box");
@@ -524,6 +528,113 @@ export function startStageUi(app) {
         if (pinnedTip && !lifeIconOf(clickEvent.target))
             hideTip();
     });
+    // ----- what the commuter says (#010) -----
+    function chatterContext(current, turn, offered, chosenKey, eventName) {
+        const { player } = current;
+        return {
+            character: player.name,
+            seed: current.seed,
+            turn,
+            conditions: current.conditions.map((picked) => picked.option.key),
+            offered,
+            energy: player.energy,
+            maxEnergy: player.maxEnergy,
+            money: player.money,
+            startMoney,
+            chosen: chosenKey,
+            event: eventName,
+        };
+    }
+    // Puts a line in a bubble. A line too long for two rows is cut, and the bubble
+    // opens to show all of it on hover, focus or tap (like the condition tooltips).
+    function fillBubble(bubble, line) {
+        collapseBubble(bubble);
+        const text = el("span", "chatter-text", line.text);
+        bubble.replaceChildren(text);
+        if (line.source) {
+            const link = el("a", "chatter-source", "learn more...");
+            link.href = line.source;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.setAttribute("aria-label", "learn more (opens in a new tab)");
+            bubble.append(link);
+        }
+        bubble.classList.toggle("has-source", Boolean(line.source));
+        bubble.classList.remove("is-small", "is-clamped");
+        bubble.removeAttribute("tabindex");
+        bubble.removeAttribute("aria-expanded");
+        // Measured once the screen shows it.
+        requestAnimationFrame(() => {
+            const overflows = () => text.scrollHeight > text.clientHeight + 1;
+            if (!overflows())
+                return;
+            bubble.classList.add("is-small");
+            if (!overflows())
+                return;
+            bubble.classList.add("is-clamped");
+            bubble.tabIndex = 0;
+            bubble.setAttribute("aria-expanded", "false");
+            // The pointer may already rest on it (continue >> sits where the thought bubble shows).
+            if (bubble.matches(":hover"))
+                expandBubble(bubble);
+        });
+    }
+    function expandBubble(bubble) {
+        if (!bubble.classList.contains("is-clamped"))
+            return;
+        bubble.classList.add("is-expanded");
+        bubble.setAttribute("aria-expanded", "true");
+    }
+    function collapseBubble(bubble) {
+        if (pinnedBubble === bubble)
+            pinnedBubble = null;
+        bubble.classList.remove("is-expanded");
+        if (bubble.classList.contains("is-clamped"))
+            bubble.setAttribute("aria-expanded", "false");
+    }
+    for (const bubble of [speech, reaction]) {
+        bubble.addEventListener("pointerenter", () => expandBubble(bubble));
+        bubble.addEventListener("pointerleave", () => {
+            if (pinnedBubble !== bubble)
+                collapseBubble(bubble);
+        });
+        bubble.addEventListener("focusin", () => expandBubble(bubble));
+        bubble.addEventListener("focusout", (focusEvent) => {
+            if (pinnedBubble !== bubble && !bubble.contains(focusEvent.relatedTarget))
+                collapseBubble(bubble);
+        });
+        // A click or tap keeps it open; a second one closes it. The learn more link just opens.
+        bubble.addEventListener("click", (clickEvent) => {
+            if (clickEvent.target.closest(".chatter-source"))
+                return;
+            if (!bubble.classList.contains("is-clamped"))
+                return;
+            if (pinnedBubble === bubble) {
+                collapseBubble(bubble);
+            }
+            else {
+                pinnedBubble = bubble;
+                expandBubble(bubble);
+            }
+        });
+        bubble.addEventListener("keydown", (keyEvent) => {
+            if ((keyEvent.key === "Enter" || keyEvent.key === " ") && keyEvent.target === bubble) {
+                keyEvent.preventDefault();
+                bubble.click();
+            }
+        });
+    }
+    document.addEventListener("keydown", (keyEvent) => {
+        if (keyEvent.key !== "Escape")
+            return;
+        collapseBubble(speech);
+        collapseBubble(reaction);
+    });
+    // A click or tap anywhere else closes a bubble kept open.
+    document.addEventListener("click", (clickEvent) => {
+        if (pinnedBubble && !pinnedBubble.contains(clickEvent.target))
+            collapseBubble(pinnedBubble);
+    });
     function showTurn(current) {
         const weather = slug(current.weather.name);
         setImage(sceneBox, `assets/scenes/scene-${weather}.png`, `scene: ${weather}`);
@@ -535,6 +646,8 @@ export function startStageUi(app) {
             fillLife(current);
         showBars(current);
         fillOptions(current);
+        const offered = current.offers.map((offer) => offer.option.key);
+        fillBubble(speech, pickLine("thought", chatterContext(current, current.turn, offered)));
     }
     // ----- moving, result, ending -----
     function line(text) {
@@ -561,6 +674,7 @@ export function startStageUi(app) {
         resultEvent.replaceChildren();
         resultEvent.hidden = true;
         resultMove.classList.remove("with-event");
+        reaction.hidden = true;
         if (!lastTurn || !chosen)
             return;
         const { km, cost, drain, event } = lastTurn;
@@ -574,6 +688,10 @@ export function startStageUi(app) {
             text.append(el("h3", "result-title", event.name), el("p", "event-desc", event.description), el("p", "event-effects", eventEffects(event)));
             resultEvent.append(art, text);
         }
+        // The turn just played is one behind the game's turn count.
+        const context = chatterContext(current, current.turn - 1, offeredAtChoice, chosen.option.key, event?.name);
+        reaction.hidden = false;
+        fillBubble(reaction, pickLine("reaction", context));
     }
     function showEnding(current) {
         const { player, seed, distanceLeft, turn, outcome } = current;
@@ -602,6 +720,8 @@ export function startStageUi(app) {
         stage.dataset.screen = screen;
         if (screen !== "turn" && screen !== "result")
             hideTip();
+        collapseBubble(speech);
+        collapseBubble(reaction);
         // Nothing behind the ending box can be reached, and the life icons rest while the vehicle moves.
         turnLayer.inert = screen === "ending";
         lifeRow.inert = screen === "moving";
@@ -726,11 +846,13 @@ export function startStageUi(app) {
             if (looping() && (touchMoved || settling))
                 return;
             const picked = game.offers[Number(offer)];
+            const offeredNow = game.offers.map((shown) => shown.option.key);
             const report = game.choose(picked);
             if (!report)
                 return;
             chosen = picked;
             lastTurn = report;
+            offeredAtChoice = offeredNow;
             screen = "moving";
         }
         else if (button.dataset.continue !== undefined && game && screen === "result") {
