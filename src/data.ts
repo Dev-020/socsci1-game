@@ -75,7 +75,7 @@ export interface TutorialScript {
   turns: ScriptedTurn[]; // turn 1, turn 2, ...
 }
 
-export const VERSION = "0.16.0";
+export const VERSION = "0.17.0";
 export const TOTAL_DISTANCE_KM = 20;
 export const EVENT_PROBABILITY = 0.35;
 export const OPTIONS_PER_TURN = 3; // Rides shown each turn, drawn from the ones available
