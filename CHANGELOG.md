@@ -5,6 +5,9 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+### Added
+- When a run ends, a short epilogue now tells the story of how it ended before the results. What it says depends on how the run went, so different runs end in different ways. Click or tap to show it all at once, and press continue to see the results.
+- The plain version shows the epilogue too, under its result.
 
 ## [0.17.0] - 2026-12-07
 ### Added

@@ -161,6 +161,36 @@ status: planned
 backlog: "#016"
 ```
 
+### C66 epilogue-screen
+```yaml
+name: epilogue-screen
+kind: screen
+purpose: "The epilogue screen (data-screen=\"epilogue\"): the story of how the run ended, typed out in one line before the run results, between the last result and the ending; skipped in the tutorial. Built in #017, moves to Built at the next audit"
+spec: "design-system/components/epilogue-screen.md"
+status: planned
+backlog: "#017"
+```
+
+### C67 epilogue-scrim
+```yaml
+name: epilogue-scrim
+kind: primitive
+purpose: "A lighter scrim (color.surface.scrim-soft) over the whole screen behind the epilogue box. Built in #017, moves to Built at the next audit"
+spec: "design-system/components/epilogue-screen.md"
+status: planned
+backlog: "#017"
+```
+
+### C68 epilogue-box
+```yaml
+name: epilogue-box
+kind: composite
+purpose: "The epilogue's plain white box: the typed line with a blinking cursor, and continue >> (a panel-btn) at its bottom right; green border on a win, red on a loss. Built in #017, moves to Built at the next audit"
+spec: "design-system/components/epilogue-screen.md"
+status: planned
+backlog: "#017"
+```
+
 ## Removed
 
 None.

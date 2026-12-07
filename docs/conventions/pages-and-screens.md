@@ -24,7 +24,7 @@ A **screen** is a single state within a page, swapped in place without a page re
 | Decision | When to use | Examples |
 |---|---|---|
 | **New Page** | Content is not part of an existing page's user flow, needs an independent URL, or requires a fundamentally different layout (such as a vertically scrolling document instead of a fixed 16:9 arcade stage). | `changelog.html`, future standalone docs or about pages. |
-| **New Screen** | Content is a step or state within a single continuous flow and shares the same container layout. | Title, character select, turn choices, moving vehicle animation, result, and ending screens inside `index.html`. |
+| **New Screen** | Content is a step or state within a single continuous flow and shares the same container layout. | Title, character select, conditions, turn choices, moving vehicle animation, result, epilogue and ending screens inside `index.html`. |
 
 ---
 
@@ -47,7 +47,7 @@ A **screen** is a single state within a page, swapped in place without a page re
 
 1. **`index.html` (The Game):**
    - **Entry module:** `src/ui.ts` (routes between `src/ui-stage.ts` and `src/ui-plain.ts`).
-   - **Screens:** `title`, `select`, `turn`, `moving`, `result`, and `ending`.
+   - **Screens:** `title`, `select`, `conditions`, `turn`, `moving`, `result`, `epilogue` (the story of how the run ended; skipped in the tutorial), and `ending`.
    - **Layout:** Fixed 16:9 arcade console cabinet (or plain wireframe view when `?ui=plain`).
    - **Tutorial mode (`?tutorial`):** not a page or a screen of its own. The same screens play a scripted Student run, with a guide drawn over them (`src/tutorial.ts`). The link says `?tutorial` while it's on, so a reload starts it again; leaving it removes the parameter. `?ui=plain` ignores it.
 

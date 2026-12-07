@@ -74,6 +74,12 @@
 | `--color-accent-primary` | `--color-surface-scrim over --color-scene-sky-bottom` | base.css | 3.19:1 | 3.0:1 | yes | `stage.css:1119` (.ending-box border on scrim) |
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:1181` (.ending-btn label (halo as ground)) |
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:1186` (.ending-btn:hover label (halo as ground)) |
+| `--color-ink-primary` | `--color-surface-card` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:1068` (.epilogue-text (#017)) |
+| `--color-status-win` | `--color-surface-card` | base.css | 4.52:1 | 3.0:1 | yes | `stage.css:1055` (.epilogue-box win border against the white box) |
+| `--color-status-danger` | `--color-surface-card` | base.css | 4.53:1 | 3.0:1 | yes | `stage.css:1059` (.epilogue-box lose border against the white box) |
+| `--color-ink-primary` | `--color-surface-scrim-soft over --color-scene-sky-bottom` | base.css | 7.58:1 | 3.0:1 | yes | `stage.css:1063` (.epilogue-box focus outline on its scrim) |
+| `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 3.0:1 | yes | `stage.css:1077` (.epilogue-cursor and .epilogue-btn border on the white box) |
+| `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:1088` (.epilogue-btn label (halo as ground)) |
 | `--color-ink-primary` | `--color-surface-panel` | base.css | 4.91:1 | 4.5:1 | yes | `stage.css:422` (.cond-category on condition card (#009)) |
 | `--color-text-inverse` | `--color-ink-primary` | base.css | 15.38:1 | 4.5:1 | yes | `stage.css:463` (.cond-name (halo as ground) (#009)) |
 | `--color-ink-primary` | `--color-surface-panel` | base.css | 4.91:1 | 4.5:1 | yes | `stage.css:472` (.cond-desc and .cond-effects on condition card (#009)) |
@@ -118,7 +124,7 @@
 | `--color-theme-worker-edge` | `--color-scene-sky-bottom` | base.css | 4.75:1 | 4.5:1 | yes | `stage.css:661` (Worker theme: .option-uses on sky) |
 | `--color-theme-worker-edge` | `--color-surface-placeholder over --color-scene-sky-top` | base.css | 4.62:1 | 4.5:1 | yes | `stage.css:202` (Worker theme: .imgbox-label on sky-top) |
 | `--color-theme-worker-edge` | `--color-surface-placeholder over --color-scene-sky-bottom` | base.css | 4.98:1 | 4.5:1 | yes | `stage.css:202` (Worker theme: .imgbox-label on sky-bottom) |
-| `--color-theme-worker-edge` | `--color-surface-card` | base.css | 5.15:1 | 4.5:1 | yes | `stage.css:684` (Worker theme: .speech, .reaction and .chatter-source text) |
+| `--color-theme-worker-edge` | `--color-surface-card` | base.css | 5.15:1 | 4.5:1 | yes | `stage.css:684` (Worker theme: .speech, .reaction and .chatter-source text; .epilogue-btn border and .epilogue-cursor) |
 | `--color-theme-worker-edge` | `--color-theme-worker-panel` | base.css | 2.02:1 | 3.0:1 | **no** | `stage.css:713` (Worker theme: .portrait, .panel-btn, .life-icon, .commuter-badge, .speech borders on panel) |
 | `--color-ink-primary` | `--color-theme-worker-panel` | base.css | 6.02:1 | 4.5:1 | yes | `stage.css:886` (Worker theme: .cond-tip text) |
 | `--color-text-inverse` | `--color-theme-worker-panel` | base.css | 2.56:1 | 4.5:1 | **no** | `stage.css:620` (Worker theme: .option-pill label) |
@@ -127,7 +133,7 @@
 | `--color-theme-pwd-edge` | `--color-scene-sky-bottom` | base.css | 5.57:1 | 4.5:1 | yes | `stage.css:661` (PWD theme: .option-uses on sky) |
 | `--color-theme-pwd-edge` | `--color-surface-placeholder over --color-scene-sky-top` | base.css | 5.41:1 | 4.5:1 | yes | `stage.css:202` (PWD theme: .imgbox-label on sky-top) |
 | `--color-theme-pwd-edge` | `--color-surface-placeholder over --color-scene-sky-bottom` | base.css | 5.83:1 | 4.5:1 | yes | `stage.css:202` (PWD theme: .imgbox-label on sky-bottom) |
-| `--color-theme-pwd-edge` | `--color-surface-card` | base.css | 6.03:1 | 4.5:1 | yes | `stage.css:684` (PWD theme: .speech, .reaction and .chatter-source text) |
+| `--color-theme-pwd-edge` | `--color-surface-card` | base.css | 6.03:1 | 4.5:1 | yes | `stage.css:684` (PWD theme: .speech, .reaction and .chatter-source text; .epilogue-btn border and .epilogue-cursor) |
 | `--color-theme-pwd-edge` | `--color-theme-pwd-panel` | base.css | 2.01:1 | 3.0:1 | **no** | `stage.css:713` (PWD theme: .portrait, .panel-btn, .life-icon, .commuter-badge, .speech borders on panel) |
 | `--color-ink-primary` | `--color-theme-pwd-panel` | base.css | 5.13:1 | 4.5:1 | yes | `stage.css:886` (PWD theme: .cond-tip text) |
 | `--color-text-inverse` | `--color-theme-pwd-panel` | base.css | 3.00:1 | 4.5:1 | **no** | `stage.css:620` (PWD theme: .option-pill label) |

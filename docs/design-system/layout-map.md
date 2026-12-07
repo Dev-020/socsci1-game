@@ -59,6 +59,8 @@
 | `C23` (`result-move`, `.with-event`) | `520, 280, 660 × 215`; `.with-event` `240, 280, 350 × 215` | `stage` | Turn movement summary card centered in the scene, shifting left when an event fires. | — | `:791–792, :805–806, :811–812` |
 | `C24` (`result-event`, `.event-art`) | `620, 280, 840 × 215`; `.event-art` `160 × 160` | `stage` (`.event-art` in `C24`) | Random event popup paired beside `.result-move.with-event` with a square art slot. | — | `:791–792, :820–821, :854–855` |
 | `C61` (`reaction`) | `240, 509, 300–1220 × 106` (width fits the line) | `stage` | The commuter's reaction to the turn, under the result boxes, resting on the panel's top edge with its tail pointing at the portrait; anchored at its bottom edge (`bottom 465`), it grows upward when a long line opens. | — | `:1184–1224` |
+| `C67` (`epilogue-scrim`) | `222, 155, 1476 × 760` | `stage` | A lighter scrim over the whole screen behind the epilogue box. | — | `.epilogue-scrim` |
+| `C68` (`epilogue-box`) | `300, 160, 1320 × 330+` (grows with its line) | `stage` | The epilogue's white box with the line and **continue >>** at its bottom right; green border on a win, red on a loss. | — | `.epilogue-box` |
 | `C38` (`ending-scrim`) | `222, 155, 1476 × 760` | `stage` | Translucent scrim covering the full scene viewport behind the ending modal. | — | `:882–885` |
 | `C39` (`ending-box`) | `500, 190, 920 × 690` | `stage` | Centered ending summary modal displaying win/loss title, outcome copy, and stats. | — | `:891–894` |
 | `C40` (`ending-btn`) | `auto, flow, 420 × 96` | `C39` (`ending-box`) | Play-again pill button centered in flow at the bottom of the ending modal. | — | `:931–932` |
@@ -71,10 +73,10 @@ Every box or edge shared by more than one component uses a `layout.*` token in `
 
 | Token | Value (`* var(--px)`) | Shared by |
 |---|---|---|
-| `layout.screen.x` | `222` | `C4` (`scene`), `C38` (`ending-scrim`), `C26` (`panel`) |
-| `layout.screen.y` | `155` | `C4` (`scene`), `C38` (`ending-scrim`) |
-| `layout.screen.w` | `1476` | `C4` (`scene`), `C38` (`ending-scrim`), `C26` (`panel`) |
-| `layout.screen.h` | `760` | `C4` (`scene`), `C38` (`ending-scrim`) |
+| `layout.screen.x` | `222` | `C4` (`scene`), `C38` (`ending-scrim`), `C67` (`epilogue-scrim`), `C26` (`panel`) |
+| `layout.screen.y` | `155` | `C4` (`scene`), `C38` (`ending-scrim`), `C67` (`epilogue-scrim`) |
+| `layout.screen.w` | `1476` | `C4` (`scene`), `C38` (`ending-scrim`), `C67` (`epilogue-scrim`), `C26` (`panel`) |
+| `layout.screen.h` | `760` | `C4` (`scene`), `C38` (`ending-scrim`), `C67` (`epilogue-scrim`) |
 | `layout.panel-col.x` | `542` | `C28` (`player-name`), `C29` (`commuter-badge`), `C30` (`stat-label`) |
 | `layout.panel-row-top.y` | `625` | `C27` (`portrait`), `C28` (`player-name`) |
 | `layout.stat-bar.x` | `710` | `C33` (`money-bar`), `C34` (`energy-bar`) |

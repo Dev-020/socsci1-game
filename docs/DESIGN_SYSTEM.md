@@ -46,7 +46,7 @@
 | Family | Names |
 |---|---|
 | `neutral.*` | white, black |
-| `color.surface.*` | backdrop, backdrop-glow, panel, panel-hover, card, disabled, placeholder, scrim, code, subtle, subtle-hover |
+| `color.surface.*` | backdrop, backdrop-glow, panel, panel-hover, card, disabled, placeholder, scrim, scrim-soft, code, subtle, subtle-hover |
 | `color.console.*` | frame (`#d90058`), frame-light, frame-dark, knob |
 | `color.scene.*` | sky-top, sky-bottom |
 | `color.accent.*` | primary (`#6500b6`) |
@@ -80,7 +80,7 @@
 | `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel, scene-recess |
 | `shadow.page.*` | card |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
-| `motion.*` | duration.{fast,normal,slow,none,drive}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest} |
+| `motion.*` | duration.{fast,normal,slow,none,drive,epilogue-char}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest} |
 | `opacity.*` | disabled, visible |
 | `layout.*` | screen.{x,y,w,h}, panel-col.x, panel-row-top.y, stat-bar.{x,w}, stat-money.y, stat-energy.y, btn.h, turn-content.x |
 <!-- /generated:token-names -->
@@ -147,6 +147,7 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 | 7.20 | [Game Information page](design-system/components/info-page.md) | C59 (planned), C11 copy `info-btn` |
 | 7.21 | [Tutorial guide](design-system/components/tutorial-guide.md) | C65 (planned), C11 copy `tutorial-btn` |
 | 7.22 | [Reaction strip](design-system/components/reaction-strip.md) | C61 (planned) |
+| 7.23 | [Epilogue screen](design-system/components/epilogue-screen.md) | C66–C68 (planned) |
 
 ## 8. Patterns
 

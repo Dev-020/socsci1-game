@@ -181,6 +181,37 @@ A field left out matches anything. **Which line shows:** all fitting thoughts ar
 
 Keep every character covered: a reaction for each event, for each ride the game offers, and at least one general reaction. A condition that removes a ride (for example a fear of motorcycles) means a group pairing them can never show.
 
+### Adding an epilogue
+
+The **epilogue** is the short story shown when a run ends, before the run results. Its lines live in the same `CHATTER` lists, as groups with `type: "epilogue"`, after each character's thoughts. They are sorted by outcome (win, burnout, stranded), then by how much was left, then by what happened during the run. Groups for the rare "kept 90% or more" bands sit under a `special` heading.
+
+```ts
+{ type: "epilogue", outcome: "WIN", energy: "zero", lines: ["you made it, but there's nothing left in you."] },
+{ type: "epilogue", outcome: "BURNOUT", money: "plenty", distance: ["half", "far"], lines: ["..."] },
+```
+
+| Field | Means the line fits when... |
+|---|---|
+| `type` | `"epilogue"`. Required. |
+| `outcome` | the run ended this way: `"WIN"`, `"BURNOUT"` or `"STRANDED"`. Required. |
+| `energy` | the energy left is in this band, out of the run's maximum: `zero` (none), `low` (25% or less), `some` (26–60%), `plenty` (61–89%), `barely` (90–99%, barely touched) or `untouched` (100%). A burnout always has `zero`. |
+| `money` | the money left is in this band, out of the run's starting money. The same bands as `energy`. A stranded run always has little money. |
+| `distance` | (losses only) the distance left is `near` (a quarter of the trip or less), `half` (up to 60%) or `far` (more). A win has none. |
+| `turns` | the run took `quick` (1–2), `usual` (3–4) or `long` (5 or more) turns. |
+| `rode` | the player took this ride at least once. |
+| `mostly` | the player took this ride 2 or more times, in at least half the turns. |
+| `last` | this ride ended the run. |
+| `hit` | this event happened at least once. Use the names from `EVENTS`. |
+| `bad` | the run hit `none` (0), `some` (1–2) or `many` (3 or more) bad events (every event but Clear Traffic Flow). |
+| `conditions` | the run has **all** of these starting conditions, as for thoughts and reactions. |
+| `lines` | the lines themselves. Every line is **lowercase** and at most about 220 characters (four rows of the box). Epilogues have no `source`. |
+
+Every field but `type`, `outcome` and `lines` takes one value or a list (`energy: ["zero", "low"]`), and a list matches any of them. A field left out matches anything.
+
+**Which line shows:** every group that fits the run scores one point per field it sets (besides `outcome`), and one per condition it lists. The groups with the top score win, and their lines are pooled; one is picked, seeded by the run, so the same seed played the same way gives the same line. The "special" bands score the same as any other. Each character keeps one group per outcome with no other fields: that's the fallback, shown when nothing more specific fits.
+
+Some groups can never show because of the rules: a burnout with energy left, a win with distance left, a stranded run with plenty of money, or a win that kept all its money (walking all the way burns out first).
+
 ---
 
 ## 6. Build, Test & Release Workflow

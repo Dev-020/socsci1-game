@@ -3,7 +3,7 @@
 > Spec 7.13 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Displays the run outcome (`WIN`, `BURNOUT`, or `STRANDED`) in a centered modal over a dimmed scene scrim with final stats and a restart trigger.
-2. **When to use:** Shown when `game.outcome` is set and the user advances past the final result screen (`data-screen="ending"`).
+2. **When to use:** Shown when `game.outcome` is set, after **continue >>** on the [epilogue screen](epilogue-screen.md) (`data-screen="ending"`). The tutorial run has no epilogue and comes here straight from its final result screen.
 3. **Anatomy:**
    - **Scrim (`.ending-scrim`):** Box at `layout.screen.{x,y,w,h}`, radius `radius.stage.34`, fill `color.surface.scrim`.
    - **Modal box (`.ending-box`):** Surface `color.surface.card`, text `color.accent.primary`, border `border.width.stage.9` in `color.accent.primary`, radius `radius.stage.44`, padding `space.stage.34` × `space.stage.40`. A flex column: title, text and button keep their size, and the stats take the space left.

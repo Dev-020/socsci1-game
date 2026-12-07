@@ -9,7 +9,7 @@
    - **`panel-btn` (`continue-btn`, `return-btn`):** Height `layout.btn.h`, border `border.width.stage.8` in `color.accent.primary`, radius `radius.stage.48`, transparent fill, `color.text.inverse` label at `font.size.stage.48`, `shadow.stage.text-outline-ink` + `shadow.stage.text-sm`.
    - **`ending-btn`:** Height `layout.btn.h`, top margin `space.stage.24`, border `border.width.stage.8` in `color.accent.primary`, radius `radius.stage.48`, fill `color.surface.panel`, `color.text.inverse` label at `font.size.stage.58`, `shadow.stage.text-outline-ink` + `shadow.stage.text-sm`.
 4. **Variants:**
-   - `menu-btn` (title screen), `continue-btn` (upper panel slot), `return-btn` (lower panel slot), `ending-btn` (ending modal footer).
+   - `menu-btn` (title screen), `continue-btn` (upper panel slot), `return-btn` (lower panel slot), `ending-btn` (ending modal footer). The epilogue's **continue >>** (`.epilogue-btn`) is a `panel-btn` in the epilogue box ([`7.23`](epilogue-screen.md)); its hover fills with `color.surface.panel-hover`, since the light hover doesn't show on white.
 5. **States:**
    - `default` / `hidden`: `.panel-btn` is hidden outside `result`; `.return-btn[hidden]` stays hidden when `canUndo` is false.
    - `hover` & `focus` (`:focus-visible`, shared rule; `outline: none`): `menu-btn` scales to `motion.scale.hover` (`motion.duration.fast`); `panel-btn` fills with `color.fill.hover-light`; `ending-btn` fills with `color.surface.panel-hover`.
