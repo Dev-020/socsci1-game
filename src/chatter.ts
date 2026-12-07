@@ -1,18 +1,33 @@
 // What the commuter says (#010): a thought on the turn screen and a reaction
-// on the result screen. Display only: nothing here changes the game, and the
-// pick uses its own hash, never the game's rolls.
+// on the result screen. And the epilogue (#017): the story of how the run
+// ended, told before the run results. Display only: nothing here changes the
+// game, and the pick uses its own hash, never the game's rolls.
 //
 // Lines are grouped by character, so each one speaks in their own voice.
 // To add a line, find the group for the situation and add it to `lines`,
-// or add a group. Every field but `type` and `lines` is optional; a field
-// left out means "any".
+// or add a group. Every field but `type` and `lines` is optional (epilogues
+// also need `outcome`); a field left out means "any".
+
+import type { Outcome } from "./game.js";
+
+// How much energy or money is left, as a share of the run's max energy or starting money.
+// zero: none; low: 25% or less; some: 26-60%; plenty: 61-89%; barely (barely touched): 90-99%; untouched: 100%.
+export type Band = "zero" | "low" | "some" | "plenty" | "barely" | "untouched";
+// How far is left of the whole trip (losses only). near: 25% or less; half: 26-60%; far: over 60%.
+export type Distance = "near" | "half" | "far";
+// How many turns the run took. quick: 1-2; usual: 3-4; long: 5 or more.
+export type Turns = "quick" | "usual" | "long";
+// How many bad events the run hit (every event but Clear Traffic Flow). none: 0; some: 1-2; many: 3 or more.
+export type BadEvents = "none" | "some" | "many";
 
 export interface LineGroup {
-  type: "thought" | "reaction"; // thought = turn screen bubble, reaction = result screen strip
+  type: "thought" | "reaction" | "epilogue"; // turn screen bubble, result screen strip, end of the run
 
-  // Both types.
-  offered?: string; // a ride key among this turn's rides
+  // All types.
   conditions?: string[]; // starting-condition option keys (weather included); every one must be in the run
+
+  // Thoughts and reactions.
+  offered?: string; // a ride key among this turn's rides
   low?: "energy" | "money"; // only when that meter is low (see LOW_SHARE)
   turn?: number; // only on this turn, said once (turns stand in for time, which the game doesn't track)
 
@@ -20,8 +35,20 @@ export interface LineGroup {
   chosen?: string; // the ride key just taken
   event?: string | string[]; // the event's name as in EVENTS; a list means any of them
 
+  // Epilogues only. `outcome` is required; a list means any of them.
+  outcome?: Outcome; // "WIN", "BURNOUT" or "STRANDED"
+  energy?: Band | Band[]; // energy left (a burnout always has zero)
+  money?: Band | Band[]; // money left (stranded always has little)
+  distance?: Distance | Distance[]; // distance left (losses only; a win has none)
+  turns?: Turns | Turns[]; // how many turns the run took
+  rode?: string | string[]; // a ride taken at least once in the run
+  mostly?: string | string[]; // a ride taken in at least half the turns, and 2 or more times
+  last?: string | string[]; // the ride that ended the run
+  hit?: string | string[]; // an event's name that happened at least once in the run
+  bad?: BadEvents | BadEvents[]; // how many bad events the run hit
+
   lines: string[];
-  source?: string; // a real-world claim's source; shows a "learn more..." link
+  source?: string; // thoughts and reactions only: a real-world claim's source; shows a "learn more..." link
 }
 
 export interface ChatterContext {
@@ -42,6 +69,33 @@ export interface Line {
   text: string;
   source?: string;
 }
+
+// One turn of the run, as the screens remember it (the game itself doesn't keep it).
+export interface RunStep {
+  ride: string; // the ride key taken
+  event?: string; // the event's name, if one happened
+}
+
+export interface EpilogueContext {
+  character: string; // the character's name in CHARACTERS
+  seed: number;
+  outcome: Outcome;
+  conditions: string[]; // the run's condition option keys
+  energy: number;
+  maxEnergy: number;
+  money: number;
+  startMoney: number; // money at the start of the run, after the conditions
+  distanceLeft: number;
+  totalDistance: number;
+  log: RunStep[]; // every turn played, in order
+}
+
+// What the epilogue says if a character has no line for an outcome.
+export const EPILOGUE_DEFAULTS: Record<Outcome, string> = {
+  WIN: "you have reached your destination.",
+  BURNOUT: "energy depleted. you are too tired to continue.",
+  STRANDED: "not enough energy and money to reach the destination.",
+};
 
 // Turn 1's thought, and what both bubbles say if no line fits.
 export const DEFAULT_LINE = "saan kaya ako sasakay..?";
@@ -119,6 +173,75 @@ export const CHATTER: Record<string, LineGroup[]> = {
     { type: "thought", offered: "car", lines: ["grab? ...hindi kaya ng baon"] },
     { type: "thought", lines: ["students get a 20% fare discount on public transport by law"], source: SRC.studentDiscount },
     { type: "thought", lines: ["the lrt-1 opened in 1984, the first light rail line in southeast asia"], source: SRC.lrt1 },
+
+    // ===== epilogues: win =====
+    { type: "epilogue", outcome: "WIN", lines: ["despite everything that happened, you still made it.", "in the end, you are still you"] },
+    // ----- energy and money left -----
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      energy: "zero",
+      money: ["zero", "low"],
+      lines: ["the world took everything from you, and yet you still stand. rest now, the day has just started."],
+    },
+    { type: "epilogue", outcome: "WIN", energy: "zero", lines: ["sacrificed energy to make it. you ended up sleeping in the bathroom stall"] },
+    { type: "epilogue", outcome: "WIN", energy: "plenty", lines: ["made it with enough energy to last the day."] },
+    { type: "epilogue", outcome: "WIN", money: ["zero", "low"], lines: ["you made it, but your allowance didn't. lunch today is free soup from the canteen."] },
+    { type: "epilogue", outcome: "WIN", money: "plenty", lines: ["you made it with most of your money left. you wont go hungry during lunch."] },
+    // ----- special: kept 90% or more -----
+    { type: "epilogue", outcome: "WIN", energy: ["barely", "untouched"], lines: ["the eepiness was chasing you but you were faster."] },
+    { type: "epilogue", outcome: "WIN", money: "barely", lines: ["fortune favors you. make good use of your plentiful bounty."] },
+    // ----- history -----
+    { type: "epilogue", outcome: "WIN", mostly: "train", lines: ["the train carried you most of the way. crowded, but it got you there."] },
+    { type: "epilogue", outcome: "WIN", turns: "long", lines: ["it took forever, but you made it. maybe the teacher will let it slide this time."] },
+    { type: "epilogue", outcome: "WIN", bad: "none", lines: ["no traffic, no delays, nothing went wrong. the day is so ordinary its kind of special."] },
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      bad: "many",
+      lines: ["traffic, queues and everything else, and you still made it. you've earned this seat in your class."],
+    },
+    { type: "epilogue", outcome: "WIN", conditions: ["golden-child"], lines: ["you made it on time. your parents would expect nothing less, and you know it."] },
+
+    // ===== epilogues: burnout =====
+    { type: "epilogue", outcome: "BURNOUT", lines: ["you couldn't go any further. maybe today is a sick day after all."] },
+    // ----- money and distance left -----
+    { type: "epilogue", outcome: "BURNOUT", distance: "near", lines: ["you've tried so hard and got so far, but in the end it doesn't even matter."] },
+    { type: "epilogue", outcome: "BURNOUT", distance: "far", lines: ["you barely left home before your body gave up. some days just aren't meant to happen."] },
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      money: "plenty",
+      distance: ["half", "far"],
+      lines: ["your allowance is still there, but your legs aren't moving. money can't carry you the rest of the way."],
+    },
+    // ----- special: kept 90% or more -----
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      money: "untouched",
+      lines: ["you are now the money miser. you choose to break first before a single peso is spent"],
+    },
+    { type: "epilogue", outcome: "BURNOUT", money: "barely", lines: ["you saved almost every peso, and it cost you everything."] },
+    // ----- history -----
+    { type: "epilogue", outcome: "BURNOUT", last: "walk", lines: ["one more walk was one walk too many. you sat down on the curb and stayed there."] },
+    { type: "epilogue", outcome: "BURNOUT", bad: "many", lines: ["everything that could go wrong did. you're going home to sleep it off."] },
+    { type: "epilogue", outcome: "BURNOUT", conditions: ["rainy"], lines: ["soaked, tired and nowhere near school."] },
+
+    // ===== epilogues: stranded =====
+    { type: "epilogue", outcome: "STRANDED", lines: ["now, can you even go home at this rate?"] },
+    // ----- energy and distance left -----
+    { type: "epilogue", outcome: "STRANDED", distance: "near", lines: ["school is so close, but you can't afford the last stretch."] },
+    // ----- special: kept 90% or more -----
+    {
+      type: "epilogue",
+      outcome: "STRANDED",
+      energy: ["barely", "untouched"],
+      lines: ["all that money just to spend it all and still not make it. some things are truly not meant to be."],
+    },
+    // ----- history -----
+    { type: "epilogue", outcome: "STRANDED", last: "car", lines: ["that car ride took everything. now you're stuck, wondering if it was worth it."] },
+    { type: "epilogue", outcome: "STRANDED", conditions: ["poor"], lines: ["your allowance was never enough for this. you're stuck, counting pesos that don't add up."] },
   ],
 
   Worker: [
@@ -188,6 +311,70 @@ export const CHATTER: Record<string, LineGroup[]> = {
     { type: "thought", conditions: ["fear-of-motorcycles"], lines: ["no motorcycles for me. please"] },
     { type: "thought", lines: ["edsa stands for epifanio de los santos avenue"], source: SRC.edsa },
     { type: "thought", lines: ["jeepneys began as surplus us army jeeps left after world war ii"], source: SRC.jeepney },
+
+    // ===== epilogues: win =====
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      lines: ["you clocked in. another day, another commute survived.", "you made it to the office. now the actual work begins."],
+    },
+    // ----- energy and money left -----
+    { type: "epilogue", outcome: "WIN", energy: "zero", lines: ["you made it to your desk and stared at the screen for an hour. coffee, please."] },
+    { type: "epilogue", outcome: "WIN", energy: "plenty", lines: ["you walked in fresh and ready. your boss almost doesn't recognise you."] },
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      money: ["zero", "low"],
+      lines: ["you made it, but the fare ate into this week's budget. payday can't come soon enough."],
+    },
+    // ----- special: kept 90% or more -----
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      energy: "untouched",
+      lines: ["door to door without lifting a finger. you arrive as fresh as when you left. it only cost you a fortune."],
+    },
+    { type: "epilogue", outcome: "WIN", energy: "barely", lines: ["you barely felt the commute today. you're ready to take on the whole inbox."] },
+    { type: "epilogue", outcome: "WIN", money: "barely", lines: ["you made it and your wallet barely noticed. that's a first."] },
+    // ----- history -----
+    { type: "epilogue", outcome: "WIN", turns: "quick", lines: ["in and out of traffic in no time. you're early for once. don't get used to it."] },
+    { type: "epilogue", outcome: "WIN", mostly: "car", lines: ["you rode in comfort the whole way. your wallet will feel that later."] },
+    { type: "epilogue", outcome: "WIN", mostly: "train", lines: ["packed like sardines on the train, but you're here, and on time."] },
+    { type: "epilogue", outcome: "WIN", bad: "none", lines: ["clear roads the whole way. you'll be telling your officemates about this one."] },
+    { type: "epilogue", outcome: "WIN", conditions: ["provider"], lines: ["you made it. every peso saved on the way goes home to the family."] },
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      money: ["zero", "low"],
+      conditions: ["provider"],
+      lines: ["you made it, but the fares took money meant for home. you'll skip lunch to make it up."],
+    },
+    { type: "epilogue", outcome: "WIN", conditions: ["stressful"], lines: ["you made it to work. now you just have to survive the rest of the day."] },
+
+    // ===== epilogues: burnout =====
+    { type: "epilogue", outcome: "BURNOUT", lines: ["you're done. you text your boss you're sick, and it isn't even a lie."] },
+    // ----- money and distance left -----
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      money: "plenty",
+      lines: ["your wallet is still full, but you're running on empty. some things money can't buy."],
+    },
+    { type: "epilogue", outcome: "BURNOUT", distance: "near", lines: ["the office is just down the road, but you can't take another step."] },
+    { type: "epilogue", outcome: "BURNOUT", distance: "far", lines: ["you barely got anywhere before giving up. work from home, if only they'd let you."] },
+    // ----- special: kept 90% or more -----
+    { type: "epilogue", outcome: "BURNOUT", money: "untouched", lines: ["you didn't spend a peso to get to work. you didn't get to work, either."] },
+    { type: "epilogue", outcome: "BURNOUT", money: "barely", lines: ["you saved on fare and paid with your legs instead. the office is still far away."] },
+    // ----- history -----
+    { type: "epilogue", outcome: "BURNOUT", last: "walk", lines: ["you thought you'd save on fare by walking. your body sent the bill instead."] },
+    { type: "epilogue", outcome: "BURNOUT", conditions: ["rainy"], lines: ["wet, tired and nowhere near the office. today is a write-off."] },
+
+    // ===== epilogues: stranded =====
+    { type: "epilogue", outcome: "STRANDED", lines: ["no money for the fare, no strength to walk. you're stuck, and payday is days away."] },
+    // ----- energy and distance left -----
+    { type: "epilogue", outcome: "STRANDED", distance: "near", lines: ["you can see the office from here, but your wallet says no."] },
+    // ----- history -----
+    { type: "epilogue", outcome: "STRANDED", mostly: "car", lines: ["all those comfortable rides added up. now you can't afford even a jeepney."] },
   ],
 
   PWD: [
@@ -335,6 +522,105 @@ export const CHATTER: Record<string, LineGroup[]> = {
     { type: "thought", lines: ["did you know that pwds are entitled to a 20% discount on public transportation fares?"], source: SRC.pwdDiscount },
     { type: "thought", lines: ["did you know that an accessible route isn't necessarily the shortest route?"], source: SRC.stepFree },
     { type: "thought", lines: ["the accessibility law (bp 344) has covered public transport since 1983"], source: SRC.accessibilityLaw },
+
+    // ===== epilogues: win =====
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      lines: ["you made it to class. every step was harder than it should be, but you're here.", "you made it. nobody else in class knows what it took."],
+    },
+    // ----- energy and money left -----
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      energy: "zero",
+      lines: ["you made it, but there's nothing left in you for the lecture. you'll read the notes later."],
+    },
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      energy: "zero",
+      money: ["zero", "low"],
+      lines: ["you made it, exhausted and nearly broke. getting to class shouldn't cost this much."],
+    },
+    { type: "epilogue", outcome: "WIN", energy: ["some", "plenty"], lines: ["an easy day for once. you made it with some energy to spare."] },
+    { type: "epilogue", outcome: "WIN", money: ["zero", "low"], lines: ["even with your discount, the fares added up. lunch will have to wait."] },
+    // ----- special: kept 90% or more -----
+    { type: "epilogue", outcome: "WIN", energy: ["barely", "untouched"], lines: ["you got to class feeling fine. it's what every day should feel like."] },
+    // ----- history -----
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      mostly: "train",
+      lines: ["the elevators worked today, and the train carried you most of the way. a good day."],
+    },
+    {
+      type: "epilogue",
+      outcome: "WIN",
+      bad: "none",
+      lines: ["no delays, no broken elevators, nothing in the way. if only every day were like this."],
+    },
+    { type: "epilogue", outcome: "WIN", conditions: ["happy"], lines: ["you made it. your family will want to hear all about it tonight."] },
+
+    // ===== epilogues: burnout =====
+    { type: "epilogue", outcome: "BURNOUT", lines: ["your body said stop. you'll have to ask for an excuse letter again."] },
+    // ----- money and distance left -----
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      distance: "near",
+      lines: ["you were so close, but the last stretch had no ramp, no elevator, no way through."],
+    },
+    { type: "epilogue", outcome: "BURNOUT", distance: "far", lines: ["you couldn't go any further. the city wasn't built for you today."] },
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      money: "plenty",
+      distance: ["half", "far"],
+      lines: ["you still had money for fares, but no energy left to reach them. accessible rides would've helped."],
+    },
+    // ----- special: kept 90% or more -----
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      money: ["barely", "untouched"],
+      lines: ["you tried to save your allowance by walking. the sidewalks had other plans."],
+    },
+    // ----- history -----
+    { type: "epilogue", outcome: "BURNOUT", last: "walk", lines: ["broken sidewalks and endless steps took everything you had."] },
+    { type: "epilogue", outcome: "BURNOUT", last: "train", lines: ["the stairs at the station were the last straw. you turn back home."] },
+    {
+      type: "epilogue",
+      outcome: "BURNOUT",
+      hit: "Track Fault / Station Power Outage",
+      lines: ["a broken train and a broken elevator. you didn't stand a chance today."],
+    },
+    { type: "epilogue", outcome: "BURNOUT", conditions: ["strained"], lines: ["no one is coming to pick you up. you wait, too tired to move."] },
+
+    // ===== epilogues: stranded =====
+    { type: "epilogue", outcome: "STRANDED", lines: ["your money's gone, and walking further isn't an option. you're stuck."] },
+    // ----- energy and distance left -----
+    {
+      type: "epilogue",
+      outcome: "STRANDED",
+      distance: "near",
+      lines: ["so close to school, but you can't afford the last ride, and you can't walk it."],
+    },
+    // ----- special: kept 90% or more -----
+    {
+      type: "epilogue",
+      outcome: "STRANDED",
+      energy: ["barely", "untouched"],
+      lines: ["that ride was easy on your body and hard on your wallet. you're fine, just stuck."],
+    },
+    // ----- history -----
+    {
+      type: "epilogue",
+      outcome: "STRANDED",
+      last: ["car", "motor"],
+      lines: ["that ride was easier on your body, but not your wallet. now you're stranded."],
+    },
+    { type: "epilogue", outcome: "STRANDED", conditions: ["poor"], lines: ["your allowance was never going to cover this. you call home for help."] },
   ],
 };
 
@@ -383,9 +669,112 @@ function hash(text: string): number {
 }
 
 // The line one bubble shows. Turn 1's thought is always the default line.
-export function pickLine(type: LineGroup["type"], context: ChatterContext): Line {
+export function pickLine(type: "thought" | "reaction", context: ChatterContext): Line {
   if (type === "thought" && context.turn <= 1) return { text: DEFAULT_LINE };
   const pool = linePool(type, context);
   if (pool.length === 0) return { text: DEFAULT_LINE };
   return pool[hash(`${context.seed}:${context.turn}:${type}`) % pool.length];
+}
+
+// ----- the epilogue -----
+
+// Energy or money left, as a band. `full` is the run's max energy or starting money.
+export function shareBand(left: number, full: number): Band {
+  if (left <= 0 || full <= 0) return "zero";
+  const share = left / full;
+  if (share >= 1) return "untouched";
+  if (share >= 0.9) return "barely";
+  if (share > 0.6) return "plenty";
+  if (share > LOW_SHARE) return "some";
+  return "low";
+}
+
+export function distanceBand(left: number, total: number): Distance {
+  const share = left / total;
+  if (share <= 0.25) return "near";
+  if (share <= 0.6) return "half";
+  return "far";
+}
+
+export function turnsBand(turns: number): Turns {
+  if (turns <= 2) return "quick";
+  if (turns <= 4) return "usual";
+  return "long";
+}
+
+export function badBand(count: number): BadEvents {
+  if (count === 0) return "none";
+  if (count <= 2) return "some";
+  return "many";
+}
+
+// Everything an epilogue group can ask about the run, worked out once.
+interface RunFacts {
+  energy: Band;
+  money: Band;
+  distance: Distance | null; // null on a win
+  turns: Turns;
+  rode: string[];
+  mostly: string[];
+  last: string | null;
+  hit: string[];
+  bad: BadEvents;
+}
+
+function runFacts(context: EpilogueContext): RunFacts {
+  const { log } = context;
+  const counts: Record<string, number> = {};
+  for (const step of log) counts[step.ride] = (counts[step.ride] ?? 0) + 1;
+  const events = log.flatMap((step) => (step.event ? [step.event] : []));
+  return {
+    energy: shareBand(context.energy, context.maxEnergy),
+    money: shareBand(context.money, context.startMoney),
+    distance: context.outcome === "WIN" ? null : distanceBand(context.distanceLeft, context.totalDistance),
+    turns: turnsBand(log.length),
+    rode: Object.keys(counts),
+    mostly: Object.keys(counts).filter((ride) => counts[ride] >= 2 && counts[ride] * 2 >= log.length),
+    last: log.length > 0 ? log[log.length - 1].ride : null,
+    hit: events,
+    bad: badBand(events.filter((name) => BAD_EVENTS.includes(name)).length),
+  };
+}
+
+const list = <T>(value: T | T[]): T[] => (Array.isArray(value) ? value : [value]);
+
+function fitsEpilogue(group: LineGroup, context: EpilogueContext, facts: RunFacts): boolean {
+  if (group.type !== "epilogue" || group.outcome !== context.outcome) return false;
+  if (group.conditions && !group.conditions.every((key) => context.conditions.includes(key))) return false;
+  if (group.energy !== undefined && !list(group.energy).includes(facts.energy)) return false;
+  if (group.money !== undefined && !list(group.money).includes(facts.money)) return false;
+  if (group.distance !== undefined && (facts.distance === null || !list(group.distance).includes(facts.distance))) return false;
+  if (group.turns !== undefined && !list(group.turns).includes(facts.turns)) return false;
+  if (group.rode !== undefined && !list(group.rode).some((ride) => facts.rode.includes(ride))) return false;
+  if (group.mostly !== undefined && !list(group.mostly).some((ride) => facts.mostly.includes(ride))) return false;
+  if (group.last !== undefined && (facts.last === null || !list(group.last).includes(facts.last))) return false;
+  if (group.hit !== undefined && !list(group.hit).some((name) => facts.hit.includes(name))) return false;
+  if (group.bad !== undefined && !list(group.bad).includes(facts.bad)) return false;
+  return true;
+}
+
+// An epilogue group's score: one point per field it sets besides `outcome`,
+// and one per condition it lists. Special bands (barely, untouched) count the same.
+export function epilogueScore(group: LineGroup): number {
+  const fields = [group.energy, group.money, group.distance, group.turns, group.rode, group.mostly, group.last, group.hit, group.bad];
+  return fields.filter((field) => field !== undefined).length + (group.conditions?.length ?? 0);
+}
+
+// Every line the epilogue could show for this run: the fitting groups with the top score, pooled.
+export function epiloguePool(context: EpilogueContext): string[] {
+  const facts = runFacts(context);
+  const groups = (CHATTER[context.character] ?? []).filter((group) => fitsEpilogue(group, context, facts));
+  if (groups.length === 0) return [];
+  const best = Math.max(...groups.map(epilogueScore));
+  return groups.filter((group) => epilogueScore(group) === best).flatMap((group) => group.lines);
+}
+
+// The epilogue for this run. The same seed played the same way always gives the same line.
+export function pickEpilogue(context: EpilogueContext): string {
+  const pool = epiloguePool(context);
+  if (pool.length === 0) return EPILOGUE_DEFAULTS[context.outcome];
+  return pool[hash(`${context.seed}:${context.log.length}:epilogue`) % pool.length];
 }
