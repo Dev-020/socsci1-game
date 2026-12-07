@@ -988,6 +988,7 @@ export function startStageUi(app: HTMLElement): void {
     tutorial = new Tutorial(stage, () => {
       endTutorial();
       game = null;
+      runLog = [];
       lastTurn = null;
       chosen = null;
       screen = "title";

@@ -1039,7 +1039,7 @@ button:focus-visible {
 
 .epilogue-box {
   left: calc(300 * var(--px));
-  top: calc(230 * var(--px));
+  top: calc(160 * var(--px)); /* room for four rows and the button above the panel (top 595) */
   width: calc(1320 * var(--px));
   min-height: calc(330 * var(--px));
   border: var(--border-width-stage-7) solid var(--color-accent-primary);

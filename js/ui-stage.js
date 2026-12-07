@@ -865,6 +865,7 @@ export function startStageUi(app) {
         tutorial = new Tutorial(stage, () => {
             endTutorial();
             game = null;
+            runLog = [];
             lastTurn = null;
             chosen = null;
             screen = "title";
