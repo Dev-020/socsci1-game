@@ -57,7 +57,7 @@
 | `color.mask.*` | opaque |
 | `color.fill.*` | meter-track, hover-light, badge |
 | `color.shadow.*` | frame-glow |
-| `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#786f52`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
+| `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#766d51`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
 | `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
 | `color.surface.card-band` | `#ffdcaf` (backdrop mixed 50% with white): default title band on Game Information cards |
@@ -99,7 +99,7 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
   | Theme | Fill | Hover | Edge |
   |---|---|---|---|
   | Student | `color.surface.panel` (`#a783c5`, the default) | `#b898d3` | `color.accent.primary` (`#6500b6`) |
-  | Worker | `color.theme.worker-panel` (`#c39b6a`) | `#cfaf88` | `color.theme.worker-edge` (`#786f52`) |
+  | Worker | `color.theme.worker-panel` (`#c39b6a`) | `#cfaf88` | `color.theme.worker-edge` (`#766d51`) |
   | PWD | `color.theme.pwd-panel` (`#fb6070`) | `#fc808d` | `color.theme.pwd-edge` (`#c2095a`) |
 
   The select cards (`.card-1`, `.card-2`) use the same theme tokens. Hover shades are the fill mixed with about 20% white.
@@ -158,14 +158,13 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 157 pairs, including each theme's own pairs).
 
-**Remaining failing pairs (18 of 157 in `contrast.md`; accepted, exempt, or proposed):**
+**Remaining failing pairs (16 of 157 in `contrast.md`; all accepted or exempt):**
 
 | Group | Failing pairs (`ratio` / `needs`) | Status |
 |---|---|---|
 | `panel-text` (5) | `color.text.inverse` on `.card-0` (`3.14`), `.card-1` (`2.56`), `.card-2` (`3.00`), `.option-pill` (`3.14`), `.unreleased-badge` (`3.14` vs `4.5`) | Accepted by owner 2026-11-21 (`.card-1` was `2.48` before #007) |
-| `themes` (5) | `.option-pill` label in white on the Worker (`2.56`) and PWD (`3.00` vs `4.5`) fills; theme edge on its own panel fill (portrait, panel buttons, life icons, badge, speech borders): Worker (`1.96`), PWD (`2.01` vs `3.0`); Worker `.imgbox-label` on sky-top (`4.49` vs `4.5`) | Accepted by owner 2026-11-30 (#007): the first matches the accepted panel-text gap, the second is drawn that way in the mockups, the third goes away once the slot has art |
+| `themes` (4) | `.option-pill` label in white on the Worker (`2.56`) and PWD (`3.00` vs `4.5`) fills; theme edge on its own panel fill (portrait, panel buttons, life icons, badge, speech borders): Worker (`2.02`), PWD (`2.01` vs `3.0`) | Accepted by owner 2026-11-30 (#007): the first matches the accepted panel-text gap, the second is drawn that way in the mockups. (The Worker `.imgbox-label` gap closed when the Worker edge went to `#766d51`, 2026-12-07.) |
 | `meters` (5) | `.money-bar` border (`1.04`), `.money-fill` (`2.14`), `.energy-seg` border (`1.53`), `.energy-seg` fill (`2.26`), continuous `.energy-bar` border (`1.53` vs `3.0`) | Accepted by owner 2026-11-21 |
-| `profiles` (1) | Worker edge (`color.theme.worker-edge`) on the page backdrop (`2.95` vs `3.0`): the profile portrait frame, the quote rule and the hub card's hover border (#020). Decorative frames; the hover also lifts the card | Proposed 2026-12-07, awaiting the owner |
 | `disabled` (2) | `.option:disabled .option-pill` (`2.60`), `.option:disabled .option-line` (`4.22` vs `4.5`) | WCAG 1.4.3 disabled-control exempt |
 
 ## 10. Changes and decision log

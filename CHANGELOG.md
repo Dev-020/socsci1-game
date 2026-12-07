@@ -8,6 +8,9 @@ All notable changes to the game. The format follows
 ### Added
 - Characters & Lore on the Game Information page now opens on a card for each character, and each card opens their own profile page in their colours: who they are, their days, what they carry and worry about, and the research behind them. The team is still writing these, so most parts say "Coming soon." for now.
 - Each character in Game Data links to their profile, and each profile links back to their stats.
+### Changed
+- The Worker's outline colour is a shade darker, so it stands out a little better.
+- Game Data now calls the PWD character "PWD student", the same as the game.
 
 ## [0.16.0] - 2026-12-07
 ### Added
