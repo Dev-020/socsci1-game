@@ -77,8 +77,16 @@ function setScene(box, scene) {
     img.style.setProperty("--scene-focus", String(scene.focusY ?? 0.5));
     if (steps > 1)
         img.classList.add("is-moving");
-    img.addEventListener("load", () => box.classList.add("loaded"));
-    img.addEventListener("error", () => img.remove());
+    // A replaced image can still finish loading later: only the one on screen counts.
+    img.addEventListener("load", () => {
+        if (img.isConnected)
+            box.classList.add("loaded");
+    });
+    img.addEventListener("error", () => {
+        if (img.isConnected)
+            delete box.dataset.scene; // so showing this scene again retries it
+        img.remove();
+    });
     img.src = sceneFile(scene);
     box.append(img);
 }

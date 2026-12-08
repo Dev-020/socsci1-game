@@ -802,6 +802,8 @@ button:focus-visible {
 }
 
 .option-pill {
+  position: relative;
+  z-index: 1; /* above the stats plate, which reaches up under it (#025) */
   width: 100%;
   height: calc(76 * var(--px));
   margin-bottom: var(--space-stage-10);

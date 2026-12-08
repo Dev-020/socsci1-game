@@ -55,8 +55,10 @@ export function sceneFile(scene: Scene): string {
 }
 
 // How many positions the animation steps through: a clip's frames, or a pan's block offsets.
+// Whole steps, at least 1, so a mistyped width can't produce an invalid steps() animation.
 export function sceneSteps(scene: Scene): number {
-  return scene.kind === "clip" ? scene.width / SCENE_BLOCKS : scene.width - SCENE_BLOCKS + 1;
+  const steps = scene.kind === "clip" ? Math.floor(scene.width / SCENE_BLOCKS) : scene.width - SCENE_BLOCKS + 1;
+  return Math.max(1, steps);
 }
 
 // The scene for a turn: the run's weather pool, shuffled once per run by the seed, then one per turn.
