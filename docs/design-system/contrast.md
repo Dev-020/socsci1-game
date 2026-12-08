@@ -34,11 +34,10 @@
 | `--color-accent-primary` | `--color-scene-sky-bottom` | base.css | 8.69:1 | 3.0:1 | yes | `stage.css:619` (.option-pill border on sky) |
 | `--color-stat-money` | `--color-ink-primary` | base.css | 9.05:1 | 4.5:1 | yes | `stage.css:638` (.option-pesos (halo as ground)) |
 | `--color-stat-energy` | `--color-stat-energy-edge-deep` | base.css | 4.55:1 | 4.5:1 | yes | `stage.css:648` (.option-energy (halo as ground, deep shade)) |
-| `--color-ink-primary` | `--color-scene-sky-bottom` | base.css | 14.19:1 | 4.5:1 | yes | `stage.css:652` (.option-km on sky) |
-| `--color-accent-primary` | `--color-scene-sky-bottom` | base.css | 8.69:1 | 4.5:1 | yes | `stage.css:657` (.option-uses on sky) |
+| `--color-stat-km-on-scene` | `--color-ink-primary` | base.css | 9.22:1 | 4.5:1 | yes | `stage.css:845` (.option-km on its scene plate (halo as ground) (#025)) |
+| `--color-stat-uses-on-scene` | `--color-ink-primary` | base.css | 9.29:1 | 4.5:1 | yes | `stage.css:850` (.option-uses on its scene plate (halo as ground; same in every theme) (#025)) |
 | `--color-text-disabled` | `--color-surface-disabled` | base.css | 2.60:1 | 4.5:1 | **no** | `stage.css:670` (.option:disabled .option-pill text (WCAG disabled exempt)) |
 | `--color-border-disabled` | `--color-scene-sky-bottom` | base.css | 3.54:1 | 3.0:1 | yes | `stage.css:669` (.option:disabled .option-pill border (WCAG disabled exempt)) |
-| `--color-text-disabled` | `--color-scene-sky-bottom` | base.css | 4.22:1 | 4.5:1 | **no** | `stage.css:674` (.option:disabled .option-line on sky (WCAG disabled exempt)) |
 | `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 4.5:1 | yes | `stage.css:687` (.speech text) |
 | `--color-accent-primary` | `--color-surface-panel` | base.css | 3.00:1 | 3.0:1 | yes | `stage.css:684` (.speech border on panel) |
 | `--color-accent-primary` | `--color-surface-card` | base.css | 9.42:1 | 4.5:1 | yes | `stage.css:729` (.reaction text and .chatter-source learn more... tag text) |
@@ -121,7 +120,6 @@
 | `--color-border-error` | `--color-surface-backdrop` | base.css | 3.54:1 | 3.0:1 | yes | `changelog.css:282` (.error-card border on backdrop) |
 | `--color-theme-worker-edge` | `--color-scene-sky-top` | base.css | 4.75:1 | 3.0:1 | yes | `stage.css:580` (Worker theme: .weather-box, .vehicle borders on sky-top) |
 | `--color-theme-worker-edge` | `--color-scene-sky-bottom` | base.css | 5.59:1 | 3.0:1 | yes | `stage.css:620` (Worker theme: .option-pill, .cond-card, .result-box, .reaction, .cond-tip borders on sky-bottom) |
-| `--color-theme-worker-edge` | `--color-scene-sky-bottom` | base.css | 5.59:1 | 4.5:1 | yes | `stage.css:661` (Worker theme: .option-uses on sky) |
 | `--color-theme-worker-edge` | `--color-surface-placeholder over --color-scene-sky-top` | base.css | 5.44:1 | 4.5:1 | yes | `stage.css:202` (Worker theme: .imgbox-label on sky-top) |
 | `--color-theme-worker-edge` | `--color-surface-placeholder over --color-scene-sky-bottom` | base.css | 5.86:1 | 4.5:1 | yes | `stage.css:202` (Worker theme: .imgbox-label on sky-bottom) |
 | `--color-theme-worker-edge` | `--color-surface-card` | base.css | 6.06:1 | 4.5:1 | yes | `stage.css:684` (Worker theme: .speech, .reaction and .chatter-source text; .epilogue-btn border and .epilogue-cursor) |
@@ -130,7 +128,6 @@
 | `--color-text-inverse` | `--color-theme-worker-panel` | base.css | 2.56:1 | 4.5:1 | **no** | `stage.css:620` (Worker theme: .option-pill label) |
 | `--color-theme-pwd-edge` | `--color-scene-sky-top` | base.css | 4.73:1 | 3.0:1 | yes | `stage.css:580` (PWD theme: .weather-box, .vehicle borders on sky-top) |
 | `--color-theme-pwd-edge` | `--color-scene-sky-bottom` | base.css | 5.57:1 | 3.0:1 | yes | `stage.css:620` (PWD theme: .option-pill, .cond-card, .result-box, .reaction, .cond-tip borders on sky-bottom) |
-| `--color-theme-pwd-edge` | `--color-scene-sky-bottom` | base.css | 5.57:1 | 4.5:1 | yes | `stage.css:661` (PWD theme: .option-uses on sky) |
 | `--color-theme-pwd-edge` | `--color-surface-placeholder over --color-scene-sky-top` | base.css | 5.41:1 | 4.5:1 | yes | `stage.css:202` (PWD theme: .imgbox-label on sky-top) |
 | `--color-theme-pwd-edge` | `--color-surface-placeholder over --color-scene-sky-bottom` | base.css | 5.83:1 | 4.5:1 | yes | `stage.css:202` (PWD theme: .imgbox-label on sky-bottom) |
 | `--color-theme-pwd-edge` | `--color-surface-card` | base.css | 6.03:1 | 4.5:1 | yes | `stage.css:684` (PWD theme: .speech, .reaction and .chatter-source text; .epilogue-btn border and .epilogue-cursor) |

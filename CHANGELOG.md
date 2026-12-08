@@ -5,6 +5,12 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+### Added
+- The screen now shows real places, turned into pixel art to match the game, and the place changes every turn. Each kind of weather has its own set of places: some move like short clips and some slowly pan across. The title screens show one of two scenes. The same seed always shows the same places. If your device is set to reduce motion, the scenes stay still. The plain version has no scenes.
+### Changed
+- The screen now looks set into the console, with a shadowed edge all round.
+- The cards, ride buttons, boxes and flags on the screen cast a shadow, so they sit on the scene instead of looking pasted on.
+- The title menu and each ride's stats sit on a soft dark patch, so they stay easy to read over any scene. The distance, km and "left" lines are lighter or more strongly outlined for the same reason, and the "start >>" button on the starting conditions has a solid fill.
 
 ## [0.19.1] - 2026-12-08
 ### Removed

@@ -48,17 +48,17 @@
 | `neutral.*` | white, black |
 | `color.surface.*` | backdrop, backdrop-glow, backdrop-grid (`#d28222`, §7.24), panel, panel-hover, card, disabled, placeholder, scrim, scrim-soft, code, subtle, subtle-hover |
 | `color.console.*` | frame (`#d90058`), frame-light, frame-dark, knob |
-| `color.scene.*` | sky-top, sky-bottom |
+| `color.scene.*` | sky-top, sky-bottom, wall-top (`#4a0f33`), wall-left (`#6e1647`), plate (`rgb(0 0 0 / 0.15)`, one layer of a plate) (§7.2) |
 | `color.accent.*` | primary (`#6500b6`) |
 | `color.ink.*` | primary |
-| `color.text.*` | inverse, footnote (`#713b00`), muted, disabled |
+| `color.text.*` | inverse, footnote (`#713b00`), muted, disabled, disabled-on-scene (`#b9b0c4`) |
 | `color.link.*` | subtle, hover |
 | `color.border.*` | disabled, subtle, error (`#c5004f`, the changelog's error card on the backdrop) |
 | `color.mask.*` | opaque |
 | `color.fill.*` | meter-track, hover-light, badge |
 | `color.shadow.*` | frame-glow |
 | `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#6b6247`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
-| `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`) |
+| `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`), km-on-scene (`#b9c6ff`), uses-on-scene (`#dcbcff`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
 | `color.surface.card-band` | `#ffdcaf` (backdrop mixed 50% with white): default title band on Game Information cards |
 | `color.effect.*` | positive.{bg,text,border} (= `color.status.added.*`), negative.{bg,text,border} (= `color.status.removed.*`), mixed.{bg,text,border} (= `color.status.changed.*`), neutral.{bg,text,border} (`#efeef3`, `#4a4659`, `color.border.subtle`): coloured name tags on starting-condition options |
@@ -77,18 +77,19 @@
 | `border.width.stage.*` | 3, 4, 5, 7, 8, 9, 10, 12 |
 | `border.width.page.*` | 1, 2, 3, band (`12px`, a hub card's character band) |
 | `size.page.*` | portrait-hub (`96px`), portrait-profile (`160px`): character portraits on the Game Information page (#020) |
-| `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel, scene-recess |
+| `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel |
 | `shadow.page.*` | card |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
-| `motion.*` | duration.{fast,normal,slow,none,drive,epilogue-char}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest}, backdrop-grid.{flicker,tick} (§7.24) |
+| `motion.*` | scene-fps (`3`, a number: scene frames or pan steps a second), duration.{fast,normal,slow,none,drive,epilogue-char}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest}, backdrop-grid.{flicker,tick} (§7.24) |
 | `opacity.*` | disabled, visible, backdrop-grid.{max,max-edge,min-edge} (§7.24) |
 | `size.backdrop-grid.*`, `space.backdrop-grid.*` | square, vignette; gap: unitless wireframe units read by `src/backdrop.ts` (§7.24) |
-| `layout.*` | screen.{x,y,w,h}, panel-col.x, panel-row-top.y, stat-bar.{x,w}, stat-money.y, stat-energy.y, btn.h, turn-content.x |
+| Scene (#025, §7.2) | `size.stage.scene-wall`, `size.stage.scene-rim`, `opacity.scene-rim.{outer,inner}`, `shadow.on-scene.drop`, `size.on-scene.halo`, `opacity.on-scene-halo.{inner,outer}`, `size.scene-plate.step`, `pad.scene-plate.{x,y}`, `pad.stats-plate.x`, `fill.scene-plate` |
+| `layout.*` | scene-art.h (`768`), scene-open.h (`440`), screen.{x,y,w,h}, panel-col.x, panel-row-top.y, stat-bar.{x,w}, stat-money.y, stat-energy.y, btn.h, turn-content.x |
 <!-- /generated:token-names -->
 
 ## 4. Tokens: other
 
-Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, and shared `layout.*` tokens appear in §3. One-off stage coordinates live in [`layout-map.md`](design-system/layout-map.md) without tokens; stacking uses DOM order (no `z-index` tokens). The one exception is the backdrop grid's canvas (`z-index: 0`) with the content pages' columns above it (`z-index: 1`), §7.24.
+Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, and shared `layout.*` tokens appear in §3. One-off stage coordinates live in [`layout-map.md`](design-system/layout-map.md) without tokens; stacking uses DOM order (no `z-index` tokens). The exceptions: the backdrop grid's canvas (`z-index: 0`) with the content pages' columns above it (`z-index: 1`), §7.24; and on the scene (§7.2), the edge rim (`z-index: 1` inside the picture), the plates (`z-index: -1` inside their text's box, which sets `isolation: isolate` so they stay above the scene) and the ride pill above its stats plate (`z-index: 1`).
 
 ## 5. Themes
 
@@ -118,6 +119,7 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
 | Vehicle drive & fallback | `motion.duration.drive`, `motion.timeout.move` | `stage.css:980`, `src/ui-stage.ts:18` |
 | Portrait swipe settle | `motion.delay.swipe-settle` | `src/ui-stage.ts:19` |
 | Backdrop grid flicker | `motion.backdrop-grid.{tick,flicker}` | `src/backdrop.ts` (§7.24); still under reduced motion |
+| Scene clips and pans | `motion.scene-fps` | `stage.css` `scene-step` (§7.2); still under reduced motion |
 
 **Reduced motion:** `@media (prefers-reduced-motion: reduce)` sets `transition-duration: 0s !important` and `animation-duration: 0s !important` (`stage.css:733-738`).
 
@@ -156,7 +158,7 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 - [`layout-map.md`](design-system/layout-map.md): stage boxes (`a161d07`), layout tokens, resolved near-misses (`U4 = 0`).
 - [`patterns.md`](design-system/patterns.md): `--px` scaling, safe areas, flow, swipe row, `.imgbox`, adding components.
-- [`asset-slots.md`](design-system/asset-slots.md): 39 art slots in folders by kind, 2× PNG sizes, transparency, scene safe area (approved 2026-11-21).
+- [`asset-slots.md`](design-system/asset-slots.md): 49 art slots in folders by kind (13 of them pixel-filtered scenes), 2× PNG sizes, transparency, scene safe area (approved 2026-11-21; scenes #025).
 
 ## 9. Accessibility
 

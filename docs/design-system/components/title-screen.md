@@ -7,7 +7,7 @@
 3. **Anatomy:**
    - **Title layer (`.layer-title`):** Full-stage overlay over `.scene`.
    - **Game title (`.game-title`):** Uppercase `font.family.display` at `font.size.stage.78`, `font.weight.bold`, `font.line-height.heading`, `color.stat.money` with `shadow.stage.text-outline-ink` + `shadow.stage.text-xl`.
-   - **Tagline (`.tagline`):** Subtitle copy in `font.family.body` at `font.size.stage.52`, `color.text.inverse` with `shadow.stage.text-outline-ink-thin` + `shadow.stage.text-md`.
+   - **Tagline (`.tagline`):** Subtitle copy in `font.family.body` at `font.size.stage.52`, `color.text.inverse` with `shadow.stage.text-outline-ink` + `shadow.stage.text-md` (the thick outline: loose text on the scene, #025).
    - **Start action:** `menu-btn` (`C11`, see [`stage-buttons.md`](stage-buttons.md)).
    - **Tutorial button (`.tutorial-btn`):** a `menu-btn` copy right under Start at about two-thirds its size (`font.size.stage.74`), starting the guided tutorial run ([`tutorial-guide.md`](tutorial-guide.md)). Start stays the largest action.
    - **Game info link (`.info-btn`):** an `<a>` with `menu-btn` styling under tutorial, the same size, opening the Game Information page ([`info-page.md`](info-page.md)).

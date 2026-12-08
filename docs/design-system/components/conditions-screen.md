@@ -6,7 +6,7 @@
 2. **When to use:** Shown after a character card is picked (`data-screen="conditions"`), before the first turn.
 3. **Anatomy:**
    - **Heading:** reuses `.select-heading` (`7.4`) with the text "today's conditions!".
-   - **Start button (`.begin-btn`):** a `.panel-btn` (`7.12`) at the top of the screen area, labelled "start >>". It is hidden until every card has stopped.
+   - **Start button (`.begin-btn`):** a `.panel-btn` (`7.12`) at the top of the screen area, labelled "start >>". It is hidden until every card has stopped. Over the scene it has a solid `color.surface.panel` fill (`color.surface.panel-hover` on hover) and the on-scene drop shadow and halo (7.2), instead of the see-through panel button (#025).
    - **Card row (`.cond-row`):** a flex row across `layout.screen.x` / `layout.screen.w`, with gap and side padding `space.stage.24`.
    - **Condition card (`.cond-card`):** the `.card-0` look from `7.4`:
      - fill `color.surface.panel`;

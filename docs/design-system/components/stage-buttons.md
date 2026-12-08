@@ -5,7 +5,7 @@
 1. **Purpose:** Action triggers across stage screens—starting a run (`menu-btn`), advancing or undoing a turn result (`continue-btn`, `return-btn`), and restarting after an ending (`ending-btn`).
 2. **When to use:** Use for single-purpose stage navigation/confirmation actions; use `option` (`7.7`) for transit choices and `character-card` (`7.4`) for character selection.
 3. **Anatomy:**
-   - **`menu-btn` (borderless display trigger):** Transparent fill, no border, padding `space.stage.10`, `color.console.frame` label at `font.size.stage.110`, `font.weight.regular`, `shadow.stage.text-lg`.
+   - **`menu-btn` (borderless display trigger):** Transparent fill, no border, padding `space.stage.10`, `color.console.frame` label at `font.size.stage.110`, `font.weight.regular`, `shadow.stage.text-lg`. As wide as its word and centred on the stage (`left: 50%`, `width: max-content`, `translate: -50% 0`), on its own stepped black plate (`.menu-btn::before`, 7.2) so the word reads over any scene (#025).
    - **`panel-btn` (`continue-btn`, `return-btn`):** Height `layout.btn.h`, border `border.width.stage.8` in `color.accent.primary`, radius `radius.stage.48`, transparent fill, `color.text.inverse` label at `font.size.stage.48`, `shadow.stage.text-outline-ink` + `shadow.stage.text-sm`.
    - **`ending-btn`:** Height `layout.btn.h`, top margin `space.stage.24`, border `border.width.stage.8` in `color.accent.primary`, radius `radius.stage.48`, fill `color.surface.panel`, `color.text.inverse` label at `font.size.stage.58`, `shadow.stage.text-outline-ink` + `shadow.stage.text-sm`.
 4. **Variants:**

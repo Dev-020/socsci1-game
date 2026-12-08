@@ -17,7 +17,7 @@
 
 | Component | Box (`x, y, w × h`) | Counts from | Description | Portrait differs | `stage.css` lines |
 |---|---|---|---|---|---|
-| `C4` (`scene`) | `222, 155, 1476 × 760` | `stage` | Recessed 16:9-framed viewport holding sky backdrop, scene art, and vehicle. | — | `:144–147` |
+| `C4` (`scene`) | `222, 155, 1476 × 760` (the picture); the hole's mouth starts one wall (12) further up and left: `210, 143, 1488 × 772` | `stage` | The screen as a hole in the console: dark top and left walls, the scene picture (#025) as its floor, and the vehicle. | — | `:144–147` |
 | `C5` (`imgbox-label` in `C4`) | `left 20, bottom 20`; turn/moving/result `right 20, bottom 345` | `C4` (`scene`) | Placeholder asset tag tucked in a corner of the scene, lifted clear of the bottom panel during gameplay. | — | `:165–166, :175–176` |
 | `C6` (`vehicle`) | `80, 190, 300 × 190` | `C4` (`scene`) | Transit vehicle card driven horizontally across the scene during the moving state. | — | `:772–775` |
 | `C9` (`game-title`) | `0, 300, 100% × auto` | `stage` | Full-width centered title heading on the title screen. | — | `:249` |
