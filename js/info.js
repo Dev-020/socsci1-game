@@ -242,7 +242,7 @@ function profileScreen(character) {
     names.append(el("blockquote", `profile-quote${quote ? "" : " muted"}`, quote || COMING_SOON));
     header.append(portrait(character, "profile-portrait"), names);
     const list = el("div", "card-list");
-    list.append(profileCard(lore), textCard("Background", lore?.background), textCard("Commuting in Metro Manila", lore?.commuting), sourcesCard(lore));
+    list.append(profileCard(lore), textCard("Background", lore?.background), sourcesCard(lore));
     screen.append(back, header, list, pageLink(`#stats-${id}`, "See their stats in Game Data →"));
     return screen;
 }

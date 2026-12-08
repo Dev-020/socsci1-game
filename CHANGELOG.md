@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+### Removed
+- Character profiles on the Game Information page no longer have a "Commuting in Metro Manila" part. A character's commute may be told in their background instead.
 
 ## [0.19.0] - 2026-12-08
 ### Added

@@ -26,9 +26,8 @@ export interface CharacterProfile {
 
 export interface CharacterLore {
   profile: CharacterProfile;
-  background: string[]; // paragraphs: who they are, where they come from, their household (#018)
-  commuting: string[]; // paragraphs: what commuting in Metro Manila is like for them (#018)
-  sources: Source[]; // real-world sources for the background and commuting (#018)
+  background: string[]; // paragraphs: who they are, where they come from, their household, and (optional) their daily commute told as their own story (#018, #026)
+  sources: Source[]; // real-world sources behind the background (#018)
 }
 
 // Fill each field with the team's writing. Leave "" or [] for anything not
@@ -49,7 +48,6 @@ export const LORE: Record<string, CharacterLore> = {
       worries: [],
     },
     background: [],
-    commuting: [],
     sources: [],
   },
   Worker: {
@@ -67,7 +65,6 @@ export const LORE: Record<string, CharacterLore> = {
       worries: [],
     },
     background: [],
-    commuting: [],
     sources: [],
   },
   // The PWD is a PWD student: a student with a disability (owner, 2026-12-06).
@@ -86,7 +83,6 @@ export const LORE: Record<string, CharacterLore> = {
       worries: [],
     },
     background: [],
-    commuting: [],
     sources: [],
   },
 };

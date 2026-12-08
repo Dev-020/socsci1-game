@@ -20,7 +20,6 @@ export const LORE = {
             worries: [],
         },
         background: [],
-        commuting: [],
         sources: [],
     },
     Worker: {
@@ -38,7 +37,6 @@ export const LORE = {
             worries: [],
         },
         background: [],
-        commuting: [],
         sources: [],
     },
     // The PWD is a PWD student: a student with a disability (owner, 2026-12-06).
@@ -57,7 +55,6 @@ export const LORE = {
             worries: [],
         },
         background: [],
-        commuting: [],
         sources: [],
     },
 };

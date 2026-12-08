@@ -293,7 +293,6 @@ function profileScreen(character: Character): HTMLElement {
   list.append(
     profileCard(lore),
     textCard("Background", lore?.background),
-    textCard("Commuting in Metro Manila", lore?.commuting),
     sourcesCard(lore),
   );
 
