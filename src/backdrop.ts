@@ -68,7 +68,7 @@ function readTokens(): GridTokens | null {
     color !== "" &&
     [square, gap, maxOpacity, maxEdge, minEdge, ramp, flicker, tickMs].every(Number.isFinite) &&
     square > 0 && gap >= 0 && ramp >= 0 && flicker >= 0 && tickMs > 0 &&
-    minEdge >= 0 && maxOpacity >= 0 && maxEdge >= minEdge;
+    minEdge >= 0 && maxOpacity >= 0 && maxEdge >= minEdge && maxOpacity <= 1 && maxEdge <= 1;
   return ok ? tokens : null;
 }
 
@@ -194,6 +194,9 @@ export function startBackdropGrid(focus: () => FocusBox[]): void {
     });
   };
   window.addEventListener("resize", rebuildSoon);
+  // The canvas also changes size without a window resize, when a page's
+  // scrollbar appears or goes (which moves the text column too).
+  new ResizeObserver(rebuildSoon).observe(canvas);
   // The focus boxes can change size once the pixel fonts load.
   document.fonts?.ready.then(rebuildSoon);
   still.addEventListener("change", run);

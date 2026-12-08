@@ -317,6 +317,7 @@ button:focus-visible {
   left: 0;
   width: 100%;
   top: calc(985 * var(--px));
+  min-height: 1lh; /* keeps its line when empty, so the backdrop grid's focus box always covers it (#024) */
   text-align: center;
   color: var(--color-text-footnote);
   font-size: var(--font-size-stage-42);
