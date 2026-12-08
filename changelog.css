@@ -279,7 +279,7 @@ body {
 
 .error-card {
   background: var(--color-surface-card);
-  border: var(--border-width-page-3) solid var(--color-console-frame);
+  border: var(--border-width-page-3) solid var(--color-border-error);
   border-radius: var(--radius-page-12);
   padding: var(--space-page-20);
   box-shadow: var(--shadow-page-card);

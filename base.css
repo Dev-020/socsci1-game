@@ -42,20 +42,21 @@
   --color-accent-primary: #6500b6;
   --color-ink-primary: #1b1b5e;
   --color-text-inverse: var(--neutral-white);
-  --color-text-footnote: #804400;
+  --color-text-footnote: #713b00; /* darkened from #804400 to reach 4.5:1 on the backdrop grid's darkest square (#024) */
   --color-text-muted: #635b7e;
   --color-text-disabled: #7d7189;
   --color-link-subtle: #554d77;
   --color-link-hover: #4b0a88;
   --color-border-disabled: #8a7d99;
   --color-border-subtle: #d5d3e0;
+  --color-border-error: #c5004f; /* the changelog's error card on the backdrop: --color-console-frame darkened to reach 3:1 on the grid's darkest square (#024) */
   --color-mask-opaque: var(--neutral-black);
 
   /* Character themes (#007). Student uses the defaults above
      (--color-surface-panel, --color-surface-panel-hover, --color-accent-primary). */
   --color-theme-worker-panel: #c39b6a;
   --color-theme-worker-panel-hover: #cfaf88;
-  --color-theme-worker-edge: #766d51; /* #786f52 from Canva, two shades darker to reach 3:1 on the backdrop (#020) */
+  --color-theme-worker-edge: #6b6247; /* #786f52 from Canva, darkened to reach 3:1 on the backdrop (#020) and on its grid's darkest square (#024) */
   --color-theme-pwd-panel: #fb6070;
   --color-theme-pwd-panel-hover: #fc808d;
   --color-theme-pwd-edge: #c2095a;
