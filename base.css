@@ -202,7 +202,7 @@
   /* Backdrop grid (#024), read by src/backdrop.ts. Size and gap are plain numbers
      in wireframe units: one 1920th of the window's longer side. */
   --size-backdrop-grid-square: 4;
-  --space-backdrop-grid-gap: 6;
+  --space-backdrop-grid-gap: 2;
   --opacity-backdrop-grid-max: 0.3; /* the most opaque a square gets inside and next to a focus box */
   --opacity-backdrop-grid-max-edge: 1; /* the vignette: the most opaque a square gets at the end of the ramp */
   --opacity-backdrop-grid-min-edge: 0; /* the vignette: the least opaque a square gets at the end of the ramp (0: no floor) */
