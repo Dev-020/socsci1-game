@@ -91,6 +91,7 @@ function setScene(box: HTMLElement, scene: Scene): void {
   img.style.setProperty("--scene-steps", String(steps));
   img.style.setProperty("--scene-shift", `${((SCENE_BLOCKS - scene.width) / scene.width) * 100}%`);
   img.style.setProperty("--scene-direction", scene.kind === "clip" && scene.loop === "straight" ? "normal" : "alternate");
+  img.style.setProperty("--scene-focus", String(scene.focusY ?? 0.5));
   if (steps > 1) img.classList.add("is-moving");
   img.addEventListener("load", () => box.classList.add("loaded"));
   img.addEventListener("error", () => img.remove());
@@ -417,8 +418,9 @@ export function startStageUi(app: HTMLElement): void {
       statLine("option-energy", `- ${drain} energy`, `${drain}e`),
       statLine("option-km", `- ${plainNumber(km)} km`, `${plainNumber(km)}km`),
     );
+    // inside the stats, so the uses line shares their plate (#025)
+    if (usesLeft !== null) stats.append(el("span", "option-line option-uses", `${usesLeft}/${option.maxUses} left`));
     button.append(pill, stats);
-    if (usesLeft !== null) button.append(el("span", "option-line option-uses", `${usesLeft}/${option.maxUses} left`));
     return button;
   }
 

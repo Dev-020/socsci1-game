@@ -144,23 +144,96 @@ button:focus-visible {
 
 /* ---------- scene ---------- */
 
+/* The screen is a hole cut into the console, seen from the top left like the frame's bevel.
+   .scene is the hole's mouth: the screen area plus one wall's depth above and to the left.
+   Its background is the two inner walls you can see (top and left); the picture is the floor,
+   set one wall's depth in and running on under the right and bottom lips, so the frame's own
+   rounded edge cuts it there. (Before #025 the wall was an offset shadow of the screen, which
+   stopped short at the top-right and bottom-left corners and read as a card on top.) */
 .scene {
-  left: var(--layout-screen-x);
-  top: var(--layout-screen-y);
-  width: var(--layout-screen-w);
-  height: var(--layout-screen-h);
+  left: calc(var(--layout-screen-x) - var(--size-stage-scene-wall));
+  top: calc(var(--layout-screen-y) - var(--size-stage-scene-wall));
+  width: calc(var(--layout-screen-w) + var(--size-stage-scene-wall));
+  height: calc(var(--layout-screen-h) + var(--size-stage-scene-wall));
   border-radius: var(--radius-stage-34);
   overflow: hidden;
-  /* dark inner rim on the top and left of the opening */
-  box-shadow: var(--shadow-stage-scene-recess);
-  background: linear-gradient(var(--color-scene-sky-top), var(--color-scene-sky-bottom));
+  background: var(--color-scene-wall-left);
 }
 
-/* The real scene picture sits on top of the gradient when it exists. */
+/* the top wall, mitred into the left one at the corner */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--size-stage-scene-wall);
+  background: var(--color-scene-wall-top);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--size-stage-scene-wall) 100%);
+}
+
+/* The floor: the screen area itself. Square corners; the mouth's rounding clips it. */
 .scene > .imgbox {
   position: absolute;
-  inset: 0;
-  background: none;
+  left: var(--size-stage-scene-wall);
+  top: var(--size-stage-scene-wall);
+  width: var(--layout-screen-w);
+  height: var(--layout-screen-h);
+  /* Rounded where it meets the walls: top left follows the mouth's corner one wall in
+     (34 - 12 = 22), bottom left matches the panel's corner so none of the picture shows past it.
+     The right corners stay square; they run on under the frame. */
+  border-radius: calc(var(--radius-stage-34) - var(--size-stage-scene-wall)) 0 0 var(--radius-stage-34);
+  isolation: isolate; /* keeps the edge rim layer (z-index 1) inside the box, under the panel */
+  /* how far down the scene shows: all of it, or only above the panel on the play screens */
+  --scene-open-h: 100%;
+  /* The colour each edge of the rim takes: whatever that edge touches. The top and left touch
+     the dark walls; the right touches the frame's peach; the bottom touches the frame's bottom
+     on the title screens, and the panel's border (theme colour) on the play screens. */
+  --scene-edge-top: var(--color-scene-wall-top);
+  --scene-edge-left: var(--color-scene-wall-top);
+  --scene-edge-right: var(--color-console-frame-light);
+  --scene-edge-bottom: color-mix(in srgb, var(--color-console-frame), var(--color-console-frame-light));
+}
+
+.stage[data-screen="turn"] .scene > .imgbox,
+.stage[data-screen="moving"] .scene > .imgbox,
+.stage[data-screen="result"] .scene > .imgbox,
+.stage[data-screen="epilogue"] .scene > .imgbox,
+.stage[data-screen="ending"] .scene > .imgbox {
+  --scene-open-h: var(--layout-scene-open-h);
+  --scene-edge-bottom: color-mix(in srgb, var(--color-accent-primary) 70%, #000);
+}
+
+/* Edge rim: where the picture meets a border, it takes on a little of that border's colour,
+   so it sits in the frame instead of looking pasted on. Two hard 12 px bands per edge (one
+   scene block each), the outer one stronger; the middle keeps its own colours. Plain
+   see-through inset shadows, one colour per edge: cheap to draw, unlike a blend mode (a
+   "color" blend tried here cost about a sixth of the frame rate). On the play screens the
+   layer stops at the panel's top, so its bottom bands sit just above the panel. */
+.scene > .imgbox::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--scene-open-h);
+  z-index: 1; /* over the picture */
+  border-radius: inherit; /* so the bands curve round the corners too */
+  box-shadow:
+    inset var(--size-stage-scene-rim) 0 0 color-mix(in srgb, var(--scene-edge-left) var(--opacity-scene-rim-outer), transparent),
+    inset calc(2 * var(--size-stage-scene-rim)) 0 0 color-mix(in srgb, var(--scene-edge-left) var(--opacity-scene-rim-inner), transparent),
+    inset 0 var(--size-stage-scene-rim) 0 color-mix(in srgb, var(--scene-edge-top) var(--opacity-scene-rim-outer), transparent),
+    inset 0 calc(2 * var(--size-stage-scene-rim)) 0 color-mix(in srgb, var(--scene-edge-top) var(--opacity-scene-rim-inner), transparent),
+    inset calc(-1 * var(--size-stage-scene-rim)) 0 0 color-mix(in srgb, var(--scene-edge-right) var(--opacity-scene-rim-outer), transparent),
+    inset calc(-2 * var(--size-stage-scene-rim)) 0 0 color-mix(in srgb, var(--scene-edge-right) var(--opacity-scene-rim-inner), transparent),
+    inset 0 calc(-1 * var(--size-stage-scene-rim)) 0 color-mix(in srgb, var(--scene-edge-bottom) var(--opacity-scene-rim-outer), transparent),
+    inset 0 calc(-2 * var(--size-stage-scene-rim)) 0 color-mix(in srgb, var(--scene-edge-bottom) var(--opacity-scene-rim-inner), transparent);
+  pointer-events: none;
+}
+
+/* above the panel the rim's bottom-left corner meets the panel's square top, so no rounding */
+.stage[data-screen="turn"] .scene > .imgbox::after,
+.stage[data-screen="moving"] .scene > .imgbox::after,
+.stage[data-screen="result"] .scene > .imgbox::after,
+.stage[data-screen="epilogue"] .scene > .imgbox::after,
+.stage[data-screen="ending"] .scene > .imgbox::after {
+  border-bottom-left-radius: 0;
 }
 
 .scene > .imgbox > .imgbox-label {
@@ -191,6 +264,16 @@ button:focus-visible {
     steps(var(--scene-steps), jump-none) infinite var(--scene-direction);
 }
 
+/* With the panel up, only the top 440 px of the screen shows the scene. Slide the picture up so
+   its focus row (scenes.ts focusY, middle by default) sits in that opening, not its sky. */
+.stage[data-screen="turn"] .scene > .imgbox > img.scene-art,
+.stage[data-screen="moving"] .scene > .imgbox > img.scene-art,
+.stage[data-screen="result"] .scene > .imgbox > img.scene-art,
+.stage[data-screen="epilogue"] .scene > .imgbox > img.scene-art,
+.stage[data-screen="ending"] .scene > .imgbox > img.scene-art {
+  top: calc(-1 * var(--scene-focus) * (var(--layout-scene-art-h) - var(--layout-scene-open-h)));
+}
+
 @keyframes scene-step {
   to {
     transform: translateX(var(--scene-shift));
@@ -204,6 +287,43 @@ button:focus-visible {
   left: auto;
   right: var(--space-stage-20);
   bottom: calc(345 * var(--px));
+}
+
+/* ---------- on the scene (#025) ---------- */
+/* Solid items over the scene get a hard drop shadow and a faint halo in their own colour
+   (--on-scene-colour, their border colour unless set), so they sit on the scene rather than
+   looking cut out and pasted on. Plain shadows only: drawn once, cheap over the moving scene. */
+.character-card,
+.cond-card,
+.panel-btn.begin-btn,
+.option-pill,
+.weather-box,
+.result-box,
+.distance-track {
+  --on-scene-colour: var(--color-accent-primary);
+  box-shadow:
+    var(--shadow-on-scene-drop),
+    0 0 0 var(--size-on-scene-halo) color-mix(in srgb, var(--on-scene-colour) var(--opacity-on-scene-halo-inner), transparent),
+    0 0 0 calc(2 * var(--size-on-scene-halo)) color-mix(in srgb, var(--on-scene-colour) var(--opacity-on-scene-halo-outer), transparent);
+}
+
+.character-card {
+  --on-scene-colour: var(--card-edge);
+}
+
+.distance-track {
+  --on-scene-colour: var(--color-console-frame-dark);
+}
+
+.option:disabled .option-pill {
+  --on-scene-colour: var(--color-border-disabled);
+}
+
+/* The flags and the reaction bubble (with its tail) are shapes, not plain boxes, so they take a
+   drop shadow of their outline only. */
+.flag,
+.reaction {
+  filter: drop-shadow(var(--shadow-on-scene-drop));
 }
 
 /* ---------- image placeholders ---------- */
@@ -302,12 +422,14 @@ button:focus-visible {
   text-align: center;
   font-size: var(--font-size-stage-52);
   color: var(--color-text-inverse);
-  text-shadow: var(--shadow-stage-text-outline-ink-thin), var(--shadow-stage-text-md);
+  text-shadow: var(--shadow-stage-text-outline-ink), var(--shadow-stage-text-md); /* thick: loose text on the scene (#025) */
 }
 
 .menu-btn {
-  left: calc(660 * var(--px));
-  width: calc(600 * var(--px));
+  /* as wide as its word and centred on the stage, so its plate fits the word (#025) */
+  left: 50%;
+  width: max-content;
+  translate: -50% 0;
   top: calc(540 * var(--px));
   border: 0;
   background: none;
@@ -317,6 +439,24 @@ button:focus-visible {
   font-weight: var(--font-weight-regular);
   text-shadow: var(--shadow-stage-text-lg);
   transition: transform var(--motion-duration-fast);
+  isolation: isolate; /* keeps its plate (z-index -1) behind the text but over the scene */
+}
+
+/* Each title button sits on its own plate (#025): a patch of see-through black, darkest under
+   the word and fading out in pixel steps, so the text stands out on any scene without a box. */
+.menu-btn::before {
+  content: "";
+  position: absolute;
+  /* Centred on the word's visual middle, not its box's: lowercase letters carry their weight
+     low, about 0.07 of the font size below the box's middle (measured), and the ink shadow
+     sits under them. Sized from the letters (about 0.66 of the font size tall) plus the reach. */
+  left: calc(-1 * var(--pad-scene-plate-x));
+  right: calc(-1 * var(--pad-scene-plate-x));
+  top: calc(50% + 0.07em - 0.33em - var(--pad-scene-plate-y));
+  height: calc(0.66em + 2 * var(--pad-scene-plate-y));
+  z-index: -1;
+  background: var(--fill-scene-plate);
+  pointer-events: none;
 }
 
 .menu-btn:hover,
@@ -423,8 +563,16 @@ button:focus-visible {
 /* ---------- conditions screen ---------- */
 /* Same look as the character cards: five cards, one per starting condition. */
 
-.begin-btn {
+/* Unlike the other panel buttons it sits on the scene, not the panel, so it gets the
+   panel's fill to stay solid over any picture (#025). */
+.panel-btn.begin-btn {
   top: calc(205 * var(--px));
+  background: var(--color-surface-panel);
+}
+
+.panel-btn.begin-btn:hover,
+.panel-btn.begin-btn:focus-visible {
+  background: var(--color-surface-panel-hover);
 }
 
 .stage[data-screen="conditions"] .layer-conditions.revealed .begin-btn {
@@ -565,7 +713,7 @@ button:focus-visible {
   top: calc(150 * var(--px));
   color: var(--color-text-inverse);
   font-size: var(--font-size-stage-48);
-  text-shadow: var(--shadow-stage-text-outline-ink-thin), var(--shadow-stage-text-sm);
+  text-shadow: var(--shadow-stage-text-outline-ink), var(--shadow-stage-text-md); /* thick: loose text on the scene (#025) */
   white-space: nowrap;
 }
 
@@ -673,7 +821,7 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-/* an outline all round, so orange and green stay readable on the sky */
+/* an outline all round, so orange and green stay readable on the scene */
 .option-pesos {
   color: var(--color-stat-money);
   text-shadow:
@@ -689,14 +837,16 @@ button:focus-visible {
   text-shadow: var(--shadow-stage-text-outline-energy-edge);
 }
 
+/* km and uses were dark ink and purple, made for the old light sky. On the stats plate they
+   take lighter shades of the same colours (#025), with a thin ink outline. */
 .option-km {
-  color: var(--color-ink-primary);
-  text-shadow: none;
+  color: var(--color-stat-km-on-scene);
+  text-shadow: var(--shadow-stage-text-outline-ink-thin);
 }
 
 .option-uses {
-  color: var(--color-accent-primary);
-  text-shadow: none;
+  color: var(--color-stat-uses-on-scene);
+  text-shadow: var(--shadow-stage-text-outline-ink-thin);
 }
 
 .option:not(:disabled):hover,
@@ -712,7 +862,7 @@ button:focus-visible {
 }
 
 .option:disabled .option-line {
-  color: var(--color-text-disabled);
+  color: var(--color-text-disabled-on-scene);
   text-shadow: none;
   text-decoration: line-through;
 }
@@ -1160,10 +1310,23 @@ button:focus-visible {
 }
 
 .option-stats {
+  position: relative;
+  isolation: isolate; /* keeps its plate (z-index -1) behind the text but over the scene */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-stage-2);
+}
+
+/* Each ride's stats sit on a plate (#025), the same stepped black patch as the title menu.
+   It reaches less far sideways (3 blocks, not 5) so neighbouring rides' plates barely meet. */
+.option-stats::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--pad-scene-plate-y)) calc(-1 * var(--pad-stats-plate-x));
+  z-index: -1;
+  background: var(--fill-scene-plate);
+  pointer-events: none;
 }
 
 .option .short {

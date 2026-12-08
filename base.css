@@ -35,6 +35,12 @@
   --color-console-frame-light: #feba91;
   --color-console-frame-dark: #c11763;
   --color-console-knob: #fb6070;
+  --color-scene-wall-top: #4a0f33;
+  --color-scene-wall-left: #6e1647;
+  /* Plates (#025): borderless patches of see-through black behind text on the scene, like a
+     shadow falling over it. Darkest in the middle, fading to nothing at the edges, so there's
+     no hard border; they reach a little past the text so the fade happens outside it. */
+  --color-scene-plate: rgb(0 0 0 / 0.15); /* one layer of a plate; five stack in the middle */
   --color-scene-sky-top: #c6e9fc;
   --color-scene-sky-bottom: #eaf8ff;
 
@@ -45,6 +51,7 @@
   --color-text-footnote: #713b00; /* darkened from #804400 to reach 4.5:1 on the backdrop grid's darkest square (#024) */
   --color-text-muted: #635b7e;
   --color-text-disabled: #7d7189;
+  --color-text-disabled-on-scene: #b9b0c4; /* a can't-afford ride's stats, on their dark plate (#025) */
   --color-link-subtle: #554d77;
   --color-link-hover: #4b0a88;
   --color-border-disabled: #8a7d99;
@@ -87,6 +94,10 @@
   --color-stat-money-edge: #d28222;
   --color-stat-money-edge-deep: #7b4700;
   --color-stat-energy: #a5dc6c;
+  /* The km and uses lines on the stats plates (#025): lighter shades of the ink navy and the
+     accent purple they used on the old light sky, so they read light-on-dark like the others */
+  --color-stat-km-on-scene: #b9c6ff;
+  --color-stat-uses-on-scene: #dcbcff;
   --color-stat-energy-edge: #5c7b4a;
   --color-stat-energy-edge-deep: #415e2f;
   --color-track-bar: #e24e58;
@@ -305,7 +316,38 @@
   --shadow-stage-frame-bevel: calc(10 * var(--px)) calc(10 * var(--px)) 0 var(--color-console-frame-dark);
   --shadow-stage-frame-glow: 0 0 calc(70 * var(--px)) var(--color-shadow-frame-glow);
   --shadow-stage-knob-bevel: calc(9 * var(--px)) 0 0 var(--color-console-frame-dark);
-  --shadow-stage-scene-recess: calc(-12 * var(--px)) calc(-12 * var(--px)) 0 var(--color-console-frame-dark);
+  /* The screen's hole (stage.css .scene): how deep its walls look, and their colours. Both walls
+     face away from the top-left light, so both are dark; the top one darkest. Kept well apart
+     from the frame's own magenta so the edge reads as depth, not as more frame. */
+  --size-stage-scene-wall: calc(12 * var(--px));
+  /* The scene's edge rim (stage.css .scene > .imgbox::after): band width and how strongly
+     each edge's colour shows in the outer and inner band (the two overlap in the outer one) */
+  --size-stage-scene-rim: calc(12 * var(--px));
+  /* Items sitting on the scene (#025, stage.css "on the scene"): a hard drop shadow down and
+     right (the light comes from the top left, like the frame's bevel), plus a faint halo of the
+     item's own colour on the scene around it, in two thin bands, kept subtle so it sits under
+     the drop shadow rather than competing with it. */
+  --shadow-on-scene-drop: calc(8 * var(--px)) calc(8 * var(--px)) 0 rgb(0 0 0 / 0.35);
+  --size-on-scene-halo: calc(4 * var(--px)); /* thinner than the frame's rim: the drop shadow leads */
+  --opacity-on-scene-halo-inner: 16%;
+  --opacity-on-scene-halo-outer: 8%;
+  /* Plate shape (#025): a stepped, pixel-art fade instead of a blur. Five see-through black
+     rectangles stacked in the middle of the plate, each one scene block (12 px) smaller than
+     the last on some side, so the darkness builds up toward the text in hard steps and the
+     outline steps in like a pixel-drawn oval. Each layer adds --color-scene-plate of black;
+     the middle, under all five, ends up about 55% dark. */
+  --size-scene-plate-step: calc(12 * var(--px));
+  --pad-scene-plate-x: calc(5 * var(--size-scene-plate-step)); /* reach past the word, each side */
+  --pad-scene-plate-y: calc(2 * var(--size-scene-plate-step)); /* reach above and below the letters */
+  --pad-stats-plate-x: calc(3 * var(--size-scene-plate-step)); /* the ride stats' plates: shorter, so neighbours barely meet */
+  --fill-scene-plate:
+    linear-gradient(var(--color-scene-plate), var(--color-scene-plate)) center / 100% calc(100% - 4 * var(--size-scene-plate-step)) no-repeat,
+    linear-gradient(var(--color-scene-plate), var(--color-scene-plate)) center / calc(100% - 2 * var(--size-scene-plate-step)) calc(100% - 2 * var(--size-scene-plate-step)) no-repeat,
+    linear-gradient(var(--color-scene-plate), var(--color-scene-plate)) center / calc(100% - 4 * var(--size-scene-plate-step)) 100% no-repeat,
+    linear-gradient(var(--color-scene-plate), var(--color-scene-plate)) center / calc(100% - 6 * var(--size-scene-plate-step)) calc(100% - 2 * var(--size-scene-plate-step)) no-repeat,
+    linear-gradient(var(--color-scene-plate), var(--color-scene-plate)) center / calc(100% - 8 * var(--size-scene-plate-step)) calc(100% - 4 * var(--size-scene-plate-step)) no-repeat;
+  --opacity-scene-rim-outer: 40%;
+  --opacity-scene-rim-inner: 22%;
 
   /* Stage borders */
   --border-width-stage-3: calc(3 * var(--px));
@@ -327,6 +369,9 @@
   --layout-screen-y: calc(155 * var(--px));
   --layout-screen-w: calc(1476 * var(--px));
   --layout-screen-h: calc(760 * var(--px));
+  /* Scene art is 64 blocks of 12 px tall; on the play screens only the part above the panel shows */
+  --layout-scene-art-h: calc(768 * var(--px));
+  --layout-scene-open-h: calc(440 * var(--px));
   --layout-panel-col-x: calc(542 * var(--px));
   --layout-panel-row-top-y: calc(625 * var(--px));
   --layout-stat-bar-x: calc(710 * var(--px));

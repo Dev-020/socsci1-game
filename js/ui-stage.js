@@ -74,6 +74,7 @@ function setScene(box, scene) {
     img.style.setProperty("--scene-steps", String(steps));
     img.style.setProperty("--scene-shift", `${((SCENE_BLOCKS - scene.width) / scene.width) * 100}%`);
     img.style.setProperty("--scene-direction", scene.kind === "clip" && scene.loop === "straight" ? "normal" : "alternate");
+    img.style.setProperty("--scene-focus", String(scene.focusY ?? 0.5));
     if (steps > 1)
         img.classList.add("is-moving");
     img.addEventListener("load", () => box.classList.add("loaded"));
@@ -312,9 +313,10 @@ export function startStageUi(app) {
         const pesos = plainNumber(cost, 2);
         const stats = el("span", "option-stats");
         stats.append(statLine("option-pesos", `- ${pesos} pesos`, `${pesos}p`), statLine("option-energy", `- ${drain} energy`, `${drain}e`), statLine("option-km", `- ${plainNumber(km)} km`, `${plainNumber(km)}km`));
-        button.append(pill, stats);
+        // inside the stats, so the uses line shares their plate (#025)
         if (usesLeft !== null)
-            button.append(el("span", "option-line option-uses", `${usesLeft}/${option.maxUses} left`));
+            stats.append(el("span", "option-line option-uses", `${usesLeft}/${option.maxUses} left`));
+        button.append(pill, stats);
         return button;
     }
     // ----- the looping swipe row (phones held upright) -----

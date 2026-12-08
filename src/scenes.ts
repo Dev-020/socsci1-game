@@ -12,6 +12,9 @@ export interface Scene {
   kind: "clip" | "pan";
   width: number; // the file's width in blocks
   loop: "pingpong" | "straight"; // straight for one-way motion (traffic); pans always glide back
+  // Which part of the picture shows above the panel on the play screens: 0 top, 1 bottom.
+  // Leave it out for the middle (0.5).
+  focusY?: number;
 }
 
 // The scene box is this many blocks wide (1476 wireframe px / 12).
