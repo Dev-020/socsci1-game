@@ -1,4 +1,5 @@
 // Entry point: picks the stage screens or, with ?ui=plain, the plain ones.
+import { startBackdropGrid } from "./backdrop.js";
 import { startPlainUi } from "./ui-plain.js";
 import { startStageUi } from "./ui-stage.js";
 const app = document.getElementById("app");
@@ -14,6 +15,8 @@ if (!plain) {
     color.name = "theme-color";
     color.content = getComputedStyle(document.body).getPropertyValue("--color-surface-backdrop").trim();
     document.head.append(color);
+    // The plain version has no design at all, so only the stage gets the grid.
+    startBackdropGrid();
 }
 if (plain)
     startPlainUi(app);

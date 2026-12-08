@@ -16,6 +16,9 @@ body {
 }
 
 .info-page {
+  /* above the backdrop grid's fixed canvas (#024) */
+  position: relative;
+  z-index: 1;
   max-width: var(--space-page-changelog-max);
   margin: 0 auto;
   padding: var(--space-page-24) var(--space-page-16) var(--space-page-48);

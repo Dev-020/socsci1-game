@@ -1,6 +1,8 @@
 // Changelog page: fetches CHANGELOG.md, parses Keep a Changelog markdown,
 // and renders version cards and the Unreleased collapsible. Display only.
 
+import { startBackdropGrid } from "./backdrop.js";
+
 export interface ChangelogCategory {
   name: string;
   items: string[];
@@ -272,5 +274,6 @@ async function init(): Promise<void> {
 }
 
 if (typeof document !== "undefined") {
+  startBackdropGrid();
   init();
 }

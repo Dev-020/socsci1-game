@@ -4,6 +4,7 @@
 // every number is read from data.ts (fares through game.ts's fare()), so the
 // page always matches the game. Never shows odds or counts of combinations.
 
+import { startBackdropGrid } from "./backdrop.js";
 import { CHARACTERS, CONDITIONS, EVENTS, PWD_EXTRA_DRAIN, PWD_PENALTY_MODES, TOTAL_DISTANCE_KM, TRANSIT } from "./data.js";
 import type { Character, ConditionCategory, ConditionOption, RandomEvent, TransitOption } from "./data.js";
 import { conditionEffects, eventEffects, peso } from "./format.js";
@@ -324,6 +325,7 @@ function showScreen(moveFocus: boolean): void {
   if (moveFocus) (isSection ? target : screenBox)?.focus({ preventScroll: true });
 }
 
+startBackdropGrid();
 fill("characters", CHARACTERS.map(characterCard));
 fill("rides", RIDES.map(rideCard));
 fill("events", EVENTS.map(eventCard));

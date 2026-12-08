@@ -30,6 +30,7 @@
   --color-surface-code: #f0edf8;
   --color-surface-subtle: #fbf7ff;
   --color-surface-subtle-hover: #f5edff;
+  --color-surface-backdrop-grid: #d28222; /* the backdrop's flickering squares (#024); same value as the money meter's edge, kept separate */
   --color-console-frame: #d90058;
   --color-console-frame-light: #feba91;
   --color-console-frame-dark: #c11763;
@@ -197,6 +198,14 @@
   --opacity-disabled: 0.5;
   --opacity-visible: 1;
 
+  /* Backdrop grid (#024), read by src/backdrop.ts. Size and gap are plain numbers
+     in wireframe units: one 1920th of the window's longer side. */
+  --size-backdrop-grid-square: 4;
+  --space-backdrop-grid-gap: 6;
+  --opacity-backdrop-grid-max: 0.3; /* the most opaque a square gets */
+  --motion-backdrop-grid-flicker: 0.3; /* chance per second that a square changes (a number, not a time) */
+  --motion-backdrop-grid-tick: 100ms; /* the squares that change are picked this often */
+
   /* Tutorial guide (#016) */
   --color-tutorial-dim: rgba(27, 27, 94, 0.55); /* behind explanation steps only */
   --color-tutorial-ring: var(--color-stat-money);
@@ -322,4 +331,16 @@
   --layout-stat-life-y: calc(847 * var(--px));
   --layout-btn-h: calc(96 * var(--px));
   --layout-turn-content-x: calc(240 * var(--px));
+}
+
+/* The backdrop's flickering grid (#024): a fixed canvas behind each page's
+   content that src/backdrop.ts draws on. It never takes clicks. */
+.backdrop-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
