@@ -193,6 +193,7 @@
   --motion-duration-reel-stop: 1.2s; /* one reel easing to a stop */
   --motion-delay-reel-stagger: 0.6s; /* each reel starts stopping this long after the one on its left */
   --motion-rate-reel: 7; /* icons per second at full speed (a number, not a time) */
+  --motion-scene-fps: 3; /* scene frames or pan steps per second (a number, not a time) */
   --motion-scale-hover: 1.08;
   --motion-scale-pop-start: 0.9;
   --motion-scale-rest: 1;

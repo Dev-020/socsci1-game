@@ -10,6 +10,8 @@ import { categoryName, conditionEffects, eventEffects, fillWork, seedFromLink, e
 import { getCharacterTheme } from "./theme.js";
 import { Tutorial } from "./tutorial.js";
 import { pickEpilogue, pickLine } from "./chatter.js";
+import { pickTitleScene, sceneFile, sceneFor, sceneSteps, SCENE_BLOCKS } from "./scenes.js";
+import type { Scene } from "./scenes.js";
 import type { ChatterContext, Line, RunStep } from "./chatter.js";
 
 export type Screen = "title" | "select" | "conditions" | "turn" | "moving" | "result" | "epilogue" | "ending";
@@ -68,6 +70,37 @@ function setImage(box: HTMLElement, src: string, label: string): void {
   img.addEventListener("error", () => img.remove());
   img.src = src;
   box.append(img);
+}
+
+// Points the scene box at a scene (#025). The sprite sheet is an <img> stepped
+// sideways by a GPU transform, which costs the page far less than stepping
+// background-position. If the file is missing, the box keeps its label.
+function setScene(box: HTMLElement, scene: Scene): void {
+  if (box.dataset.scene === scene.id) return; // already showing; don't restart its loop
+  box.dataset.scene = scene.id;
+  box.classList.remove("loaded");
+  box.querySelector("img")?.remove();
+  const text = box.querySelector(".imgbox-label");
+  if (text) text.textContent = `scene: ${scene.id}`;
+
+  const img = document.createElement("img");
+  img.className = "scene-art";
+  img.alt = ""; // a backdrop: nothing for a screen reader to announce
+  const steps = sceneSteps(scene);
+  img.style.setProperty("--scene-width", String(scene.width));
+  img.style.setProperty("--scene-steps", String(steps));
+  img.style.setProperty("--scene-shift", `${((SCENE_BLOCKS - scene.width) / scene.width) * 100}%`);
+  img.style.setProperty("--scene-direction", scene.kind === "clip" && scene.loop === "straight" ? "normal" : "alternate");
+  if (steps > 1) img.classList.add("is-moving");
+  img.addEventListener("load", () => box.classList.add("loaded"));
+  img.addEventListener("error", () => img.remove());
+  img.src = sceneFile(scene);
+  box.append(img);
+}
+
+// Fetches a scene ahead of time, so switching to it doesn't flash the sky.
+function preloadScene(scene: Scene): void {
+  new Image().src = sceneFile(scene);
 }
 
 // A box that shows the picture at src, or a labelled placeholder until the
@@ -165,7 +198,11 @@ export function startStageUi(app: HTMLElement): void {
   app.replaceChildren(stage);
 
   // Frame, knobs and scene stay on every screen.
-  const sceneBox = placeholderImage("assets/scenes/scene-normal.png", "scene");
+  // Before a run the weather isn't known, so these screens show a title scene, picked once per page load.
+  const titleScene = pickTitleScene();
+  const sceneBox = el("div", "imgbox");
+  sceneBox.append(el("span", "imgbox-label"));
+  setScene(sceneBox, titleScene);
   const scene = el("div", "abs scene");
   scene.append(sceneBox);
   const vehicle = el("div", "vehicle");
@@ -778,7 +815,9 @@ export function startStageUi(app: HTMLElement): void {
 
   function showTurn(current: Game): void {
     const weather = slug(current.weather.name);
-    setImage(sceneBox, `assets/scenes/scene-${weather}.png`, `scene: ${weather}`);
+    // A new place each turn from the weather's pool (#025); the next one loads in the background.
+    setScene(sceneBox, sceneFor(current.seed, current.weather.key, current.turn));
+    preloadScene(sceneFor(current.seed, current.weather.key, current.turn + 1));
     setImage(weatherArt, conditionArt("weather", current.weather), `weather: ${weather}`);
     setImage(portraitArt, characterArt(current.player), `character: ${slug(current.player.name)}`);
     playerName.textContent = displayName(current.player);
@@ -925,6 +964,7 @@ export function startStageUi(app: HTMLElement): void {
 
   function render(): void {
     stage.dataset.screen = screen;
+    if (screen === "title" || screen === "select" || screen === "conditions") setScene(sceneBox, titleScene);
     if (screen !== "epilogue") stopTyping();
     if (screen !== "turn" && screen !== "result") hideTip();
     collapseBubble(speech);

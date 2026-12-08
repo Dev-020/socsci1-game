@@ -171,6 +171,32 @@ button:focus-visible {
   transform: none;
 }
 
+/* Scene art (#025): a sprite sheet at one pixel per block, scaled up pixelated.
+   Its height follows the box's width (123:64 blocks), so 8 wireframe px fall off
+   the bottom, under the panel. It steps sideways: a clip one frame at a time, a
+   pan one block at a time. A transform, not background-position, so phones don't
+   repaint the box on every step. The inline --scene-* values come from scenes.ts. */
+.scene > .imgbox > img.scene-art {
+  inset: 0 auto auto 0;
+  width: calc(var(--scene-width) / 123 * 100%);
+  height: auto;
+  max-width: none;
+  object-fit: fill;
+  image-rendering: pixelated;
+}
+
+.scene > .imgbox > img.scene-art.is-moving {
+  will-change: transform;
+  animation: scene-step calc(var(--scene-steps) / var(--motion-scene-fps) * 1s)
+    steps(var(--scene-steps), jump-none) infinite var(--scene-direction);
+}
+
+@keyframes scene-step {
+  to {
+    transform: translateX(var(--scene-shift));
+  }
+}
+
 /* on the turn screens the options cover the bottom, so use the free corner */
 .stage[data-screen="turn"] .scene > .imgbox > .imgbox-label,
 .stage[data-screen="moving"] .scene > .imgbox > .imgbox-label,
@@ -1113,6 +1139,11 @@ button:focus-visible {
   * {
     transition-duration: var(--motion-duration-none) !important;
     animation-duration: var(--motion-duration-none) !important;
+  }
+
+  /* the scene holds still on its first frame (or a pan on its left end) */
+  .scene > .imgbox > img.scene-art.is-moving {
+    animation-name: none;
   }
 }
 
