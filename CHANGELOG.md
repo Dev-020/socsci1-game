@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+
+## [0.20.0] - 2026-12-08
 ### Added
 - The screen now shows real places, turned into pixel art to match the game, and the place changes every turn. Each kind of weather has its own set of places: some move like short clips and some slowly pan across. The title screens show one of two scenes. The same seed always shows the same places. If your device is set to reduce motion, the scenes stay still. The plain version has no scenes.
 ### Changed
