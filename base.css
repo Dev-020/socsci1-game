@@ -204,7 +204,7 @@
   --size-backdrop-grid-square: 4;
   --space-backdrop-grid-gap: 6;
   --opacity-backdrop-grid-max: 0.3; /* the most opaque a square gets inside and next to a focus box */
-  --opacity-backdrop-grid-max-edge: 0.7; /* the vignette: the most opaque a square gets at the end of the ramp */
+  --opacity-backdrop-grid-max-edge: 1; /* the vignette: the most opaque a square gets at the end of the ramp */
   --opacity-backdrop-grid-min-edge: 0; /* the vignette: the least opaque a square gets at the end of the ramp (0: no floor) */
   --size-backdrop-grid-vignette: 160; /* the vignette's ramp from a focus box, in wireframe units */
   --motion-backdrop-grid-flicker: 0.3; /* chance per second that a square changes (a number, not a time) */
