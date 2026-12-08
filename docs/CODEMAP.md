@@ -1,8 +1,8 @@
 ---
 type: codemap
-audit-id: 2026-12-08-0eb42ed
-commit: 0eb42ed
-record: "local only (docs/audits/2026-12-08-0eb42ed/), not published"
+audit-id: 2026-12-08-637f42a
+commit: 637f42a
+record: "local only (docs/audits/2026-12-08-637f42a/), not published"
 date: 2026-12-08
 depth: file
 built-by: "Gemini 4 Neon (Antigravity, medium) Orca worker, scoped re-audit"
@@ -10,8 +10,8 @@ built-by: "Gemini 4 Neon (Antigravity, medium) Orca worker, scoped re-audit"
 
 # socsci1-game codemap
 
-Built from audit `2026-12-08-0eb42ed` at commit `0eb42ed`. To check freshness:
-`git diff --name-only 0eb42ed..HEAD`
+Built from audit `2026-12-08-637f42a` at commit `637f42a`. To check freshness:
+`git diff --name-only 637f42a..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
@@ -102,7 +102,7 @@ flowchart TD
 | Layer | Unit | Purpose | Marks |
 |---|---|---|---|
 | Pages & Presentation (rank 1) | `game-ui` | Main game page, UI router, flickering-grid page backdrop (`src/backdrop.ts`, shared across the stage, Game Information and changelog pages), stage and plain screen controllers (including the starting-conditions screen, the title-screen link to the Game Information page and the tutorial run), the tutorial guide, the commuter's line bank and pickers (thoughts, reactions and the run's epilogue), screen text and seed helpers, theme contracts, and game styles | ★ 3/2, ⟳ Y1, ⧉ B1 |
-| Pages & Presentation (rank 1) | `info-page` | Standalone Game Information page: a menu, a game data screen listing every character, ride (Bus hidden), random event and starting condition with its stats, read from the game data, and a Characters & Lore hub (one card with a portrait per character) that opens one profile screen per character (profile fields in groups, background, commuting and sources, from `src/lore.ts`); character stats cards and profiles link to each other | ★ 0/3, ⧉ B1 |
+| Pages & Presentation (rank 1) | `info-page` | Standalone Game Information page: a menu, a game data screen listing every character, ride (Bus hidden), random event and starting condition with its stats, read from the game data, and a Characters & Lore hub (one card with a portrait per character) that opens one profile screen per character (profile fields in groups, background and sources, from `src/lore.ts`); character stats cards and profiles link to each other | ★ 0/3, ⧉ B1 |
 | Pages & Presentation (rank 1) | `changelog-page` | Standalone changelog page that fetches and renders CHANGELOG.md | ★ 0/2, ⧉ B1 |
 | Pages & Presentation (rank 1) | `shared-styles` | Shared @font-face rules, design tokens (including the backdrop grid's tokens) and the `.backdrop-grid` fixed canvas rule loaded by every page | ★ 3/1, ⟳ Y1, ⧉ B1 |
 | Pages & Presentation (rank 1) | `python-prototype` | Archived CLI commuter simulation prototype | ⧉ B2 |
@@ -164,7 +164,7 @@ No module units in the record.
 | `info.html` | `info-page` | Standalone Game Information HTML document with three in-page screens (menu, game data with its Terms section, the Characters & Lore hub with its intro line) loading base.css, info.css, and compiled js/info.js; `src/info.ts` adds one profile screen per character after them | ★ 0/3 |
 | `src/info.ts` | `info-page` | Game Information page script: builds the character, ride, event and starting-condition cards from src/data.ts (fares through fare() in src/game.ts, effect text through src/format.ts), colours each condition option by its effect kind, builds the Characters & Lore hub cards and one profile screen per character (`info.html#student`, `#worker`, `#pwd`) from `src/lore.ts` with the character's portrait, links each Game Data character card (id `stats-<slug>`, the PWD titled PWD student) to its profile and back, switches screens on the URL hash, and starts the flickering backdrop grid with the `.info-page` column as its focus box; display only | ★ 1/5 |
 | `info.css` | `info-page` | Scrolling Game Information page styles matching the changelog page (with `.info-page` layered above the backdrop grid canvas): menu cards, card title bands (character theme colours on character cards), stat lists, effect-coloured option name tags, and the Characters & Lore hub and profiles (per-character band and edge colours on [data-character], hub cards with a colour band, framed pixel-art portraits, the profile header and quote, dashed group dividers, profile lists and the links between stats and profiles) | |
-| `src/lore.ts` | `info-page` | Character profiles and lore keyed by character name, display text only: a CharacterProfile per character (optional nickname, hook, quote, age, school or work, home, daily route, what they carry, a typical day, likes, dislikes, worries) plus background and commuting paragraphs and sources; every field is empty for now and shows Coming soon. on the page | |
+| `src/lore.ts` | `info-page` | Character profiles and lore keyed by character name, display text only: a CharacterProfile per character (optional nickname, hook, quote, age, school or work, home, daily route, what they carry, a typical day, likes, dislikes, worries) plus background paragraphs and sources; every field is empty for now and shows Coming soon. on the page | |
 | `python/main.py` | `python-prototype` | CLI entry point starting GameEngine | |
 | `python/engine.py` | `python-prototype` | Python CLI game loop, option selection, event rolls, and win/loss checks | |
 | `python/models.py` | `python-prototype` | Python dataclasses and default balance constants for the CLI prototype | |
@@ -232,7 +232,7 @@ Omitted: the map's depth is `file`. The record also holds 108 `symbol` units (UI
 - **G2 (page hyperlinks):** These HTML `<a href>` links are page navigation, not imports or calls:
   - between the game and the changelog (`src/ui-stage.ts:947-948`, `src/ui-plain.ts:95`, `changelog.html:14`);
   - between the game and the Game Information page (`src/ui-stage.ts:184-185`, `src/ui-plain.ts:94`, `info.html:14`);
-  - between the Game Information screens: a hub card to its profile (`src/info.ts:198`), a profile back to the hub (`src/info.ts:281`) and to the character's stats (`src/info.ts:300`), and a stats card to the profile (`src/info.ts:72`).
+  - between the Game Information screens: a hub card to its profile (`src/info.ts:198`), a profile back to the hub (`src/info.ts:281`) and to the character's stats (`src/info.ts:299`), and a stats card to the profile (`src/info.ts:72`).
 
   They are left out of the dependency edges, so the cycle checks show only module and style coupling. The commuter's learn more links go to outside pages (`X9`).
 - **G3 (`module level`):** `src/` and `python/` are flat, with no `module` units, so central units and cycles were counted at `subsystem` and `file` level only.
@@ -243,6 +243,6 @@ Omitted: the map's depth is `file`. The record also holds 108 `symbol` units (UI
   - 6 rides in `assets/transport/` (Jeepney, Train, Motorcycle, Car, Walk and Tricycle), at the paths `src/ui-stage.ts:172,801` build.
 
   `src/ui-stage.ts` also asks for scene and event art (`:168`, `:781`, `:834`), and for the Bus ride's art. These aren't in the repository yet, so those boxes show placeholder labels. `X3` stands for the whole folder; no relation is drawn to single images.
-- **G6 (class-name and data-attribute coupling):** Only custom-property references and imports are recorded as relations. But the TypeScript files also set class names and `data-*` attributes that the stylesheets select on (for example `src/ui-stage.ts:961-964`, `src/info.ts:59,144`, `data-character` at `src/info.ts:199,276`, which `info.css:329-342` selects for the character colours, and `.backdrop-grid` at `src/backdrop.ts:88`, which `base.css:342-350` styles), and query selectors to find DOM targets (`src/tutorial.ts:91-268` for highlight targets, and `src/ui.ts:30-31`, `src/info.ts:337`, `src/changelog.ts:278` for the backdrop grid's focus boxes). So the fan-in of `base.css`, `stage.css`, `style.css`, `changelog.css` and `info.css` is understated, and so is how closely `src/tutorial.ts` follows the stage's markup.
+- **G6 (class-name and data-attribute coupling):** Only custom-property references and imports are recorded as relations. But the TypeScript files also set class names and `data-*` attributes that the stylesheets select on (for example `src/ui-stage.ts:961-964`, `src/info.ts:59,144`, `data-character` at `src/info.ts:199,276`, which `info.css:329-342` selects for the character colours, and `.backdrop-grid` at `src/backdrop.ts:88`, which `base.css:342-350` styles), and query selectors to find DOM targets (`src/tutorial.ts:91-268` for highlight targets, and `src/ui.ts:30-31`, `src/info.ts:336`, `src/changelog.ts:278` for the backdrop grid's focus boxes). So the fan-in of `base.css`, `stage.css`, `style.css`, `changelog.css` and `info.css` is understated, and so is how closely `src/tutorial.ts` follows the stage's markup.
 - **G7 (`src/chatter.ts` keys):** The line bank names rides, starting-condition options, events and characters as plain strings (`src/chatter.ts:134-624`), not by import from `src/data.ts`. So no edge is drawn from `src/chatter.ts` to `src/data.ts`. Every string, including the ones the epilogue groups add, matches `src/data.ts` at this commit, and the bad-event list (`src/chatter.ts:106-112`) is every event but Clear Traffic Flow. The lines' wording, the low-meter share (`src/chatter.ts:104`) and the epilogue's band edges (`src/chatter.ts:682-709`) are content, not structure, so they were not judged.
 - **L2 Modules** and **L4 Symbols** (beyond `file` depth).
