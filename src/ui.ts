@@ -1,6 +1,6 @@
 // Entry point: picks the stage screens or, with ?ui=plain, the plain ones.
 
-import { startBackdropGrid } from "./backdrop.js";
+import { boxOf, startBackdropGrid } from "./backdrop.js";
 import { startPlainUi } from "./ui-plain.js";
 import { startStageUi } from "./ui-stage.js";
 
@@ -18,9 +18,18 @@ if (!plain) {
   color.name = "theme-color";
   color.content = getComputedStyle(document.body).getPropertyValue("--color-surface-backdrop").trim();
   document.head.append(color);
-  // The plain version has no design at all, so only the stage gets the grid.
-  startBackdropGrid();
 }
 
 if (plain) startPlainUi(app);
-else startStageUi(app);
+else {
+  startStageUi(app);
+  // The plain version has no design at all, so only the stage gets the grid.
+  // Its focus box is the console frame, stretched down over the footnote
+  // (the only text on the backdrop), so the vignette darkens around both.
+  startBackdropGrid(() =>
+    boxOf(document.querySelector(".frame")).map((frame) => {
+      const [note] = boxOf(document.querySelector(".footnote"));
+      return note ? { ...frame, bottom: Math.max(frame.bottom, note.bottom) } : frame;
+    }),
+  );
+}

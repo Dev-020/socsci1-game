@@ -1,6 +1,6 @@
 // Changelog page: fetches CHANGELOG.md, parses Keep a Changelog markdown,
 // and renders version cards and the Unreleased collapsible. Display only.
-import { startBackdropGrid } from "./backdrop.js";
+import { columnOf, startBackdropGrid } from "./backdrop.js";
 function el(tag, className = "", text) {
     const node = document.createElement(tag);
     if (className)
@@ -218,6 +218,7 @@ async function init() {
     }
 }
 if (typeof document !== "undefined") {
-    startBackdropGrid();
+    // Every card and line of text sits in the page's column: the grid's focus box.
+    startBackdropGrid(() => columnOf(document.querySelector(".changelog-page")));
     init();
 }
