@@ -46,18 +46,18 @@
 | Family | Names |
 |---|---|
 | `neutral.*` | white, black |
-| `color.surface.*` | backdrop, backdrop-glow, panel, panel-hover, card, disabled, placeholder, scrim, scrim-soft, code, subtle, subtle-hover |
+| `color.surface.*` | backdrop, backdrop-glow, backdrop-grid (`#d28222`, §7.24), panel, panel-hover, card, disabled, placeholder, scrim, scrim-soft, code, subtle, subtle-hover |
 | `color.console.*` | frame (`#d90058`), frame-light, frame-dark, knob |
 | `color.scene.*` | sky-top, sky-bottom |
 | `color.accent.*` | primary (`#6500b6`) |
 | `color.ink.*` | primary |
-| `color.text.*` | inverse, footnote (`#804400`), muted, disabled |
+| `color.text.*` | inverse, footnote (`#713b00`), muted, disabled |
 | `color.link.*` | subtle, hover |
-| `color.border.*` | disabled, subtle |
+| `color.border.*` | disabled, subtle, error (`#c5004f`, the changelog's error card on the backdrop) |
 | `color.mask.*` | opaque |
 | `color.fill.*` | meter-track, hover-light, badge |
 | `color.shadow.*` | frame-glow |
-| `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#766d51`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
+| `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#6b6247`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
 | `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
 | `color.surface.card-band` | `#ffdcaf` (backdrop mixed 50% with white): default title band on Game Information cards |
@@ -80,14 +80,15 @@
 | `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel, scene-recess |
 | `shadow.page.*` | card |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
-| `motion.*` | duration.{fast,normal,slow,none,drive,epilogue-char}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest} |
-| `opacity.*` | disabled, visible |
+| `motion.*` | duration.{fast,normal,slow,none,drive,epilogue-char}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest}, backdrop-grid.{flicker,tick} (§7.24) |
+| `opacity.*` | disabled, visible, backdrop-grid.{max,max-edge,min-edge} (§7.24) |
+| `size.backdrop-grid.*`, `space.backdrop-grid.*` | square, vignette; gap: unitless wireframe units read by `src/backdrop.ts` (§7.24) |
 | `layout.*` | screen.{x,y,w,h}, panel-col.x, panel-row-top.y, stat-bar.{x,w}, stat-money.y, stat-energy.y, btn.h, turn-content.x |
 <!-- /generated:token-names -->
 
 ## 4. Tokens: other
 
-Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, and shared `layout.*` tokens appear in §3. One-off stage coordinates live in [`layout-map.md`](design-system/layout-map.md) without tokens; stacking uses DOM order (no `z-index` tokens).
+Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, and shared `layout.*` tokens appear in §3. One-off stage coordinates live in [`layout-map.md`](design-system/layout-map.md) without tokens; stacking uses DOM order (no `z-index` tokens). The one exception is the backdrop grid's canvas (`z-index: 0`) with the content pages' columns above it (`z-index: 1`), §7.24.
 
 ## 5. Themes
 
@@ -99,7 +100,7 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
   | Theme | Fill | Hover | Edge |
   |---|---|---|---|
   | Student | `color.surface.panel` (`#a783c5`, the default) | `#b898d3` | `color.accent.primary` (`#6500b6`) |
-  | Worker | `color.theme.worker-panel` (`#c39b6a`) | `#cfaf88` | `color.theme.worker-edge` (`#766d51`) |
+  | Worker | `color.theme.worker-panel` (`#c39b6a`) | `#cfaf88` | `color.theme.worker-edge` (`#6b6247`) |
   | PWD | `color.theme.pwd-panel` (`#fb6070`) | `#fc808d` | `color.theme.pwd-edge` (`#c2095a`) |
 
   The select cards (`.card-1`, `.card-2`) use the same theme tokens. Hover shades are the fill mixed with about 20% white.
@@ -116,6 +117,7 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
 | Flag, money, energy bars | `motion.duration.slow` | `stage.css:416,652,674` |
 | Vehicle drive & fallback | `motion.duration.drive`, `motion.timeout.move` | `stage.css:980`, `src/ui-stage.ts:18` |
 | Portrait swipe settle | `motion.delay.swipe-settle` | `src/ui-stage.ts:19` |
+| Backdrop grid flicker | `motion.backdrop-grid.{tick,flicker}` | `src/backdrop.ts` (§7.24); still under reduced motion |
 
 **Reduced motion:** `@media (prefers-reduced-motion: reduce)` sets `transition-duration: 0s !important` and `animation-duration: 0s !important` (`stage.css:733-738`).
 
@@ -148,6 +150,7 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 | 7.21 | [Tutorial guide](design-system/components/tutorial-guide.md) | C65 (planned), C11 copy `tutorial-btn` |
 | 7.22 | [Reaction strip](design-system/components/reaction-strip.md) | C61 (planned) |
 | 7.23 | [Epilogue screen](design-system/components/epilogue-screen.md) | C66–C68 (planned) |
+| 7.24 | [Backdrop grid](design-system/components/backdrop-grid.md) | planned (#024) |
 
 ## 8. Patterns
 
@@ -157,14 +160,14 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 
 ## 9. Accessibility
 
-WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, 157 pairs, including each theme's own pairs).
+WCAG 2.2 AA: 4.5:1 text (3:1 headings `font.size.stage >= 48` or `font.size.page >= 24px`); 3:1 UI edges; 2.4.7 focus visible via hover effect (no outline box); reduced motion honored; color never alone. Outlined text uses its halo as ground (`contrast.md`, including each theme's own pairs). Every pair on the backdrop is also checked on the backdrop grid's darkest square near content (§7.24).
 
 **Remaining failing pairs (16 of 157 in `contrast.md`; all accepted or exempt):**
 
 | Group | Failing pairs (`ratio` / `needs`) | Status |
 |---|---|---|
 | `panel-text` (5) | `color.text.inverse` on `.card-0` (`3.14`), `.card-1` (`2.56`), `.card-2` (`3.00`), `.option-pill` (`3.14`), `.unreleased-badge` (`3.14` vs `4.5`) | Accepted by owner 2026-11-21 (`.card-1` was `2.48` before #007) |
-| `themes` (4) | `.option-pill` label in white on the Worker (`2.56`) and PWD (`3.00` vs `4.5`) fills; theme edge on its own panel fill (portrait, panel buttons, life icons, badge, speech borders): Worker (`2.02`), PWD (`2.01` vs `3.0`) | Accepted by owner 2026-11-30 (#007): the first matches the accepted panel-text gap, the second is drawn that way in the mockups. (The Worker `.imgbox-label` gap closed when the Worker edge went to `#766d51`, 2026-12-07.) |
+| `themes` (4) | `.option-pill` label in white on the Worker (`2.56`) and PWD (`3.00` vs `4.5`) fills; theme edge on its own panel fill (portrait, panel buttons, life icons, badge, speech borders): Worker (`2.37`), PWD (`2.01` vs `3.0`) | Accepted by owner 2026-11-30 (#007): the first matches the accepted panel-text gap, the second is drawn that way in the mockups. (The Worker `.imgbox-label` gap closed when the Worker edge went to `#766d51`, 2026-12-07; it is `#6b6247` since #024, which also raises its own-panel ratio to `2.37`.) |
 | `meters` (5) | `.money-bar` border (`1.04`), `.money-fill` (`2.14`), `.energy-seg` border (`1.53`), `.energy-seg` fill (`2.26`), continuous `.energy-bar` border (`1.53` vs `3.0`) | Accepted by owner 2026-11-21 |
 | `disabled` (2) | `.option:disabled .option-pill` (`2.60`), `.option:disabled .option-line` (`4.22` vs `4.5`) | WCAG 1.4.3 disabled-control exempt |
 

@@ -5,6 +5,10 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+### Added
+- The orange background around the game, the Game Information page and the changelog now has a grid of small squares that slowly flicker. The squares are faint next to the console and the text, and get darker towards the edges of the screen. If your device is set to reduce motion, the grid stays still. The plain version has no grid.
+### Changed
+- The version and seed line under the console, the Worker's outline colour and the changelog's error box border are a shade darker, so they stay easy to read over the grid.
 
 ## [0.18.0] - 2026-12-07
 ### Added

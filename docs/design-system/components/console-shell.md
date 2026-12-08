@@ -5,7 +5,7 @@
 1. **Purpose:** Establishes the 16:9 arcade cabinet shell—scaled stage container, beveled outer bezel, and decorative side dials—that frames every screen of the stage UI.
 2. **When to use:** Always present as the persistent outer chrome of the stage UI (`index.html`). Do not use in plain mode (`?ui=plain`) or on the changelog page.
 3. **Anatomy:**
-   - **Stage root (`.stage`):** 16:9 container scaled by `--px`, base text in `color.text.inverse` and `font.family.body`, centered inside the safe-area viewport over `color.surface.backdrop` and `color.surface.backdrop-glow`.
+   - **Stage root (`.stage`):** 16:9 container scaled by `--px`, base text in `color.text.inverse` and `font.family.body`, centered inside the safe-area viewport over `color.surface.backdrop` and `color.surface.backdrop-glow`, with the flickering backdrop grid behind it ([`backdrop-grid.md`](backdrop-grid.md)). The frame and footnote are the grid's focus box.
    - **Outer bezel (`.frame`):** Beveled cabinet body with horizontal gradient `color.console.frame` to `color.console.frame-light`, corner radius `radius.stage.62`, `shadow.stage.frame-bevel`, and `shadow.stage.frame-glow`.
    - **Hardware knobs (`.knob`):** Left and right circular dials using the bezel gradient, `shadow.stage.knob-bevel`, inner recess `color.console.frame-dark`, and front cap `color.console.knob`.
 4. **Variants:**

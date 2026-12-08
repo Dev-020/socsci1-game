@@ -40,6 +40,7 @@ A **screen** is a single state within a page, swapped in place without a page re
 **Pages share a look, not code:**
 - **Design tokens and fonts:** Shared `@font-face` declarations, typography tokens, and core color palettes live in `base.css`. Every page loads `base.css` before its page-specific stylesheet.
 - **Utilities and helpers:** Keep code duplication low without over-abstracting prematurely. A helper like `el()` is kept local to each page's module until extraction into a shared utility is clearly cleaner and necessary.
+- **The backdrop grid** (`src/backdrop.ts`) is shared by every designed page: each page's entry module starts it with its own focus box (the console frame and footnote, or the text column). A new designed page starts it too; the plain version never does.
 
 ---
 

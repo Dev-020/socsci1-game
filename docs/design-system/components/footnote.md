@@ -13,7 +13,7 @@
    - Select screen: empty string.
 5. **States:** Static text and native `<a>` link; no custom hover or focus rules beyond browser link defaults.
 6. **Behaviour:** Clicking the title-screen link navigates to `changelog.html`.
-7. **Accessibility:** `color.text.footnote` (`#804400`) on `color.surface.backdrop` (`#ffb95f`) measures `4.50:1`, meeting the `4.5:1` requirement for `42*--px` text (`contrast.md`).
+7. **Accessibility:** `color.text.footnote` (`#713b00`) measures `5.31:1` on `color.surface.backdrop` (`#ffb95f`) and `4.50:1` on the backdrop grid's darkest square next to content (§7.24), meeting `4.5:1` (`contrast.md`). It sits inside the grid's focus box and keeps its line's height when empty (`min-height: 1lh`), so the box covers it on every screen.
 8. **Status:** `matches` (`C7`, `C58`)
 
 **Copies today:**
