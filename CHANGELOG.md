@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+
+## [0.21.0] - 2026-12-09
 ### Changed
 - The character profiles on the Game Information page are now written: Bea the student, Mateo the worker and Dawn the PWD student each have their own quote, age, school or work, home, what they carry, a typical day, likes, dislikes, worries and background. Each card in Characters & Lore shows the character's quote. Their daily route and sources still say "Coming soon."
 
