@@ -1,17 +1,17 @@
 ---
 type: codemap
-audit-id: 2026-12-08-d2e66db
-commit: d2e66db
-record: "local only (docs/audits/2026-12-08-d2e66db/), not published"
-date: 2026-12-08
+audit-id: 2026-12-09-4eb3e57
+commit: 4eb3e57
+record: "local only (docs/audits/2026-12-09-4eb3e57/), not published"
+date: 2026-12-09
 depth: file
-built-by: "Gemini 4 Neon (Antigravity, medium) Orca worker, full re-audit"
+built-by: "Gemini 4 Neon (Antigravity, medium) Orca worker, scoped re-audit"
 ---
 
 # socsci1-game codemap
 
-Built from audit `2026-12-08-d2e66db` at commit `d2e66db`. To check freshness:
-`git diff --name-only d2e66db..HEAD`
+Built from audit `2026-12-09-4eb3e57` at commit `4eb3e57`. To check freshness:
+`git diff --name-only 4eb3e57..HEAD`
 
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
@@ -165,7 +165,7 @@ No module units in the record.
 | `info.html` | `info-page` | Standalone Game Information HTML document with three in-page screens (menu, game data with its Terms section, the Characters & Lore hub with its intro line) loading base.css, info.css, and compiled js/info.js; `src/info.ts` adds one profile screen per character after them | ★ 0/3 |
 | `src/info.ts` | `info-page` | Game Information page script: builds the character, ride, event and starting-condition cards from src/data.ts (fares through fare() in src/game.ts, effect text through src/format.ts), colours each condition option by its effect kind, builds the Characters & Lore hub cards and one profile screen per character (`info.html#student`, `#worker`, `#pwd`) from `src/lore.ts` with the character's portrait, links each Game Data character card (id `stats-<slug>`, the PWD titled PWD student) to its profile and back, switches screens on the URL hash, and starts the flickering backdrop grid with the `.info-page` column as its focus box; display only | ★ 1/5 |
 | `info.css` | `info-page` | Scrolling Game Information page styles matching the changelog page (with `.info-page` layered above the backdrop grid canvas): menu cards, card title bands (character theme colours on character cards), stat lists, effect-coloured option name tags, and the Characters & Lore hub and profiles (per-character band and edge colours on `[data-character]`, hub cards with a colour band, framed pixel-art portraits, the profile header and quote, dashed group dividers, profile lists and the links between stats and profiles) | |
-| `src/lore.ts` | `info-page` | Character profiles and lore keyed by character name, display text only: a CharacterProfile per character (optional nickname, hook, quote, age, school or work, home, daily route, what they carry, a typical day, likes, dislikes, worries) plus background paragraphs and sources; every field is empty for now and shows Coming soon. on the page | |
+| `src/lore.ts` | `info-page` | Character profiles and lore keyed by character name, display text only: a CharacterProfile per character (optional nickname, hook, quote, age, school or work, home, daily route, what they carry, a typical day, likes, dislikes, worries) plus background paragraphs and sources; profiles and backgrounds are filled for all three characters, while daily route and sources remain empty and show Coming soon. on the page | |
 | `python/main.py` | `python-prototype` | CLI entry point starting GameEngine | |
 | `python/engine.py` | `python-prototype` | Python CLI game loop, option selection, event rolls, and win/loss checks | |
 | `python/models.py` | `python-prototype` | Python dataclasses and default balance constants for the CLI prototype | |
