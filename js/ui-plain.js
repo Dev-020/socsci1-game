@@ -66,10 +66,11 @@ function conditionsHtml(current) {
     });
     return `<h2>Conditions</h2><ul class="conditions">${lines.join("")}</ul>`;
 }
+const plainName = (character) => character.name === "PWD" ? "PWD student" : character.name;
 function renderSelect() {
     const buttons = CHARACTERS.map((character, index) => `
       <button data-character="${index}">
-        ${character.name}
+        ${plainName(character)}
         <small>
           ${peso(character.money)} · ${character.energy} energy ·
           ${character.discount ? "Discounted fares" : "Regular fares"}
@@ -97,7 +98,7 @@ function renderPlay(current) {
     const { player, seed, distanceLeft, turn, offers } = current;
     const traveled = TOTAL_DISTANCE_KM - distanceLeft;
     app.innerHTML = `
-    <h1>${player.name}</h1>
+    <h1>${plainName(player)}</h1>
     <p class="muted">Seed: ${seed}</p>
     <p>Money: ${peso(player.money)}</p>
     ${bar("Energy", `${player.energy}/${player.maxEnergy}`, (player.energy / player.maxEnergy) * 100)}

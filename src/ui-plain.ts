@@ -1,6 +1,7 @@
 // Plain screens and click handling. All game rules live in game.ts.
 
 import { CHARACTERS, TOTAL_DISTANCE_KM, VERSION } from "./data.js";
+import type { Character } from "./data.js";
 import { Game } from "./game.js";
 import type { Offer, TurnReport } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, peso, seedFromLink, entropySeed } from "./format.js";
@@ -74,11 +75,14 @@ function conditionsHtml(current: Game): string {
   return `<h2>Conditions</h2><ul class="conditions">${lines.join("")}</ul>`;
 }
 
+const plainName = (character: Character): string =>
+  character.name === "PWD" ? "PWD student" : character.name;
+
 function renderSelect(): void {
   const buttons = CHARACTERS.map(
     (character, index) => `
       <button data-character="${index}">
-        ${character.name}
+        ${plainName(character)}
         <small>
           ${peso(character.money)} · ${character.energy} energy ·
           ${character.discount ? "Discounted fares" : "Regular fares"}
@@ -111,7 +115,7 @@ function renderPlay(current: Game): void {
   const traveled = TOTAL_DISTANCE_KM - distanceLeft;
 
   app.innerHTML = `
-    <h1>${player.name}</h1>
+    <h1>${plainName(player)}</h1>
     <p class="muted">Seed: ${seed}</p>
     <p>Money: ${peso(player.money)}</p>
     ${bar("Energy", `${player.energy}/${player.maxEnergy}`, (player.energy / player.maxEnergy) * 100)}
