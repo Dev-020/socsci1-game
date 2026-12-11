@@ -2,6 +2,10 @@
 
 **Biyahe** is a Metro Manila commuting game built with raw HTML, CSS, and TypeScript (no frameworks, no npm packages) for a SOCSCI1 capstone. You pick one of three characters — the **Student**, the **Worker**, or the **PWD student** — and try to travel 20 km without running out of energy or money. Each run rolls starting conditions (such as weather and daily factors), offers one ride per turn from up to three available choices, and can trigger random events after a ride.
 
+## About
+
+This game is for academic purposes only. It was developed by a group of college students as the final capstone project for their course.
+
 ## Play it
 
 Live site: <https://dev-020.github.io/socsci1-game/>
