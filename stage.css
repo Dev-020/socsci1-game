@@ -470,6 +470,15 @@ button:focus-visible {
   font-size: var(--font-size-stage-74);
 }
 
+/* Best-effort tap area on phones (#033): ~6 * var(--px) stays inside the ~8 * var(--px)
+   vertical gaps to start (above) and .info-btn (below); capped by neighbour spacing at
+   ~51.5 x 21 px at 375x667 (does not meet WCAG 2.5.8 spacing exception). */
+.tutorial-btn::after {
+  content: "";
+  position: absolute;
+  inset: max(calc(-6 * var(--px)), min(0px, calc((100% - var(--size-page-tap-target)) / 2))) 0;
+}
+
 /* Game info: a link under tutorial, the same size. */
 .info-btn {
   top: calc(780 * var(--px));
@@ -477,6 +486,17 @@ button:focus-visible {
   text-align: center;
   text-decoration: none;
   font-size: var(--font-size-stage-74);
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033); -2 * var(--px) stays clear of .tutorial-btn
+   (~8 * var(--px) gap above) while growing downward into open space below */
+.info-btn::after {
+  content: "";
+  position: absolute;
+  top: max(calc(-2 * var(--px)), min(0px, calc((100% - var(--size-page-tap-target)) / 2)));
+  bottom: min(0px, calc((100% - var(--size-page-tap-target)) / 2), calc(100% - var(--size-page-tap-target) + 2 * var(--px)));
+  left: 0;
+  right: 0;
 }
 
 .footnote {
@@ -490,8 +510,17 @@ button:focus-visible {
 }
 
 .footnote a {
+  position: relative;
+  display: inline-block;
   color: inherit;
   text-decoration: underline;
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.footnote a::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2));
 }
 
 /* ---------- select screen ---------- */
@@ -930,6 +959,13 @@ button:focus-visible {
   text-decoration: underline;
 }
 
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.chatter-source::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2)) 0;
+}
+
 .speech {
   left: calc(1290 * var(--px));
   top: calc(640 * var(--px)); /* anchored at the top: an opened line grows down into the panel */
@@ -1111,14 +1147,32 @@ button:focus-visible {
 }
 
 .life-icon {
+  position: relative;
   width: calc(62 * var(--px));
   height: calc(62 * var(--px));
   padding: 0;
   border: var(--border-width-stage-3) solid var(--color-accent-primary);
   border-radius: var(--radius-stage-8);
   background: none;
-  overflow: hidden;
   transition: transform var(--motion-duration-fast);
+}
+
+/* clip the icon art inside the border without clipping the ::after tap area */
+.life-icon > .imgbox {
+  border-radius: calc(var(--radius-stage-8) - var(--border-width-stage-3));
+}
+
+/* Best-effort tap area on phones (#033): -13 * var(--px) is just under half the gap between
+   the 4 icons in .life-row ((330 - 4 * 62) / 3 / 2 ≈ 13.67 * var(--px)); horizontal reach is
+   capped by neighbour spacing at ~16 x 24.5 px at 375x667 (does not meet WCAG 2.5.8 spacing
+   exception; reaches 25 x 25 px at 667x375). */
+.life-icon::after {
+  content: "";
+  position: absolute;
+  top: min(0px, calc((100% - var(--size-page-tap-target)) / 2));
+  bottom: min(0px, calc((100% - var(--size-page-tap-target)) / 2));
+  left: max(calc(-13 * var(--px)), min(0px, calc((100% - var(--size-page-tap-target)) / 2)));
+  right: max(calc(-13 * var(--px)), min(0px, calc((100% - var(--size-page-tap-target)) / 2)));
 }
 
 .life-icon:hover,
@@ -1184,6 +1238,32 @@ button:focus-visible {
 .return-btn {
   top: calc(772 * var(--px));
   left: calc(1375 * var(--px));
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.panel-btn.begin-btn::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2)) 0;
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033); split the 19 * var(--px) gap between continue and return */
+.continue-btn::after {
+  content: "";
+  position: absolute;
+  top: min(0px, calc((100% - var(--size-page-tap-target)) / 2), calc(100% - var(--size-page-tap-target) + 8 * var(--px)));
+  bottom: max(calc(-8 * var(--px)), min(0px, calc((100% - var(--size-page-tap-target)) / 2)));
+  left: 0;
+  right: 0;
+}
+
+.return-btn::after {
+  content: "";
+  position: absolute;
+  top: max(calc(-8 * var(--px)), min(0px, calc((100% - var(--size-page-tap-target)) / 2)));
+  bottom: min(0px, calc((100% - var(--size-page-tap-target)) / 2), calc(100% - var(--size-page-tap-target) + 8 * var(--px)));
+  left: 0;
+  right: 0;
 }
 
 .panel-btn:hover,
@@ -1265,8 +1345,17 @@ button:focus-visible {
 
 /* continue >> sits at the box's bottom right, in the panel buttons' look */
 .epilogue-btn {
+  position: relative;
+  left: auto;
   display: block;
   align-self: flex-end;
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.epilogue-btn::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2)) 0;
 }
 
 /* the panel buttons' light hover doesn't show on the white box */
@@ -1576,6 +1665,7 @@ button:focus-visible {
 }
 
 .ending-btn {
+  position: relative;
   flex: none;
   width: calc(400 * var(--px));
   height: var(--layout-btn-h);
@@ -1585,6 +1675,13 @@ button:focus-visible {
   color: var(--color-text-inverse);
   font-size: var(--font-size-stage-58);
   text-shadow: var(--shadow-stage-text-outline-ink), var(--shadow-stage-text-sm);
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.ending-btn::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2)) 0;
 }
 
 .ending-btn:hover,
@@ -1667,6 +1764,7 @@ button:focus-visible {
 
 .tut-hide,
 .tut-skip {
+  position: relative;
   background: none;
   border: 0;
   padding: 0;
@@ -1675,7 +1773,16 @@ button:focus-visible {
   text-decoration: underline;
 }
 
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.tut-hide::after,
+.tut-skip::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2));
+}
+
 .tut-next {
+  position: relative;
   font-size: calc(var(--tut-font) * 0.9);
   color: var(--color-text-inverse);
   background: var(--color-accent-primary);
@@ -1683,6 +1790,13 @@ button:focus-visible {
   border-radius: 999px;
   padding: calc(var(--tut-font) * 0.1) calc(var(--tut-font) * 0.6);
   transition: transform var(--motion-duration-fast);
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.tut-next::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2)) 0;
 }
 
 .tut-next:hover,
@@ -1728,6 +1842,13 @@ button:focus-visible {
   border: 0;
   border-radius: 999px;
   padding: calc(var(--tut-font) * 0.15) calc(var(--tut-font) * 0.6);
+}
+
+/* tap area ≥ 24 px on phones (WCAG 2.5.8, #033) */
+.tut-tab::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((100% - var(--size-page-tap-target)) / 2)) 0;
 }
 
 /* Collapsed, the bubble is still placed (so the tab can take its spot) but not seen. */

@@ -172,6 +172,7 @@
   --space-page-changelog-max: 720px;
   --size-page-portrait-hub: 96px; /* character portrait on a Characters & Lore hub card (#020) */
   --size-page-portrait-profile: 160px; /* character portrait on a profile screen (#020) */
+  --size-page-tap-target: 24px; /* WCAG 2.2 SC 2.5.8 minimum tap target (#033) */
 
   /* Radius (page scale) */
   --radius-page-4: 4px;
