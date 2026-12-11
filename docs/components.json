@@ -1,11 +1,11 @@
 {
-  "audit-id": "2026-11-22-a161d07",
-  "commit": "a161d07",
-  "record": "local only (docs/audits/2026-11-22-a161d07/), not published",
-  "date": "2026-11-22",
+  "audit-id": "2026-12-11-e4d976a",
+  "commit": "e4d976a",
+  "record": "local only (docs/audits/2026-12-11-e4d976a/), not published",
+  "date": "2026-12-11",
   "design-system": {
     "path": "docs/DESIGN_SYSTEM.md",
-    "last-reviewed": "2026-11-22"
+    "last-reviewed": "2026-12-11"
   },
   "built-by": "a local generator script (not published)",
   "entries": [
@@ -20,23 +20,50 @@
       "uses": [
         {
           "id": "R103",
-          "evidence": "src/changelog.ts:275"
+          "evidence": "src/changelog.ts:279"
         }
       ],
       "variants": [],
       "states": [
         {
           "name": "loading",
-          "evidence": "changelog.html:23"
-        },
-        {
-          "name": "error",
-          "evidence": "src/changelog.ts:260"
+          "evidence": "changelog.css:73"
         }
       ],
       "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/changelog-page.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C62",
+      "record-id": "C62",
+      "unit": "src/ui-stage.ts:conditionsLayer",
+      "name": "conditions-screen",
+      "kind": "screen",
+      "path": "src/ui-stage.ts",
+      "purpose": "Starting-conditions screen layer (.layer-conditions); gets .revealed when every reel has stopped",
+      "uses": [
+        {
+          "id": "R117",
+          "evidence": "src/ui-stage.ts:394"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "conditions",
+          "evidence": "stage.css:297"
+        },
+        {
+          "name": "revealed",
+          "evidence": "stage.css:578"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/conditions-screen.md",
       "status": "matches",
       "confidence": "CONFIRMED"
     },
@@ -51,18 +78,14 @@
       "uses": [
         {
           "id": "R69",
-          "evidence": "src/ui-stage.ts:229"
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
       "states": [
         {
-          "name": "default",
-          "evidence": "stage.css:224"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:233"
+          "name": "ending",
+          "evidence": "stage.css:302"
         }
       ],
       "props": [],
@@ -72,38 +95,98 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C66",
+      "record-id": "C66",
+      "unit": "src/ui-stage.ts:epilogueLayer",
+      "name": "epilogue-screen",
+      "kind": "screen",
+      "path": "src/ui-stage.ts",
+      "purpose": "Epilogue screen overlay layer (.layer-epilogue) with its lighter scrim (.epilogue-scrim), shown over the turn layer between the last result and the ending",
+      "uses": [
+        {
+          "id": "R194",
+          "evidence": "src/ui-stage.ts:394"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "epilogue",
+          "evidence": "stage.css:301"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/epilogue-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C59",
+      "record-id": "C59",
+      "unit": "info.html",
+      "name": "game-info-page",
+      "kind": "screen",
+      "path": "info.html",
+      "purpose": "Standalone Game Information HTML document with three in-page screens (menu, game data with its Terms section, the Characters & Lore hub with its intro line) loading base.css, info.css, and compiled js/info.js; src/info.ts adds one profile screen per character after them",
+      "uses": [
+        {
+          "id": "R143",
+          "evidence": "src/info.ts:336-337"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "menu",
+          "evidence": "src/info.ts:317"
+        },
+        {
+          "name": "data",
+          "evidence": "src/info.ts:317"
+        },
+        {
+          "name": "lore",
+          "evidence": "src/info.ts:317"
+        },
+        {
+          "name": "profile",
+          "evidence": "src/info.ts:317"
+        }
+      ],
+      "props": [
+        {
+          "name": "hash",
+          "note": "URL hash selecting menu, #data/#stats-*, #lore, or #student/#worker/#pwd"
+        }
+      ],
+      "raw-values": [
+        "V10"
+      ],
+      "spec": "docs/design-system/components/info-page.md",
+      "status": "drifts",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C43",
       "record-id": "C43",
       "unit": "src/ui-plain.ts:renderOutcome",
       "name": "plain-outcome-screen",
       "kind": "screen",
       "path": "src/ui-plain.ts",
-      "purpose": "Renders the plain win/loss outcome screen into #app",
+      "purpose": "Renders the plain win/loss outcome screen into #app, with the epilogue line right under the heading",
       "uses": [
         {
           "id": "R95",
-          "evidence": "src/ui-plain.ts:118"
+          "evidence": "src/ui-plain.ts:161"
         }
       ],
-      "variants": [
-        {
-          "name": "WIN",
-          "evidence": "src/ui-plain.ts:91"
-        },
-        {
-          "name": "BURNOUT",
-          "evidence": "src/ui-plain.ts:97"
-        },
-        {
-          "name": "STRANDED",
-          "evidence": "src/ui-plain.ts:102"
-        }
-      ],
+      "variants": [],
       "states": [],
       "props": [
         {
-          "name": "current",
-          "note": "Game instance state"
+          "name": "snapshot",
+          "note": "Snapshot win/lose phase and summary stats"
         }
       ],
       "raw-values": [],
@@ -122,12 +205,17 @@
       "uses": [
         {
           "id": "R96",
-          "evidence": "src/ui-plain.ts:119"
+          "evidence": "src/ui-plain.ts:162"
         }
       ],
       "variants": [],
       "states": [],
-      "props": [],
+      "props": [
+        {
+          "name": "snapshot",
+          "note": "Snapshot turn state, offers, lastOutcome"
+        }
+      ],
       "raw-values": [],
       "spec": "docs/design-system/components/plain-ui.md",
       "status": "matches",
@@ -140,18 +228,63 @@
       "name": "plain-select-screen",
       "kind": "screen",
       "path": "src/ui-plain.ts",
-      "purpose": "Renders the plain character-select screen into #app",
+      "purpose": "Renders the plain character-select screen, with the Game info and changelog links, into #app",
       "uses": [
         {
           "id": "R94",
-          "evidence": "src/ui-plain.ts:117"
+          "evidence": "src/ui-plain.ts:160"
         }
       ],
       "variants": [],
       "states": [],
-      "props": [],
+      "props": [
+        {
+          "name": "snapshot",
+          "note": "Snapshot character list"
+        }
+      ],
       "raw-values": [],
       "spec": "docs/design-system/components/plain-ui.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C71",
+      "record-id": "C71",
+      "unit": "src/info.ts:profileScreen",
+      "name": "profile-screen",
+      "kind": "screen",
+      "path": "src/info.ts",
+      "purpose": "Builds a character's profile screen (section.info-screen.profile, id <slug>, data-character, hidden): a back link to the hub, a header with the portrait, name, optional nickname and quote, the Profile, Background and Sources cards, and a link to the character's stats in Game Data",
+      "uses": [
+        {
+          "id": "R181",
+          "evidence": "src/info.ts:335"
+        }
+      ],
+      "variants": [
+        {
+          "name": "student",
+          "evidence": "src/info.ts:279"
+        },
+        {
+          "name": "worker",
+          "evidence": "src/info.ts:279"
+        },
+        {
+          "name": "pwd",
+          "evidence": "src/info.ts:279"
+        }
+      ],
+      "states": [],
+      "props": [
+        {
+          "name": "character",
+          "note": "Character entry for profile, background, and sources"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/info-page.md",
       "status": "matches",
       "confidence": "CONFIRMED"
     },
@@ -166,18 +299,14 @@
       "uses": [
         {
           "id": "R46",
-          "evidence": "src/ui-stage.ts:229"
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
       "states": [
         {
           "name": "default",
-          "evidence": "stage.css:224"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:228"
+          "evidence": "stage.css:296"
         }
       ],
       "props": [],
@@ -193,22 +322,22 @@
       "name": "title-screen",
       "kind": "screen",
       "path": "src/ui-stage.ts",
-      "purpose": "Title screen layer (.layer-title) holding game title, tagline, and start button",
+      "purpose": "Title screen layer (.layer-title) holding game title, tagline, start button, tutorial button and game info link",
       "uses": [
         {
           "id": "R44",
-          "evidence": "src/ui-stage.ts:229"
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
       "states": [
         {
           "name": "default",
-          "evidence": "stage.css:224"
+          "evidence": "stage.css:295"
         },
         {
           "name": "selected",
-          "evidence": "stage.css:227"
+          "evidence": "stage.css:296"
         }
       ],
       "props": [],
@@ -228,30 +357,22 @@
       "uses": [
         {
           "id": "R49",
-          "evidence": "src/ui-stage.ts:229"
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
       "states": [
         {
-          "name": "default",
-          "evidence": "stage.css:224"
-        },
-        {
           "name": "turn",
-          "evidence": "src/ui-stage.ts:491"
+          "evidence": "stage.css:298"
         },
         {
           "name": "moving",
-          "evidence": "src/ui-stage.ts:394"
+          "evidence": "stage.css:299"
         },
         {
           "name": "result",
-          "evidence": "src/ui-stage.ts:408"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:229"
+          "evidence": "stage.css:300"
         }
       ],
       "props": [],
@@ -271,11 +392,11 @@
       "uses": [
         {
           "id": "R99",
-          "evidence": "src/changelog.ts:207"
+          "evidence": "src/changelog.ts:209"
         },
         {
           "id": "R100",
-          "evidence": "src/changelog.ts:235"
+          "evidence": "src/changelog.ts:237"
         }
       ],
       "variants": [
@@ -319,31 +440,31 @@
       "uses": [
         {
           "id": "R47",
-          "evidence": "src/ui-stage.ts:146"
+          "evidence": "src/ui-stage.ts:269"
         }
       ],
       "variants": [
         {
           "name": "card-0",
-          "evidence": "stage.css:345"
+          "evidence": "stage.css:542"
         },
         {
           "name": "card-1",
-          "evidence": "stage.css:351"
+          "evidence": "stage.css:550"
         },
         {
           "name": "card-2",
-          "evidence": "stage.css:357"
+          "evidence": "stage.css:556"
         }
       ],
       "states": [
         {
           "name": "hover",
-          "evidence": "stage.css:328"
+          "evidence": "stage.css:524"
         },
         {
           "name": "focus",
-          "evidence": "stage.css:329"
+          "evidence": "stage.css:525"
         },
         {
           "name": "disabled",
@@ -353,11 +474,113 @@
       "props": [
         {
           "name": "character",
-          "note": "character name, starting money, maxEnergy, and portrait art"
+          "note": "index and theme slug for card colour and stats"
         }
       ],
       "raw-values": [],
       "spec": "docs/design-system/components/select-screen-and-character-card.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C60",
+      "record-id": "C60",
+      "unit": "src/theme.ts",
+      "name": "character-theme-variants",
+      "kind": "composite",
+      "path": "src/theme.ts",
+      "purpose": "CharacterTheme contracts (meter styles, optional badge), DEFAULT_THEME, and per-character theme lookup; colours live in CSS, not here",
+      "uses": [],
+      "variants": [
+        {
+          "name": "student",
+          "evidence": "src/theme.ts:16"
+        },
+        {
+          "name": "worker",
+          "evidence": "src/theme.ts:24"
+        },
+        {
+          "name": "pwd",
+          "evidence": "src/theme.ts:32"
+        }
+      ],
+      "states": [],
+      "props": [
+        {
+          "name": "id",
+          "note": "character theme slug"
+        },
+        {
+          "name": "energyBarStyle",
+          "note": "segmented | continuous"
+        },
+        {
+          "name": "moneyDisplayStyle",
+          "note": "bar | digital"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/DESIGN_SYSTEM.md#5-themes",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C78",
+      "record-id": "C78",
+      "unit": "src/ui-stage.ts:conditionTip",
+      "name": "cond-tip",
+      "kind": "composite",
+      "path": "src/ui-stage.ts",
+      "purpose": "Shared role=tooltip box (.cond-tip, #cond-tip) describing the hovered, focused or pinned life icon",
+      "uses": [
+        {
+          "id": "R121",
+          "evidence": "src/ui-stage.ts:356"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "shown",
+          "evidence": "src/ui-stage.ts:704"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/life-row.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C79",
+      "record-id": "C79",
+      "unit": "src/ui-stage.ts:conditionCard",
+      "name": "condition-card",
+      "kind": "composite",
+      "path": "src/ui-stage.ts",
+      "purpose": "Builds a .cond-card with its category label, a .cond-reel strip of the category's icons, and a scrolling .cond-body text; nested in startStageUi",
+      "uses": [
+        {
+          "id": "R123",
+          "evidence": "src/ui-stage.ts:608"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "stopped",
+          "evidence": "stage.css:704"
+        }
+      ],
+      "props": [
+        {
+          "name": "condition",
+          "note": "Condition category, option, description, effects"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/conditions-screen.md",
       "status": "matches",
       "confidence": "CONFIRMED"
     },
@@ -372,28 +595,63 @@
       "uses": [
         {
           "id": "R70",
-          "evidence": "src/ui-stage.ts:227"
+          "evidence": "src/ui-stage.ts:392"
         }
       ],
       "variants": [
         {
           "name": "win",
-          "evidence": "src/ui-stage.ts:30"
+          "evidence": "stage.css:1544"
         },
         {
           "name": "lose",
-          "evidence": "stage.css:916"
+          "evidence": "stage.css:1548"
         }
       ],
       "states": [],
-      "props": [
-        {
-          "name": "outcome",
-          "note": "WIN | BURNOUT | STRANDED"
-        }
-      ],
+      "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/ending-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C68",
+      "record-id": "C68",
+      "unit": "src/ui-stage.ts:epilogueBox",
+      "name": "epilogue-box",
+      "kind": "composite",
+      "path": "src/ui-stage.ts",
+      "purpose": "Epilogue card (.epilogue-box, focusable, data-result win or lose) holding the epilogue text (a visually hidden full line for screen readers, the typed span and a block cursor) and the continue button; Space or Enter on it shows the whole line",
+      "uses": [
+        {
+          "id": "R195",
+          "evidence": "src/ui-stage.ts:376"
+        }
+      ],
+      "variants": [
+        {
+          "name": "win",
+          "evidence": "stage.css:1236"
+        },
+        {
+          "name": "lose",
+          "evidence": "stage.css:1239"
+        }
+      ],
+      "states": [
+        {
+          "name": "typing",
+          "evidence": "stage.css:1264"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:1242"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/epilogue-screen.md",
       "status": "matches",
       "confidence": "CONFIRMED"
     },
@@ -408,7 +666,7 @@
       "uses": [
         {
           "id": "R106",
-          "evidence": "src/changelog.ts:270"
+          "evidence": "src/changelog.ts:272"
         }
       ],
       "variants": [],
@@ -417,6 +675,160 @@
       "raw-values": [],
       "spec": "docs/design-system/components/changelog-page.md",
       "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C70",
+      "record-id": "C70",
+      "unit": "src/info.ts:hubCard",
+      "name": "hub-card",
+      "kind": "composite",
+      "path": "src/info.ts",
+      "purpose": "Builds one Characters & Lore hub card: a link to the character's profile (#<slug>) with data-character, the portrait, the title and the profile hook (or Coming soon.)",
+      "uses": [
+        {
+          "id": "R180",
+          "evidence": "src/info.ts:334"
+        }
+      ],
+      "variants": [
+        {
+          "name": "student",
+          "evidence": "src/info.ts:202"
+        },
+        {
+          "name": "worker",
+          "evidence": "src/info.ts:202"
+        },
+        {
+          "name": "pwd",
+          "evidence": "src/info.ts:202"
+        }
+      ],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "info.css:393"
+        },
+        {
+          "name": "focus",
+          "evidence": "info.css:394"
+        }
+      ],
+      "props": [
+        {
+          "name": "character",
+          "note": "Character entry for portrait, band colour, and hook"
+        }
+      ],
+      "raw-values": [
+        "V10"
+      ],
+      "spec": "docs/design-system/components/info-page.md",
+      "status": "drifts",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C72",
+      "record-id": "C72",
+      "unit": "src/info.ts:card",
+      "name": "info-card",
+      "kind": "composite",
+      "path": "src/info.ts",
+      "purpose": "Builds an article.info-card with its h3.card-title band",
+      "uses": [
+        {
+          "id": "R149",
+          "evidence": "src/info.ts:59"
+        },
+        {
+          "id": "R151",
+          "evidence": "src/info.ts:90"
+        },
+        {
+          "id": "R153",
+          "evidence": "src/info.ts:104"
+        },
+        {
+          "id": "R155",
+          "evidence": "src/info.ts:142"
+        },
+        {
+          "id": "R187",
+          "evidence": "src/info.ts:212"
+        },
+        {
+          "id": "R189",
+          "evidence": "src/info.ts:243"
+        },
+        {
+          "id": "R190",
+          "evidence": "src/info.ts:267"
+        }
+      ],
+      "variants": [
+        {
+          "name": "character",
+          "evidence": "src/info.ts:59"
+        },
+        {
+          "name": "effect-positive",
+          "evidence": "info.css:235"
+        },
+        {
+          "name": "effect-negative",
+          "evidence": "info.css:241"
+        },
+        {
+          "name": "effect-mixed",
+          "evidence": "info.css:247"
+        },
+        {
+          "name": "effect-neutral",
+          "evidence": "info.css:253"
+        }
+      ],
+      "states": [],
+      "props": [
+        {
+          "name": "title",
+          "note": "card header band text"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/info-page.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C63",
+      "record-id": "C63",
+      "unit": "src/ui-stage.ts:lifeRow",
+      "name": "life-row",
+      "kind": "composite",
+      "path": "src/ui-stage.ts",
+      "purpose": "Third bottom-panel row (.life-row) with one .life-icon button per starting condition except weather",
+      "uses": [
+        {
+          "id": "R120",
+          "evidence": "src/ui-stage.ts:355"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "stage.css:1123"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:1124"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/life-row.md",
+      "status": "drifts",
       "confidence": "CONFIRMED"
     },
     {
@@ -430,41 +842,28 @@
       "uses": [
         {
           "id": "R73",
-          "evidence": "src/ui-stage.ts:369"
+          "evidence": "src/ui-stage.ts:540"
         }
       ],
-      "variants": [
-        {
-          "name": "copy",
-          "evidence": "src/ui-stage.ts:261"
-        },
-        {
-          "name": "portrait",
-          "evidence": "stage.css:1022"
-        }
-      ],
+      "variants": [],
       "states": [
         {
           "name": "hover",
-          "evidence": "stage.css:507"
+          "evidence": "stage.css:801"
         },
         {
           "name": "focus",
-          "evidence": "stage.css:508"
+          "evidence": "stage.css:802"
         },
         {
           "name": "disabled",
-          "evidence": "stage.css:515"
+          "evidence": "stage.css:855"
         }
       ],
       "props": [
         {
           "name": "offer",
-          "note": "option key, cost, drain, km, affordable, usesLeft"
-        },
-        {
-          "name": "copy",
-          "note": "marks duplicate carousel cards aria-hidden and tabIndex -1"
+          "note": "RideOffer mode, fare, energy cost, km, remaining uses"
         }
       ],
       "raw-values": [],
@@ -483,28 +882,72 @@
       "uses": [
         {
           "id": "R54",
-          "evidence": "src/ui-stage.ts:200"
+          "evidence": "src/ui-stage.ts:339"
         }
       ],
-      "variants": [
-        {
-          "name": "loop",
-          "evidence": "src/ui-stage.ts:364"
-        }
-      ],
-      "states": [
-        {
-          "name": "default",
-          "evidence": "stage.css:432"
-        },
-        {
-          "name": "hidden",
-          "evidence": "stage.css:763"
-        }
-      ],
+      "variants": [],
+      "states": [],
       "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/transit-option-card.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C81",
+      "record-id": "C81",
+      "unit": "src/ui-plain.ts:conditionsHtml",
+      "name": "plain-conditions",
+      "kind": "composite",
+      "path": "src/ui-plain.ts",
+      "purpose": "Returns HTML string for the .conditions list, one line per starting condition",
+      "uses": [
+        {
+          "id": "R129",
+          "evidence": "src/ui-plain.ts:122"
+        },
+        {
+          "id": "R130",
+          "evidence": "src/ui-plain.ts:155"
+        }
+      ],
+      "variants": [],
+      "states": [],
+      "props": [
+        {
+          "name": "snapshot",
+          "note": "active starting conditions list"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/plain-ui.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C82",
+      "record-id": "C82",
+      "unit": "src/ui-plain.ts:epilogueHtml",
+      "name": "plain-epilogue",
+      "kind": "composite",
+      "path": "src/ui-plain.ts",
+      "purpose": "Returns HTML string for the outcome page's epilogue paragraph (p.epilogue): the line pickEpilogue gives for the run, built from the Game, the starting money and the run log, with &, < and > escaped",
+      "uses": [
+        {
+          "id": "R199",
+          "evidence": "src/ui-plain.ts:152"
+        }
+      ],
+      "variants": [],
+      "states": [],
+      "props": [
+        {
+          "name": "snapshot",
+          "note": "run epilogue line"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/plain-ui.md",
       "status": "matches",
       "confidence": "CONFIRMED"
     },
@@ -519,7 +962,7 @@
       "uses": [
         {
           "id": "R59",
-          "evidence": "src/ui-stage.ts:205"
+          "evidence": "src/ui-stage.ts:345"
         }
       ],
       "variants": [],
@@ -527,6 +970,46 @@
       "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/bottom-panel.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C61",
+      "record-id": "C61",
+      "unit": "src/ui-stage.ts:reaction",
+      "name": "reaction",
+      "kind": "composite",
+      "path": "src/ui-stage.ts",
+      "purpose": "Commuter reaction strip (.reaction.chatter) under the result boxes on the result screen, its tail pointing at the portrait; hidden until a turn's result is shown (#010)",
+      "uses": [
+        {
+          "id": "R173",
+          "evidence": "src/ui-stage.ts:343"
+        }
+      ],
+      "variants": [
+        {
+          "name": "is-small",
+          "evidence": "stage.css:938"
+        },
+        {
+          "name": "has-source",
+          "evidence": "stage.css:912"
+        }
+      ],
+      "states": [
+        {
+          "name": "clamped",
+          "evidence": "stage.css:891"
+        },
+        {
+          "name": "expanded",
+          "evidence": "stage.css:897"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/reaction-strip.md",
       "status": "matches",
       "confidence": "CONFIRMED"
     },
@@ -541,20 +1024,11 @@
       "uses": [
         {
           "id": "R56",
-          "evidence": "src/ui-stage.ts:202"
+          "evidence": "src/ui-stage.ts:341"
         }
       ],
       "variants": [],
-      "states": [
-        {
-          "name": "default",
-          "evidence": "stage.css:790"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:825"
-        }
-      ],
+      "states": [],
       "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/result-boxes.md",
@@ -572,25 +1046,16 @@
       "uses": [
         {
           "id": "R55",
-          "evidence": "src/ui-stage.ts:201"
+          "evidence": "src/ui-stage.ts:340"
         }
       ],
       "variants": [
         {
           "name": "with-event",
-          "evidence": "stage.css:810"
+          "evidence": "stage.css:1396"
         }
       ],
-      "states": [
-        {
-          "name": "default",
-          "evidence": "stage.css:790"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:800"
-        }
-      ],
+      "states": [],
       "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/result-boxes.md",
@@ -608,15 +1073,26 @@
       "uses": [
         {
           "id": "R40",
-          "evidence": "src/ui-stage.ts:118"
+          "evidence": "src/ui-stage.ts:233"
         }
       ],
       "variants": [],
-      "states": [],
+      "states": [
+        {
+          "name": "default",
+          "evidence": "stage.css:149"
+        },
+        {
+          "name": "is-moving",
+          "evidence": "stage.css:262"
+        }
+      ],
       "props": [],
-      "raw-values": [],
+      "raw-values": [
+        "V1"
+      ],
       "spec": "docs/design-system/components/scene.md",
-      "status": "matches",
+      "status": "drifts",
       "confidence": "CONFIRMED"
     },
     {
@@ -630,65 +1106,73 @@
       "uses": [
         {
           "id": "R38",
-          "evidence": "src/ui-stage.ts:108"
+          "evidence": "src/ui-stage.ts:218"
         }
       ],
       "variants": [
         {
           "name": "student",
-          "evidence": "src/ui-stage.ts:477"
+          "evidence": "src/ui-stage.ts:865"
         },
         {
           "name": "worker",
-          "evidence": "src/ui-stage.ts:477"
+          "evidence": "src/ui-stage.ts:865"
         },
         {
           "name": "pwd",
-          "evidence": "src/ui-stage.ts:477"
+          "evidence": "src/ui-stage.ts:865"
         },
         {
           "name": "energy-segmented",
-          "evidence": "src/ui-stage.ts:479"
+          "evidence": "src/ui-stage.ts:867"
         },
         {
           "name": "energy-continuous",
-          "evidence": "stage.css:677"
+          "evidence": "stage.css:1032"
         },
         {
           "name": "has-badge",
-          "evidence": "stage.css:591"
+          "evidence": "src/ui-stage.ts:868"
         }
       ],
       "states": [
         {
           "name": "title",
-          "evidence": "stage.css:227"
+          "evidence": "stage.css:295"
         },
         {
           "name": "select",
-          "evidence": "stage.css:228"
+          "evidence": "stage.css:296"
+        },
+        {
+          "name": "conditions",
+          "evidence": "stage.css:297"
         },
         {
           "name": "turn",
-          "evidence": "stage.css:229"
+          "evidence": "stage.css:298"
         },
         {
           "name": "moving",
-          "evidence": "stage.css:231"
+          "evidence": "stage.css:299"
         },
         {
           "name": "result",
-          "evidence": "stage.css:232"
+          "evidence": "stage.css:300"
+        },
+        {
+          "name": "epilogue",
+          "evidence": "stage.css:301"
         },
         {
           "name": "ending",
-          "evidence": "stage.css:233"
+          "evidence": "stage.css:302"
         }
       ],
       "props": [
         {
           "name": "screen",
-          "note": "active screen/state (title | select | turn | moving | result | ending)"
+          "note": "active screen/state (title | select | conditions | turn | moving | result | epilogue | ending)"
         },
         {
           "name": "character",
@@ -709,6 +1193,65 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C65",
+      "record-id": "C65",
+      "unit": "src/tutorial.ts:Tutorial",
+      "name": "tutorial-guide",
+      "kind": "composite",
+      "path": "src/tutorial.ts",
+      "purpose": "Guide controller: builds the dim layer, bubble (.tut-bubble), collapsed tab, rings and screen-reader status on document.body, shows each step when its screen is up, places the rings and the bubble, guards clicks in the capture phase, hides return on the first result, and removes itself on destroy",
+      "uses": [
+        {
+          "id": "R167",
+          "evidence": "src/ui-stage.ts:1050"
+        },
+        {
+          "id": "R168",
+          "evidence": "src/ui-stage.ts:1042"
+        }
+      ],
+      "variants": [
+        {
+          "name": "explain",
+          "evidence": "src/tutorial.ts:390"
+        },
+        {
+          "name": "do",
+          "evidence": "src/tutorial.ts:390"
+        }
+      ],
+      "states": [
+        {
+          "name": "collapsed",
+          "evidence": "stage.css:1734"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:1693"
+        }
+      ],
+      "props": [
+        {
+          "name": "step",
+          "note": "current tutorial step (1..20)"
+        }
+      ],
+      "raw-values": [
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V11"
+      ],
+      "spec": "docs/design-system/components/tutorial-guide.md",
+      "status": "drifts",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C51",
       "record-id": "C51",
       "unit": "src/changelog.ts:renderUnreleased",
@@ -719,7 +1262,7 @@
       "uses": [
         {
           "id": "R101",
-          "evidence": "src/changelog.ts:254"
+          "evidence": "src/changelog.ts:256"
         }
       ],
       "variants": [],
@@ -755,18 +1298,18 @@
       "uses": [
         {
           "id": "R42",
-          "evidence": "src/ui-stage.ts:117"
+          "evidence": "src/ui-stage.ts:232"
         }
       ],
       "variants": [],
       "states": [
         {
           "name": "default",
-          "evidence": "stage.css:771"
+          "evidence": "stage.css:1349"
         },
         {
           "name": "moving",
-          "evidence": "stage.css:783"
+          "evidence": "stage.css:1361"
         }
       ],
       "props": [],
@@ -786,7 +1329,7 @@
       "uses": [
         {
           "id": "R102",
-          "evidence": "src/changelog.ts:258"
+          "evidence": "src/changelog.ts:260"
         }
       ],
       "variants": [],
@@ -809,11 +1352,11 @@
       "name": "weather-box",
       "kind": "composite",
       "path": "src/ui-stage.ts",
-      "purpose": "Weather icon frame (.weather-box) in the upper-right of the turn screen",
+      "purpose": "Weather icon frame (.weather-box) in the upper-right of the turn screen, showing the weather condition icon",
       "uses": [
         {
           "id": "R52",
-          "evidence": "src/ui-stage.ts:199"
+          "evidence": "src/ui-stage.ts:338"
         }
       ],
       "variants": [],
@@ -851,17 +1394,88 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C69",
+      "record-id": "C69",
+      "unit": "src/backdrop.ts:startBackdropGrid",
+      "name": "backdrop-grid",
+      "kind": "primitive",
+      "path": "src/backdrop.ts",
+      "purpose": "Prepends canvas.backdrop-grid on document.body, reads the 9 base.css grid tokens via readTokens, draws the vignetted square grid and runs the requestAnimationFrame flicker loop (stopping under prefers-reduced-motion)",
+      "uses": [
+        {
+          "id": "R213",
+          "evidence": "src/ui.ts:29"
+        },
+        {
+          "id": "R215",
+          "evidence": "src/info.ts:339"
+        },
+        {
+          "id": "R217",
+          "evidence": "src/changelog.ts:278"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "reduced-motion",
+          "evidence": "src/backdrop.ts:98"
+        }
+      ],
+      "props": [
+        {
+          "name": "focus",
+          "note": "FocusBox[] callback defining vignette region"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/backdrop-grid.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C76",
+      "record-id": "C76",
+      "unit": "src/ui-stage.ts:beginButton",
+      "name": "begin-btn",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Conditions screen start button (.begin-btn) that moves on to the first turn",
+      "uses": [
+        {
+          "id": "R118",
+          "evidence": "src/ui-stage.ts:277"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "stage.css:587"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:588"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/conditions-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C58",
       "record-id": "C58",
       "outside": "X8",
       "name": "Browser <a> (stage footnote)",
       "kind": "primitive",
       "path": "—",
-      "purpose": "Browser element (Browser HTML elements (button, a, h1-h3, p, …)) styled directly",
+      "purpose": "Browser element (Browser HTML elements (button, a, h1-h3, p, img, canvas, …)) styled directly",
       "uses": [
         {
           "id": "R80",
-          "evidence": "src/ui-stage.ts:463"
+          "evidence": "src/ui-stage.ts:1009"
         }
       ],
       "variants": [],
@@ -875,15 +1489,15 @@
     {
       "id": "C46",
       "record-id": "C46",
-      "outside": "X8",
+      "unit": "src/ui-plain.ts:offerButton",
       "name": "Browser <button> (plain offer)",
       "kind": "primitive",
-      "path": "—",
-      "purpose": "Browser element (Browser HTML elements (button, a, h1-h3, p, …)) styled directly",
+      "path": "src/ui-plain.ts",
+      "purpose": "Returns HTML string for a plain transport offer <button>",
       "uses": [
         {
-          "id": "R87",
-          "evidence": "src/ui-plain.ts:63"
+          "id": "R91",
+          "evidence": "src/ui-plain.ts:121"
         }
       ],
       "variants": [],
@@ -900,11 +1514,7 @@
       "props": [
         {
           "name": "offer",
-          "note": "option name, distance, cost, drain, usesLeft"
-        },
-        {
-          "name": "affordable",
-          "note": "sets disabled attribute"
+          "note": "RideOffer label and disabled state"
         }
       ],
       "raw-values": [],
@@ -919,27 +1529,26 @@
       "name": "Browser HTML elements (button, a, h1, h2, p — plain UI)",
       "kind": "primitive",
       "path": "—",
-      "purpose": "Browser element (Browser HTML elements (button, a, h1-h3, p, …)) styled directly",
+      "purpose": "Browser element (Browser HTML elements (button, a, h1-h3, p, img, canvas, …)) styled directly",
       "uses": [
         {
           "id": "R86",
-          "evidence": "src/ui-plain.ts:41-55"
+          "evidence": "src/ui-plain.ts:78-95"
+        },
+        {
+          "id": "R87",
+          "evidence": "src/ui-plain.ts:103"
         },
         {
           "id": "R88",
-          "evidence": "src/ui-plain.ts:74-80"
+          "evidence": "src/ui-plain.ts:113-122"
         },
         {
           "id": "R92",
-          "evidence": "src/ui-plain.ts:86-111"
+          "evidence": "src/ui-plain.ts:127-148"
         }
       ],
-      "variants": [
-        {
-          "name": "muted",
-          "evidence": "style.css:51"
-        }
-      ],
+      "variants": [],
       "states": [
         {
           "name": "hover",
@@ -957,6 +1566,46 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C73",
+      "record-id": "C73",
+      "unit": "src/info.ts:portrait",
+      "name": "char-portrait",
+      "kind": "primitive",
+      "path": "src/info.ts",
+      "purpose": "Builds a .char-portrait frame holding the character's art (assets/characters/character-<slug>.png); the image removes itself if it fails to load",
+      "uses": [
+        {
+          "id": "R182",
+          "evidence": "src/info.ts:207"
+        },
+        {
+          "id": "R183",
+          "evidence": "src/info.ts:293"
+        }
+      ],
+      "variants": [
+        {
+          "name": "hub-portrait",
+          "evidence": "info.css:362"
+        },
+        {
+          "name": "profile-portrait",
+          "evidence": "info.css:367"
+        }
+      ],
+      "states": [],
+      "props": [
+        {
+          "name": "character",
+          "note": "Character slug for portrait PNG"
+        }
+      ],
+      "raw-values": [],
+      "spec": "docs/design-system/components/info-page.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C53",
       "record-id": "C53",
       "unit": "src/changelog.ts:code",
@@ -967,7 +1616,7 @@
       "uses": [
         {
           "id": "R107",
-          "evidence": "src/changelog.ts:45"
+          "evidence": "src/changelog.ts:47"
         }
       ],
       "variants": [],
@@ -989,18 +1638,14 @@
       "uses": [
         {
           "id": "R62",
-          "evidence": "src/ui-stage.ts:207"
+          "evidence": "src/ui-stage.ts:347"
         }
       ],
       "variants": [],
       "states": [
         {
-          "name": "default",
-          "evidence": "stage.css:577"
-        },
-        {
           "name": "selected",
-          "evidence": "stage.css:591"
+          "evidence": "stage.css:980"
         }
       ],
       "props": [],
@@ -1016,15 +1661,15 @@
       "name": "compare-link",
       "kind": "primitive",
       "path": "src/changelog.ts",
-      "purpose": "Builds the a.compare-link element; declared as const compareLink in both renderCard (src/changelog.ts:198) and renderUnreleased (src/changelog.ts:227)",
+      "purpose": "Builds the a.compare-link element; declared as const compareLink in both renderCard (src/changelog.ts:200) and renderUnreleased (src/changelog.ts:229)",
       "uses": [
         {
           "id": "R104",
-          "evidence": "src/changelog.ts:198"
+          "evidence": "src/changelog.ts:200"
         },
         {
           "id": "R105",
-          "evidence": "src/changelog.ts:227"
+          "evidence": "src/changelog.ts:229"
         }
       ],
       "variants": [],
@@ -1060,34 +1705,18 @@
       "uses": [
         {
           "id": "R67",
-          "evidence": "src/ui-stage.ts:214"
+          "evidence": "src/ui-stage.ts:357"
         }
       ],
       "variants": [],
       "states": [
         {
-          "name": "default",
-          "evidence": "stage.css:700"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:718"
-        },
-        {
           "name": "hover",
-          "evidence": "stage.css:713"
+          "evidence": "stage.css:1178"
         },
         {
           "name": "focus",
-          "evidence": "stage.css:713"
-        },
-        {
-          "name": "disabled",
-          "evidence": "stage.css:77"
-        },
-        {
-          "name": "hidden",
-          "evidence": "stage.css:722"
+          "evidence": "stage.css:1179"
         }
       ],
       "props": [],
@@ -1107,7 +1736,7 @@
       "uses": [
         {
           "id": "R50",
-          "evidence": "src/ui-stage.ts:155"
+          "evidence": "src/ui-stage.ts:285"
         }
       ],
       "variants": [],
@@ -1121,15 +1750,15 @@
     {
       "id": "C17",
       "record-id": "C17",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:turnLayer",
       "name": "distance-track",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Turn screen layer (.layer-turn) hosting turn, moving, and result states",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R49",
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
@@ -1147,26 +1776,22 @@
       "name": "ending-btn",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Ending screen play-again button (.ending-btn)",
+      "purpose": "Ending screen play-again button (.ending-btn); reads start new game after the tutorial run",
       "uses": [
         {
           "id": "R71",
-          "evidence": "src/ui-stage.ts:226"
+          "evidence": "src/ui-stage.ts:390"
         }
       ],
       "variants": [],
       "states": [
         {
           "name": "hover",
-          "evidence": "stage.css:942"
+          "evidence": "stage.css:1590"
         },
         {
           "name": "focus",
-          "evidence": "stage.css:942"
-        },
-        {
-          "name": "disabled",
-          "evidence": "stage.css:77"
+          "evidence": "stage.css:1591"
         }
       ],
       "props": [],
@@ -1178,15 +1803,15 @@
     {
       "id": "C38",
       "record-id": "C38",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:endingLayer",
       "name": "ending-scrim",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Ending screen overlay layer (.layer-ending)",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R69",
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
@@ -1208,17 +1833,17 @@
       "uses": [
         {
           "id": "R65",
-          "evidence": "src/ui-stage.ts:212"
+          "evidence": "src/ui-stage.ts:352"
         }
       ],
       "variants": [
         {
           "name": "segmented",
-          "evidence": "src/theme.ts:19"
+          "evidence": "stage.css:1069"
         },
         {
           "name": "continuous",
-          "evidence": "stage.css:677"
+          "evidence": "stage.css:1091"
         }
       ],
       "states": [],
@@ -1239,7 +1864,7 @@
       "uses": [
         {
           "id": "R66",
-          "evidence": "src/ui-stage.ts:213"
+          "evidence": "src/ui-stage.ts:353"
         }
       ],
       "variants": [],
@@ -1251,17 +1876,70 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C77",
+      "record-id": "C77",
+      "unit": "src/ui-stage.ts:epilogueButton",
+      "name": "epilogue-btn",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Epilogue screen continue >> button (.panel-btn.epilogue-btn, data-epilogue-continue) that moves on to the ending",
+      "uses": [
+        {
+          "id": "R196",
+          "evidence": "src/ui-stage.ts:375"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "stage.css:1273"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:1274"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/epilogue-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C67",
+      "record-id": "C67",
+      "unit": "src/ui-stage.ts:epilogueLayer",
+      "name": "epilogue-scrim",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Epilogue screen overlay layer (.layer-epilogue) with its lighter scrim (.epilogue-scrim), shown over the turn layer between the last result and the ending",
+      "uses": [
+        {
+          "id": "R194",
+          "evidence": "src/ui-stage.ts:394"
+        }
+      ],
+      "variants": [],
+      "states": [],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/epilogue-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C18",
       "record-id": "C18",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:turnLayer",
       "name": "flag-end",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Turn screen layer (.layer-turn) hosting turn, moving, and result states",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R49",
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
@@ -1283,7 +1961,7 @@
       "uses": [
         {
           "id": "R51",
-          "evidence": "src/ui-stage.ts:158"
+          "evidence": "src/ui-stage.ts:288"
         }
       ],
       "variants": [],
@@ -1305,7 +1983,7 @@
       "uses": [
         {
           "id": "R43",
-          "evidence": "src/ui-stage.ts:229"
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
@@ -1323,11 +2001,11 @@
       "name": "frame",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Entry controller building the arcade stage DOM, preloading offerable ride art via preloadRides, anonymous chrome/labels, and managing screen state (result goes to the epilogue when the run is over, except in the tutorial, and the epilogue's continue >> goes to the ending); keeps the run log, adding a RunStep per ride taken and removing it on return",
       "uses": [
         {
           "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "evidence": "src/ui.ts:25"
         }
       ],
       "variants": [],
@@ -1341,15 +2019,15 @@
     {
       "id": "C9",
       "record-id": "C9",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:titleLayer",
       "name": "game-title",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Title screen layer (.layer-title) holding game title, tagline, start button, tutorial button and game info link",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R44",
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
@@ -1370,48 +2048,52 @@
       "purpose": "Builds an .imgbox placeholder container that swaps to an <img> on load",
       "uses": [
         {
-          "id": "R39",
-          "evidence": "src/ui-stage.ts:111"
-        },
-        {
           "id": "R41",
-          "evidence": "src/ui-stage.ts:115"
+          "evidence": "src/ui-stage.ts:230"
         },
         {
           "id": "R48",
-          "evidence": "src/ui-stage.ts:138"
+          "evidence": "src/ui-stage.ts:261"
         },
         {
           "id": "R53",
-          "evidence": "src/ui-stage.ts:162"
+          "evidence": "src/ui-stage.ts:292"
         },
         {
           "id": "R60",
-          "evidence": "src/ui-stage.ts:172"
+          "evidence": "src/ui-stage.ts:304"
         },
         {
           "id": "R78",
-          "evidence": "src/ui-stage.ts:428"
+          "evidence": "src/ui-stage.ts:895"
+        },
+        {
+          "id": "R122",
+          "evidence": "src/ui-stage.ts:563"
+        },
+        {
+          "id": "R126",
+          "evidence": "src/ui-stage.ts:677"
         }
       ],
       "variants": [
         {
           "name": "card-art",
-          "evidence": "src/ui-stage.ts:139"
+          "evidence": "src/ui-stage.ts:262"
         },
         {
           "name": "event-art",
-          "evidence": "src/ui-stage.ts:429"
+          "evidence": "src/ui-stage.ts:897"
         }
       ],
       "states": [
         {
           "name": "default",
-          "evidence": "stage.css:198"
+          "evidence": "stage.css:273"
         },
         {
           "name": "loaded",
-          "evidence": "stage.css:216"
+          "evidence": "stage.css:291"
         }
       ],
       "props": [
@@ -1430,6 +2112,37 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C75",
+      "record-id": "C75",
+      "unit": "src/ui-stage.ts:infoButton",
+      "name": "info-btn",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Title screen game info link (a.menu-btn.info-btn) to info.html, styled like the start button",
+      "uses": [
+        {
+          "id": "R141",
+          "evidence": "src/ui-stage.ts:252"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "stage.css:461"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:462"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/title-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C54",
       "record-id": "C54",
       "unit": "src/changelog.ts:link",
@@ -1440,7 +2153,7 @@
       "uses": [
         {
           "id": "R108",
-          "evidence": "src/changelog.ts:53"
+          "evidence": "src/changelog.ts:55"
         }
       ],
       "variants": [],
@@ -1467,21 +2180,21 @@
       "name": "knob",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Entry controller building the arcade stage DOM, preloading offerable ride art via preloadRides, anonymous chrome/labels, and managing screen state (result goes to the epilogue when the run is over, except in the tutorial, and the epilogue's continue >> goes to the ending); keeps the run log, adding a RunStep per ride taken and removing it on return",
       "uses": [
         {
           "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "evidence": "src/ui.ts:25"
         }
       ],
       "variants": [
         {
           "name": "knob-left",
-          "evidence": "stage.css:133"
+          "evidence": "stage.css:138"
         },
         {
           "name": "knob-right",
-          "evidence": "stage.css:137"
+          "evidence": "stage.css:142"
         }
       ],
       "states": [],
@@ -1502,18 +2215,18 @@
       "uses": [
         {
           "id": "R45",
-          "evidence": "src/ui-stage.ts:129"
+          "evidence": "src/ui-stage.ts:250"
         }
       ],
       "variants": [],
       "states": [
         {
           "name": "hover",
-          "evidence": "stage.css:282"
+          "evidence": "stage.css:461"
         },
         {
           "name": "focus",
-          "evidence": "stage.css:283"
+          "evidence": "stage.css:462"
         },
         {
           "name": "disabled",
@@ -1537,7 +2250,7 @@
       "uses": [
         {
           "id": "R63",
-          "evidence": "src/ui-stage.ts:209"
+          "evidence": "src/ui-stage.ts:349"
         }
       ],
       "variants": [],
@@ -1559,7 +2272,7 @@
       "uses": [
         {
           "id": "R64",
-          "evidence": "src/ui-stage.ts:210"
+          "evidence": "src/ui-stage.ts:350"
         }
       ],
       "variants": [],
@@ -1581,7 +2294,7 @@
       "uses": [
         {
           "id": "R57",
-          "evidence": "src/ui-stage.ts:203"
+          "evidence": "src/ui-stage.ts:342"
         }
       ],
       "variants": [],
@@ -1603,23 +2316,23 @@
       "uses": [
         {
           "id": "R89",
-          "evidence": "src/ui-plain.ts:77-78"
+          "evidence": "src/ui-plain.ts:117-118"
         }
       ],
       "variants": [],
       "states": [],
       "props": [
         {
-          "name": "label",
-          "note": "stat label"
-        },
-        {
           "name": "value",
-          "note": "formatted stat readout"
+          "note": "current resource"
         },
         {
-          "name": "percent",
-          "note": "fill bar width percentage"
+          "name": "max",
+          "note": "max resource"
+        },
+        {
+          "name": "width",
+          "note": "bar character width"
         }
       ],
       "raw-values": [],
@@ -1638,16 +2351,21 @@
       "uses": [
         {
           "id": "R90",
-          "evidence": "src/ui-plain.ts:79"
+          "evidence": "src/ui-plain.ts:119"
         },
         {
           "id": "R93",
-          "evidence": "src/ui-plain.ts:112"
+          "evidence": "src/ui-plain.ts:154"
         }
       ],
       "variants": [],
       "states": [],
-      "props": [],
+      "props": [
+        {
+          "name": "snapshot",
+          "note": "Snapshot for ride/event report lines"
+        }
+      ],
       "raw-values": [],
       "spec": "docs/design-system/components/plain-ui.md",
       "status": "matches",
@@ -1664,7 +2382,7 @@
       "uses": [
         {
           "id": "R61",
-          "evidence": "src/ui-stage.ts:206"
+          "evidence": "src/ui-stage.ts:346"
         }
       ],
       "variants": [],
@@ -1682,11 +2400,11 @@
       "name": "restart",
       "kind": "primitive",
       "path": "src/ui-plain.ts",
-      "purpose": "Renders the plain win/loss outcome screen into #app",
+      "purpose": "Renders the plain win/loss outcome screen into #app, with the epilogue line right under the heading",
       "uses": [
         {
           "id": "R95",
-          "evidence": "src/ui-plain.ts:118"
+          "evidence": "src/ui-plain.ts:161"
         }
       ],
       "variants": [],
@@ -1713,38 +2431,26 @@
       "name": "return-btn",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Result-state undo/return button (.return-btn)",
+      "purpose": "Result-state undo/return button (.return-btn); hidden on the tutorial run's first result",
       "uses": [
         {
           "id": "R68",
-          "evidence": "src/ui-stage.ts:215"
+          "evidence": "src/ui-stage.ts:358"
         }
       ],
       "variants": [],
       "states": [
         {
-          "name": "default",
-          "evidence": "stage.css:700"
-        },
-        {
-          "name": "selected",
-          "evidence": "stage.css:718"
-        },
-        {
           "name": "hover",
-          "evidence": "stage.css:713"
+          "evidence": "stage.css:1178"
         },
         {
           "name": "focus",
-          "evidence": "stage.css:713"
+          "evidence": "stage.css:1179"
         },
         {
           "name": "disabled",
           "evidence": "stage.css:77"
-        },
-        {
-          "name": "hidden",
-          "evidence": "stage.css:722"
         }
       ],
       "props": [],
@@ -1756,15 +2462,15 @@
     {
       "id": "C13",
       "record-id": "C13",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:selectLayer",
       "name": "select-heading",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Character select screen layer (.layer-select)",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R46",
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
@@ -1782,22 +2488,31 @@
       "name": "speech",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Commuter speech bubble (.speech) in the bottom panel",
+      "purpose": "Commuter thought bubble (.speech.chatter) by the portrait on the turn screen; shows the line pickLine gives for the turn, cut to two rows and opened on hover, focus or tap",
       "uses": [
         {
           "id": "R58",
-          "evidence": "src/ui-stage.ts:204"
+          "evidence": "src/ui-stage.ts:344"
         }
       ],
-      "variants": [],
-      "states": [
+      "variants": [
         {
-          "name": "default",
-          "evidence": "stage.css:526"
+          "name": "is-small",
+          "evidence": "stage.css:938"
         },
         {
-          "name": "hidden",
-          "evidence": "stage.css:726"
+          "name": "has-source",
+          "evidence": "stage.css:912"
+        }
+      ],
+      "states": [
+        {
+          "name": "clamped",
+          "evidence": "stage.css:891"
+        },
+        {
+          "name": "expanded",
+          "evidence": "stage.css:897"
         }
       ],
       "props": [],
@@ -1807,29 +2522,47 @@
       "confidence": "CONFIRMED"
     },
     {
+      "id": "C64",
+      "record-id": "C64",
+      "unit": "src/ui-stage.ts:conditionCard",
+      "name": "stage-scroll",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Builds a .cond-card with its category label, a .cond-reel strip of the category's icons, and a scrolling .cond-body text; nested in startStageUi",
+      "uses": [
+        {
+          "id": "R123",
+          "evidence": "src/ui-stage.ts:608"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "overflowing",
+          "evidence": "src/ui-stage.ts:121"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/stage-scroll.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
       "id": "C30",
       "record-id": "C30",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:statLine",
       "name": "stat-label",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Builds an .option-line span with full and short labels; nested in startStageUi",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R72",
+          "evidence": "src/ui-stage.ts:437-439"
         }
       ],
-      "variants": [
-        {
-          "name": "money-label",
-          "evidence": "stage.css:611"
-        },
-        {
-          "name": "energy-label",
-          "evidence": "stage.css:617"
-        }
-      ],
+      "variants": [],
       "states": [],
       "props": [],
       "raw-values": [],
@@ -1840,19 +2573,81 @@
     {
       "id": "C10",
       "record-id": "C10",
-      "unit": "src/ui-stage.ts:startStageUi",
+      "unit": "src/ui-stage.ts:titleLayer",
       "name": "tagline",
       "kind": "primitive",
       "path": "src/ui-stage.ts",
-      "purpose": "Entry controller building the arcade stage DOM, anonymous chrome/labels, and managing screen state",
+      "purpose": "Title screen layer (.layer-title) holding game title, tagline, start button, tutorial button and game info link",
       "uses": [
         {
-          "id": "R37",
-          "evidence": "src/ui.ts:23"
+          "id": "R44",
+          "evidence": "src/ui-stage.ts:394"
         }
       ],
       "variants": [],
       "states": [],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/title-screen.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C80",
+      "record-id": "C80",
+      "unit": "src/ui-stage.ts:titleButton",
+      "name": "title-btn",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Ending screen back to title button (.ending-btn, data-to-title), shown only after the tutorial run",
+      "uses": [
+        {
+          "id": "R165",
+          "evidence": "src/ui-stage.ts:390"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "stage.css:1590"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:1591"
+        }
+      ],
+      "props": [],
+      "raw-values": [],
+      "spec": "docs/design-system/components/tutorial-guide.md",
+      "status": "matches",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "C74",
+      "record-id": "C74",
+      "unit": "src/ui-stage.ts:tutorialButton",
+      "name": "tutorial-btn",
+      "kind": "primitive",
+      "path": "src/ui-stage.ts",
+      "purpose": "Title screen tutorial button (button.menu-btn.tutorial-btn, data-tutorial) under start, the same size as the game info link",
+      "uses": [
+        {
+          "id": "R164",
+          "evidence": "src/ui-stage.ts:251"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "name": "hover",
+          "evidence": "stage.css:461"
+        },
+        {
+          "name": "focus",
+          "evidence": "stage.css:462"
+        }
+      ],
       "props": [],
       "raw-values": [],
       "spec": "docs/design-system/components/title-screen.md",
