@@ -1,7 +1,7 @@
 // Stage screens: the console frame, scene, bottom panel and the screens inside.
 // All game rules live in game.ts. Fixed elements are built once and updated,
 // so CSS transitions can run.
-import { CHARACTERS, TOTAL_DISTANCE_KM, TUTORIAL, VERSION } from "./data.js";
+import { CHARACTERS, TOTAL_DISTANCE_KM, TRANSIT, TUTORIAL, VERSION } from "./data.js";
 import { Game } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, seedFromLink, entropySeed } from "./format.js";
 import { getCharacterTheme } from "./theme.js";
@@ -115,6 +115,18 @@ function characterArt(character) {
 function conditionArt(categoryKey, option) {
     return `assets/conditions/${categoryKey}/cond-${categoryKey}-${option.key}.png`;
 }
+function transportArt(key) {
+    return `assets/transport/transport-${key}.png`;
+}
+// Fetches every ride's art when the stage opens, so a slow connection doesn't
+// leave the vehicle as a text box during the short drive (#030).
+function preloadRides() {
+    for (const option of Object.values(TRANSIT)) {
+        if (option.offered === false)
+            continue;
+        new Image().src = transportArt(option.key);
+    }
+}
 // "Motion Sickness" -> "MS": a short placeholder label for the small icons.
 function initials(name) {
     return name
@@ -166,6 +178,7 @@ export function startStageUi(app) {
     let typingTimer = 0; // the epilogue's typing, while it runs
     const stage = el("div", "stage");
     app.replaceChildren(stage);
+    preloadRides();
     // Frame, knobs and scene stay on every screen.
     // Before a run the weather isn't known, so these screens show a title scene, picked once per page load.
     const titleScene = pickTitleScene();
@@ -175,7 +188,7 @@ export function startStageUi(app) {
     const scene = el("div", "abs scene");
     scene.append(sceneBox);
     const vehicle = el("div", "vehicle");
-    const vehicleArt = placeholderImage("assets/transport/transport-walk.png", "vehicle");
+    const vehicleArt = placeholderImage(transportArt("walk"), "vehicle");
     vehicle.append(vehicleArt);
     scene.append(vehicle);
     stage.append(el("div", "abs frame"), el("div", "abs knob knob-left"), el("div", "abs knob knob-right"), scene);
@@ -722,7 +735,7 @@ export function startStageUi(app) {
     function showMoving() {
         if (!chosen)
             return;
-        setImage(vehicleArt, `assets/transport/transport-${chosen.option.key}.png`, chosen.option.key);
+        setImage(vehicleArt, transportArt(chosen.option.key), chosen.option.key);
         window.clearTimeout(moveTimer);
         moveTimer = window.setTimeout(finishMove, MOVE_TIMEOUT_MS);
     }

@@ -9,6 +9,7 @@ All notable changes to the game. The format follows
 - The game is now called Biyahe. The title screen, the plain version and the page titles all show the new name.
 ### Fixed
 - Playing the PWD student, today's conditions now say "school" instead of "workplace" and "work", like the Student's. The Game Information page names both students.
+- A ride's picture now shows from the start of its first trip, even on a slow connection. Before, a ride you hadn't taken yet (often the tricycle) could show as a box with its name instead.
 
 ## [0.21.0] - 2026-12-09
 ### Changed

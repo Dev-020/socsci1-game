@@ -2,7 +2,7 @@
 // All game rules live in game.ts. Fixed elements are built once and updated,
 // so CSS transitions can run.
 
-import { CHARACTERS, TOTAL_DISTANCE_KM, TUTORIAL, VERSION } from "./data.js";
+import { CHARACTERS, TOTAL_DISTANCE_KM, TRANSIT, TUTORIAL, VERSION } from "./data.js";
 import type { Character, ConditionOption } from "./data.js";
 import { Game } from "./game.js";
 import type { Offer, PickedCondition, TurnReport } from "./game.js";
@@ -136,6 +136,19 @@ function conditionArt(categoryKey: string, option: ConditionOption): string {
   return `assets/conditions/${categoryKey}/cond-${categoryKey}-${option.key}.png`;
 }
 
+function transportArt(key: string): string {
+  return `assets/transport/transport-${key}.png`;
+}
+
+// Fetches every ride's art when the stage opens, so a slow connection doesn't
+// leave the vehicle as a text box during the short drive (#030).
+function preloadRides(): void {
+  for (const option of Object.values(TRANSIT)) {
+    if (option.offered === false) continue;
+    new Image().src = transportArt(option.key);
+  }
+}
+
 // "Motion Sickness" -> "MS": a short placeholder label for the small icons.
 function initials(name: string): string {
   return name
@@ -203,6 +216,7 @@ export function startStageUi(app: HTMLElement): void {
 
   const stage = el("div", "stage");
   app.replaceChildren(stage);
+  preloadRides();
 
   // Frame, knobs and scene stay on every screen.
   // Before a run the weather isn't known, so these screens show a title scene, picked once per page load.
@@ -213,7 +227,7 @@ export function startStageUi(app: HTMLElement): void {
   const scene = el("div", "abs scene");
   scene.append(sceneBox);
   const vehicle = el("div", "vehicle");
-  const vehicleArt = placeholderImage("assets/transport/transport-walk.png", "vehicle");
+  const vehicleArt = placeholderImage(transportArt("walk"), "vehicle");
   vehicle.append(vehicleArt);
   scene.append(vehicle);
   stage.append(el("div", "abs frame"), el("div", "abs knob knob-left"), el("div", "abs knob knob-right"), scene);
@@ -845,7 +859,7 @@ export function startStageUi(app: HTMLElement): void {
 
   function showMoving(): void {
     if (!chosen) return;
-    setImage(vehicleArt, `assets/transport/transport-${chosen.option.key}.png`, chosen.option.key);
+    setImage(vehicleArt, transportArt(chosen.option.key), chosen.option.key);
     window.clearTimeout(moveTimer);
     moveTimer = window.setTimeout(finishMove, MOVE_TIMEOUT_MS);
   }
