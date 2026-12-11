@@ -76,7 +76,7 @@
 | `radius.page.*` | 4, 8, 12 |
 | `border.width.stage.*` | 3, 4, 5, 7, 8, 9, 10, 12 |
 | `border.width.page.*` | 1, 2, 3, band (`12px`, a hub card's character band) |
-| `size.page.*` | portrait-hub (`96px`), portrait-profile (`160px`): character portraits on the Game Information page (#020) |
+| `size.page.*` | portrait-hub (`96px`), portrait-profile (`160px`): character portraits on the Game Information page (#020); tap-target (`24px`): the smallest tap area a stage control gets on a phone, through a transparent `::after` (WCAG 2.2 SC 2.5.8, #033) |
 | `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel |
 | `shadow.page.*` | card |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
