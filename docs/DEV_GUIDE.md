@@ -11,8 +11,8 @@ For the audit-backed structural map of subsystems, files, and dependencies, see 
 The project adheres to a strict division of responsibilities:
 
 1. **Pages and Screens Architecture ([`docs/conventions/pages-and-screens.md`](conventions/pages-and-screens.md)):**
-   - Distinct documents (`index.html`, `changelog.html`) represent standalone pages with their own URLs and layouts.
-   - In-page states (`title`, `select`, `turn`, `moving`, `result`, `ending`) are screens swapped in place by the page controller.
+   - Distinct documents (`index.html`, `info.html`, `changelog.html`) represent standalone pages with their own URLs and layouts.
+   - In-page states (`title`, `select`, `conditions`, `turn`, `moving`, `result`, `epilogue`, `ending`) are screens swapped in place by the page controller.
    - Pages share visual tokens (`base.css`), not unnecessary runtime abstractions.
 
 2. **Game Engine ([`src/game.ts`](../src/game.ts)):**
@@ -30,11 +30,33 @@ The project adheres to a strict division of responsibilities:
    - Defines character visual profiles, meter rendering styles (`segmented` vs `continuous`), and accent palettes.
    - Follows a template pattern where new characters copy from `DEFAULT_THEME`.
 
-5. **Presentation ([`src/ui-stage.ts`](../src/ui-stage.ts), [`src/chatter.ts`](../src/chatter.ts), [`src/tutorial.ts`](../src/tutorial.ts), [`src/changelog.ts`](../src/changelog.ts)):**
-   - Renders interactive screens and binds user input.
-   - `src/chatter.ts` holds what the commuter says (the line bank) and picks a line. It is display only: it reads the game's state but never changes it and never uses the game's random rolls.
+5. **Presentation ([`src/ui-stage.ts`](../src/ui-stage.ts), [`src/ui-plain.ts`](../src/ui-plain.ts), [`src/chatter.ts`](../src/chatter.ts), [`src/tutorial.ts`](../src/tutorial.ts), [`src/backdrop.ts`](../src/backdrop.ts), [`src/scenes.ts`](../src/scenes.ts), [`src/info.ts`](../src/info.ts), [`src/changelog.ts`](../src/changelog.ts)):**
+   - Renders interactive screens and standalone pages, and binds user input.
+   - `src/chatter.ts` holds what the commuter says (the line bank) and picks a line (thoughts, reactions, and epilogues). It is display only: it reads the game's state but never changes it and never uses the game's random rolls.
    - Changelog DOM is assembled safely via `textContent` and node building without `innerHTML`.
    - Does **not** compute game rules or balance math.
+
+### HTML Pages & `src/` Modules
+
+| File | Role |
+|---|---|
+| [`index.html`](../index.html) | Main game page hosting the stage UI (or plain debug UI with `?ui=plain`). |
+| [`info.html`](../info.html) | Game Information page listing characters, lore, rides, events, and starting conditions. |
+| [`changelog.html`](../changelog.html) | Changelog page rendering `CHANGELOG.md` version cards. |
+| [`src/game.ts`](../src/game.ts) | Pure game engine: fare/drain math, seeded RNG, offers, events, undo, and win/loss checks. |
+| [`src/data.ts`](../src/data.ts) | Game balance constants, characters, transit options, starting conditions, events, and tutorial script. |
+| [`src/theme.ts`](../src/theme.ts) | Character visual profiles (`CharacterTheme`), meter modes, and badge labels. |
+| [`src/lore.ts`](../src/lore.ts) | Character profiles, backgrounds, and reference sources for the Game Information page. |
+| [`src/format.ts`](../src/format.ts) | Shared text, currency, seed-parsing, and condition/event formatting helpers. |
+| [`src/ui.ts`](../src/ui.ts) | Entry point on `index.html` that starts the backdrop grid and mounts stage or plain UI. |
+| [`src/ui-stage.ts`](../src/ui-stage.ts) | Arcade stage controller managing the 8 screens, animations, and click handling. |
+| [`src/ui-plain.ts`](../src/ui-plain.ts) | Minimal plain-HTML debug UI (`?ui=plain`) sharing `game.ts` rules. |
+| [`src/chatter.ts`](../src/chatter.ts) | Commuter thought, reaction, and epilogue line banks and seeded selection. |
+| [`src/tutorial.ts`](../src/tutorial.ts) | Guided tutorial overlay (bubble, highlight rings, and click gating) over the stage screens. |
+| [`src/backdrop.ts`](../src/backdrop.ts) | Flickering vignette pixel grid behind non-plain pages. |
+| [`src/scenes.ts`](../src/scenes.ts) | Pixel-filtered scene backdrop clips and pans for the stage window. |
+| [`src/info.ts`](../src/info.ts) | Game Information page controller rendering stats from `data.ts`/`game.ts` and character lore. |
+| [`src/changelog.ts`](../src/changelog.ts) | Changelog page controller parsing `CHANGELOG.md` safely into version cards. |
 
 ---
 
@@ -53,11 +75,13 @@ stateDiagram-v2
     moving --> result: Vehicle drive animation ends
     result --> turn: Click CONTINUE (if outcome is null)
     result --> turn: Click RETURN (Undo last move)
-    result --> ending: Click CONTINUE (if WIN / BURNOUT / STRANDED)
+    result --> epilogue: Click CONTINUE (if WIN / BURNOUT / STRANDED)
+    epilogue --> ending: Click CONTINUE
     ending --> select: Click PLAY AGAIN -> Clear Theme back to Default
+    ending --> title: Click TITLE -> Clear Theme back to Default
 ```
 
-The tutorial (`?tutorial`, or the title's tutorial button) runs through the same screens: `title --> select` with only the Student allowed, then a scripted run, with the guide in `src/tutorial.ts` told about every render and deciding which clicks get through. Its ending's buttons leave the tutorial (start new game to `select`, back to title to `title`).
+The tutorial (`?tutorial`, or the title's tutorial button) runs through the same screens: `title --> select` with only the Student allowed, then a scripted run (`result` skips `epilogue` straight to `ending`), with the guide in `src/tutorial.ts` told about every render and deciding which clicks get through. Its ending's buttons leave the tutorial (start new game to `select`, back to title to `title`).
 
 ### 2.2 Lifecycle of a Single Turn
 Every commuter turn follows an explicit data exchange between the UI and Engine:
@@ -92,6 +116,8 @@ sequenceDiagram
     else Player clicks CONTINUE
         Player->>UI: Tap Continue Button
         alt Outcome reached
+            UI->>Player: Show Epilogue Screen (run story; skipped in tutorial)
+            Player->>UI: Tap Continue Button
             UI->>Player: Show Ending Screen (WIN / BURNOUT / STRANDED)
         else Game ongoing
             UI->>Player: Transition to next Turn Screen
@@ -105,12 +131,12 @@ sequenceDiagram
 
 | Logic | Function | Location | Implementation Details |
 |---|---|---|---|
-| **Fare Cost** | `fare()` | [`src/game.ts:113`](../src/game.ts#L113) | - **Motorcycle:** ₱50 (1st km), +₱10/km (up to 10th km), +₱20/km thereafter.<br/>- **Car:** ₱60 (1st km), +₱15/km thereafter.<br/>- **Others:** Flat fare (`costDiscount` or `costRegular` based on persona). |
-| **Starting Conditions** | `Game` constructor, `combinations()` | [`src/game.ts:96`](../src/game.ts#L96) | One seeded roll (purpose 1, turn 1) picks one of the 675 combinations of `CONDITIONS` (weather first, so each seed keeps its weather). Start values: `money = max(0, base + Σ money)`, `maxEnergy = max(1, base + Σ maxEnergy)`, energy starts full. Removed rides are gone for the whole run. |
-| **Energy Drain** | `energyDrain()` | [`src/game.ts:132`](../src/game.ts#L132) | `Math.trunc(baseDrain × (100 + Σ drainPercent) / 100) + pwdPenalty + Σ drainFlat`, never below 0. Percentages add, and only conditions whose `appliesTo` includes the ride count (`ridesInclude()`, [`src/game.ts:106`](../src/game.ts#L106)). PWD receives +8 drain on `walk` and `jeep`. |
-| **Deterministic RNG** | `seededRoll()` | [`src/game.ts:64`](../src/game.ts#L64) | Taylor-series sine hash based on `seed`, `turn`, and `purpose` ID. Guarantees cross-browser identical rolls. |
-| **Offer Filtering** | `availableOptions()` | [`src/game.ts:265`](../src/game.ts#L265) | Filters options based on: distance remaining (e.g. Train > 6km, Car > 2km, Tricycle ≤ 4km), rides removed by the starting conditions (e.g. no Motor in Rain), usage limits, and event mode blocks. |
-| **Win/Loss Check** | `checkOutcome()` | [`src/game.ts:333`](../src/game.ts#L333) | - `WIN`: `distanceLeft <= 0`<br/>- `BURNOUT`: `player.energy <= 0`<br/>- `STRANDED`: Cannot afford cheapest ride and lack energy to walk the remaining distance. |
+| **Fare Cost** | `fare()` | [`src/game.ts:122`](../src/game.ts#L122) | - **Motorcycle:** ₱50 (1st km), +₱10/km (up to 10th km), +₱20/km thereafter.<br/>- **Car:** ₱60 (1st km), +₱15/km thereafter.<br/>- **Others:** Flat fare (`costDiscount` or `costRegular` based on persona). |
+| **Starting Conditions** | `Game` constructor, `combinations()` | [`src/game.ts:105`](../src/game.ts#L105) | One seeded roll (purpose 1, turn 1) picks one of the 675 combinations of `CONDITIONS` (weather first, so each seed keeps its weather). Start values: `money = max(0, base + Σ money)`, `maxEnergy = max(1, base + Σ maxEnergy)`, energy starts full. Removed rides are gone for the whole run. |
+| **Energy Drain** | `energyDrain()` | [`src/game.ts:141`](../src/game.ts#L141) | `Math.trunc(baseDrain × (100 + Σ drainPercent) / 100) + pwdPenalty + Σ drainFlat`, never below 0. Percentages add, and only conditions whose `appliesTo` includes the ride count (`ridesInclude()`, [`src/game.ts:115`](../src/game.ts#L115)). PWD receives +8 drain on `walk` and `jeep`. |
+| **Deterministic RNG** | `seededRoll()` | [`src/game.ts:73`](../src/game.ts#L73) | Taylor-series sine hash based on `seed`, `turn`, and `purpose` ID. Guarantees cross-browser identical rolls. |
+| **Offer Filtering** | `availableOptions()` | [`src/game.ts:300`](../src/game.ts#L300) | Filters options based on: distance remaining (e.g. Train > 6km, Car > 2km, Tricycle ≤ 4km), rides removed by the starting conditions (e.g. no Motor in Rain), usage limits, and event mode blocks. |
+| **Win/Loss Check** | `checkOutcome()` | [`src/game.ts:380`](../src/game.ts#L380) | - `WIN`: `distanceLeft <= 0`<br/>- `BURNOUT`: `player.energy <= 0`<br/>- `STRANDED`: Cannot afford cheapest ride and lack energy to walk the remaining distance. |
 
 ---
 
@@ -230,6 +256,7 @@ python -m http.server
 Visit:
 - Arcade Stage UI: `http://localhost:8000`
 - Plain Debug UI: `http://localhost:8000/?ui=plain`
+- Game Information: `http://localhost:8000/info.html`
 - Changelog: `http://localhost:8000/changelog.html`
 - Custom RNG Seed: `http://localhost:8000/?seed=12345`
 - Tutorial: `http://localhost:8000/?tutorial`
