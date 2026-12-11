@@ -178,6 +178,7 @@
   --radius-page-4: 4px;
   --radius-page-8: 8px;
   --radius-page-12: 12px;
+  --radius-page-pill: 999px;
 
   /* Shadows (page scale) */
   --shadow-page-card: 4px 4px 0 var(--color-ink-primary);
@@ -186,6 +187,7 @@
   --border-width-page-1: 1px;
   --border-width-page-2: 2px;
   --border-width-page-3: 3px;
+  --border-width-page-4: 4px;
   --border-width-page-band: 12px; /* the character's colour band down a hub card's left side (#020) */
 
   /* Breakpoints, motion & opacity */
@@ -229,8 +231,13 @@
   --color-tutorial-ring-edge: var(--color-ink-primary); /* thin edge inside the ring, for contrast */
   --color-tutorial-glow: rgba(255, 185, 95, 0.75); /* stat.money, see-through */
   --color-tutorial-bubble: rgba(255, 255, 255, 0.86); /* surface.card, see-through */
+  --shadow-tutorial-ring: 0 0 6px 2px var(--color-tutorial-glow), inset 0 0 0 2px var(--color-tutorial-ring-edge);
+  --shadow-tutorial-ring-pulse: 0 0 18px 8px var(--color-tutorial-glow), inset 0 0 0 2px var(--color-tutorial-ring-edge);
   --opacity-tutorial-faded: 0.4;
   --motion-duration-tutorial-pulse: 1.2s;
+  --z-tutorial-backdrop: 1000;
+  --z-tutorial-ring: 1001;
+  --z-tutorial-top: 1002;
 }
 
 /* Stage-scaled tokens live on .stage so calc(... * var(--px)) resolves against .stage's --px. */

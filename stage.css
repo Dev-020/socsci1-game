@@ -199,7 +199,7 @@ button:focus-visible {
 .stage[data-screen="epilogue"] .scene > .imgbox,
 .stage[data-screen="ending"] .scene > .imgbox {
   --scene-open-h: var(--layout-scene-open-h);
-  --scene-edge-bottom: color-mix(in srgb, var(--color-accent-primary) 70%, #000);
+  --scene-edge-bottom: color-mix(in srgb, var(--color-accent-primary) 70%, var(--neutral-black));
 }
 
 /* Edge rim: where the picture meets a border, it takes on a little of that border's colour,
@@ -1696,7 +1696,7 @@ button:focus-visible {
 .tut-dim {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-tutorial-backdrop);
   pointer-events: none;
   background: var(--color-tutorial-dim);
 }
@@ -1707,33 +1707,33 @@ button:focus-visible {
 
 .tut-ring {
   position: fixed;
-  z-index: 1001;
+  z-index: var(--z-tutorial-ring);
   pointer-events: none;
   /* from outside in: the pulsing glow, the orange ring, a thin dark edge */
-  border: 4px solid var(--color-tutorial-ring);
-  border-radius: 12px;
-  box-shadow: 0 0 6px 2px var(--color-tutorial-glow), inset 0 0 0 2px var(--color-tutorial-ring-edge);
+  border: var(--border-width-page-4) solid var(--color-tutorial-ring);
+  border-radius: var(--radius-page-12);
+  box-shadow: var(--shadow-tutorial-ring);
   animation: tut-pulse var(--motion-duration-tutorial-pulse) ease-in-out infinite;
 }
 
 @keyframes tut-pulse {
   50% {
-    box-shadow: 0 0 18px 8px var(--color-tutorial-glow), inset 0 0 0 2px var(--color-tutorial-ring-edge);
+    box-shadow: var(--shadow-tutorial-ring-pulse);
   }
 }
 
 .tut-bubble {
   position: fixed;
-  z-index: 1002;
+  z-index: var(--z-tutorial-top);
   box-sizing: border-box;
   background: var(--color-tutorial-bubble);
   color: var(--color-accent-primary);
-  border: 3px solid var(--color-accent-primary);
+  border: var(--border-width-page-3) solid var(--color-accent-primary);
   border-radius: calc(var(--tut-font) * 0.6);
   padding: calc(var(--tut-font) * 0.45) calc(var(--tut-font) * 0.6);
   font-family: var(--font-family-body);
   font-size: var(--tut-font);
-  line-height: 1.1;
+  line-height: var(--font-line-height-snug);
 }
 
 .tut-head,
@@ -1746,7 +1746,7 @@ button:focus-visible {
 
 .tut-count {
   font-family: var(--font-family-display);
-  font-size: max(11px, calc(var(--tut-font) * 0.4)); /* the pixel font is unreadable smaller */
+  font-size: max(var(--font-size-page-11), calc(var(--tut-font) * 0.4)); /* the pixel font is unreadable smaller */
   color: var(--color-text-muted);
 }
 
@@ -1787,7 +1787,7 @@ button:focus-visible {
   color: var(--color-text-inverse);
   background: var(--color-accent-primary);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-page-pill);
   padding: calc(var(--tut-font) * 0.1) calc(var(--tut-font) * 0.6);
   transition: transform var(--motion-duration-fast);
 }
@@ -1808,8 +1808,8 @@ button:focus-visible {
 .tut-skip:focus-visible,
 .tut-tab:focus-visible,
 .tut-bubble:focus-visible {
-  outline: 3px solid var(--color-accent-primary);
-  outline-offset: 2px;
+  outline: var(--border-width-page-3) solid var(--color-accent-primary);
+  outline-offset: var(--space-page-2);
 }
 
 .tut-bubble:focus:not(:focus-visible) {
@@ -1834,13 +1834,13 @@ button:focus-visible {
 /* The collapsed bubble: a small tab where the bubble was, on its edge nearest the highlight (tutorial.ts places it). */
 .tut-tab {
   position: fixed;
-  z-index: 1002;
+  z-index: var(--z-tutorial-top);
   font-family: var(--font-family-body);
   font-size: calc(var(--tut-font) * 0.8);
   color: var(--color-text-inverse);
   background: var(--color-accent-primary);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-page-pill);
   padding: calc(var(--tut-font) * 0.15) calc(var(--tut-font) * 0.6);
 }
 

@@ -95,7 +95,7 @@ body {
 
 .menu-card:hover,
 .menu-card:focus-visible {
-  transform: translate(-2px, -2px);
+  transform: translate(calc(-1 * var(--space-page-2)), calc(-1 * var(--space-page-2)));
   border-color: var(--color-accent-primary);
 }
 
@@ -392,7 +392,7 @@ body {
 
 .hub-card:hover,
 .hub-card:focus-visible {
-  transform: translate(-2px, -2px);
+  transform: translate(calc(-1 * var(--space-page-2)), calc(-1 * var(--space-page-2)));
   border-color: var(--character-edge);
   border-left-color: var(--character-band);
 }
