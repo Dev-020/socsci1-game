@@ -6,6 +6,12 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 
+## [0.21.5] - 2026-12-11
+### Fixed
+- The car's description no longer promises you'll arrive on time (its distance still varies).
+- The Comfortable living condition now says "allowance" for the students instead of "income" (and "income or allowance" on the Game Information page).
+- Fixed typos and missing apostrophes in the Walk and Tricycle descriptions and a few of the commuter's lines.
+
 ## [0.21.4] - 2026-12-11
 ### Added
 - A **source code** link on the title screen, the Game Information page and the plain version now opens the game's GitHub repository, so anyone can find the code.

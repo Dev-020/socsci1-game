@@ -30,7 +30,7 @@ export type RideList = string[];
 export interface ConditionOption {
   key: string;
   name: string;
-  description: string; // "[work]" is shown as "school" or "work" by character
+  description: string; // "[work]" -> "school"/"work", "[income]" -> "allowance"/"income" by character
   money?: number; // flat change to starting money
   maxEnergy?: number; // flat change to max energy; every run starts full
   drainPercent?: number; // whole percent added to a ride's base drain: 30 = x1.3, -20 = x0.8
@@ -76,7 +76,7 @@ export interface TutorialScript {
   turns: ScriptedTurn[]; // turn 1, turn 2, ...
 }
 
-export const VERSION = "0.21.4";
+export const VERSION = "0.21.5";
 // Public GitHub repository linked from the title screen, info page, plain UI and changelog.
 export const REPO_URL = "https://github.com/Dev-020/socsci1-game";
 export const TOTAL_DISTANCE_KM = 20;
@@ -151,7 +151,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   car: {
     key: "car",
     name: "Private Car / Ride-Hail",
-    description: "P2W option. Guaranteed to get you there in time in the most comfortable way",
+    description: "P2W option. Will 'mostly' get you there in time in the most comfortable way. Actual distance travel varies.",
     distanceKm: Infinity,
     energyDrain: 3,
     costDiscount: 120,
@@ -161,7 +161,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   walk: {
     key: "walk",
     name: "Walk",
-    description: "When all else fail, you still have your own two legs.",
+    description: "When all else fails, you still have your own two legs.",
     distanceKm: 2,
     energyDrain: 25,
     costDiscount: 0,
@@ -171,7 +171,7 @@ export const TRANSIT: Record<string, TransitOption> = {
   tricycle: {
     key: "tricycle",
     name: "Tricycle",
-    description: "Motorcycle but bigger. Not as fast but its slightly more comfortable and affordable.",
+    description: "Motorcycle but bigger. Not as fast but it's slightly more comfortable and affordable.",
     distanceKm: 2,
     energyDrain: 10,
     costDiscount: 16,
@@ -245,7 +245,7 @@ export const CONDITIONS: ConditionCategory[] = [
         money: 50,
         maxEnergy: 10,
       },
-      { key: "comfortable", name: "Comfortable", description: "You get by comfortably on a stable, modest income." },
+      { key: "comfortable", name: "Comfortable", description: "You get by comfortably on a stable, modest [income]." },
       { key: "poor", name: "Poor", description: "You struggle to afford basic goods.", money: -25, maxEnergy: -15 },
     ],
   },

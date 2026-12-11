@@ -147,7 +147,7 @@ function conditionCard(category: ConditionCategory): HTMLElement {
     const name = el("h4", `option-name effect-tag effect-${kind}`, option.name);
     item.append(
       name,
-      el("p", "card-text", option.description.replace(/\[work\]/g, "work or school")),
+      el("p", "card-text", option.description.replace(/\[work\]/g, "work or school").replace(/\[income\]/g, "income or allowance")),
       el("p", "option-effects", conditionEffects(option)),
     );
     list.append(item);

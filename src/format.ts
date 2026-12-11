@@ -65,9 +65,12 @@ export function conditionEffects(option: ConditionOption): string {
   return effects.length > 0 ? effects.join(", ") : "no effect";
 }
 
-// Descriptions say "[work]": school for characters who attend school, work for everyone else.
+// Descriptions say "[work]" and "[income]": school/allowance for characters who attend school, work/income for everyone else.
 export function fillWork(text: string, character: Character): string {
-  return text.replace(/\[work\]/g, character.attends === "school" ? "school" : "work");
+  const school = character.attends === "school";
+  return text
+    .replace(/\[work\]/g, school ? "school" : "work")
+    .replace(/\[income\]/g, school ? "allowance" : "income");
 }
 
 export function categoryName(category: ConditionCategory, character: Character): string {

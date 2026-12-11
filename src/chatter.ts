@@ -140,7 +140,7 @@ export const CHATTER: Record<string, LineGroup[]> = {
     { type: "reaction", event: BAD_EVENTS, lines: ["ggs."] },
 
     // ----- reactions: situations -----
-    { type: "reaction", chosen: "walk", conditions: ["sunny"], lines: ["its so hot tho. haggard na ako bago mag-class"] },
+    { type: "reaction", chosen: "walk", conditions: ["sunny"], lines: ["it's so hot tho. haggard na ako bago mag-class"] },
     { type: "reaction", chosen: "walk", conditions: ["rainy"], lines: ["basa na sapatos ko. uniform pa naman"] },
     { type: "reaction", chosen: "train", conditions: ["rainy"], lines: ["thankfully lrt is still available"] },
     { type: "reaction", chosen: "car", conditions: ["poor"], lines: ["that grab ate my whole week's baon"] },
@@ -187,14 +187,14 @@ export const CHATTER: Record<string, LineGroup[]> = {
     { type: "epilogue", outcome: "WIN", energy: "zero", lines: ["sacrificed energy to make it. you ended up sleeping in the bathroom stall"] },
     { type: "epilogue", outcome: "WIN", energy: "plenty", lines: ["made it with enough energy to last the day."] },
     { type: "epilogue", outcome: "WIN", money: ["zero", "low"], lines: ["you made it, but your allowance didn't. lunch today is free soup from the canteen."] },
-    { type: "epilogue", outcome: "WIN", money: "plenty", lines: ["you made it with most of your money left. you wont go hungry during lunch."] },
+    { type: "epilogue", outcome: "WIN", money: "plenty", lines: ["you made it with most of your money left. you won't go hungry during lunch."] },
     // ----- special: kept 90% or more -----
     { type: "epilogue", outcome: "WIN", energy: ["barely", "untouched"], lines: ["the eepiness was chasing you but you were faster."] },
     { type: "epilogue", outcome: "WIN", money: "barely", lines: ["fortune favors you. make good use of your plentiful bounty."] },
     // ----- history -----
     { type: "epilogue", outcome: "WIN", mostly: "train", lines: ["the train carried you most of the way. crowded, but it got you there."] },
     { type: "epilogue", outcome: "WIN", turns: "long", lines: ["it took forever, but you made it. maybe the teacher will let it slide this time."] },
-    { type: "epilogue", outcome: "WIN", bad: "none", lines: ["no traffic, no delays, nothing went wrong. the day is so ordinary its kind of special."] },
+    { type: "epilogue", outcome: "WIN", bad: "none", lines: ["no traffic, no delays, nothing went wrong. the day is so ordinary it's kind of special."] },
     {
       type: "epilogue",
       outcome: "WIN",
@@ -256,7 +256,7 @@ export const CHATTER: Record<string, LineGroup[]> = {
     { type: "reaction", event: "Road Obstruction / Flood", lines: ["baha again. sana work from home na lang"] },
     { type: "reaction", event: "Track Fault / Station Power Outage", lines: ["train's down. message the boss, late ako"] },
     { type: "reaction", event: "Clear Traffic Flow", lines: ["clear roads? i might actually be early"] },
-    { type: "reaction", event: "Fare Surcharge", chosen: "car", lines: ["omg its so much more expensive"] },
+    { type: "reaction", event: "Fare Surcharge", chosen: "car", lines: ["omg it's so much more expensive"] },
     { type: "reaction", event: "Fare Surcharge", lines: ["surge pricing, in this economy?"] },
 
     // ----- reactions: situations -----
