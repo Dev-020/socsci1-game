@@ -1,6 +1,6 @@
 # 7.21 Tutorial Guide
 
-> Spec 7.21 of the [Commuter Game design system](../../DESIGN_SYSTEM.md).
+> Spec 7.21 of the [Biyahe design system](../../DESIGN_SYSTEM.md).
 
 1. **Purpose:** Walks a new player through a scripted run on the real game screens, one thing at a time: a guide bubble explains, and a highlight ring shows what it's talking about. It names objects and stats only, never odds.
 2. **When to use:** Only in the tutorial mode of `index.html` (`index.html?tutorial`), opened by the title screen's tutorial button ([`title-screen.md`](title-screen.md)). `?ui=plain` has no tutorial.

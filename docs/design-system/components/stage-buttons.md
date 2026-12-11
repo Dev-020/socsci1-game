@@ -1,6 +1,6 @@
 # 7.12 Stage Buttons
 
-> Spec 7.12 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.12 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Action triggers across stage screens—starting a run (`menu-btn`), advancing or undoing a turn result (`continue-btn`, `return-btn`), and restarting after an ending (`ending-btn`).
 2. **When to use:** Use for single-purpose stage navigation/confirmation actions; use `option` (`7.7`) for transit choices and `character-card` (`7.4`) for character selection.

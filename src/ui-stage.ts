@@ -231,7 +231,7 @@ export function startStageUi(app: HTMLElement): void {
   const tutorialButton = el("button", "abs menu-btn tutorial-btn pixel-text", "tutorial");
   tutorialButton.dataset.tutorial = "";
   titleLayer.append(
-    el("h1", "abs pixel-text game-title", "commuter game"),
+    el("h1", "abs pixel-text game-title", "biyahe"),
     el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`),
     startButton,
     tutorialButton,

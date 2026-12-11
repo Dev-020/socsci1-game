@@ -1,6 +1,6 @@
 # Decision Log
 
-> Part of the [Commuter Game design system](../DESIGN_SYSTEM.md) (§10). Every rule change, token rename, and layout token approval lives here. Entries approved by the owner are applied to code by #013.
+> Part of the [Biyahe design system](../DESIGN_SYSTEM.md) (§10). Every rule change, token rename, and layout token approval lives here. Entries approved by the owner are applied to code by #013.
 
 | Date | Change | Why | Approved |
 |---|---|---|---|

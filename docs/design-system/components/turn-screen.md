@@ -1,6 +1,6 @@
 # 7.5 Turn Screen
 
-> Spec 7.5 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.5 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Hosts the active gameplay loop—distance track, weather box, transit options, vehicle transit animation, result overlays, and bottom HUD panel—across three sub-states.
 2. **When to use:** Active once a character is selected (`data-screen="turn"`, `"moving"`, or `"result"`), and remains visible behind the epilogue and ending scrims on `"epilogue"` and `"ending"`.

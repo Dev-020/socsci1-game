@@ -190,7 +190,7 @@ export function startStageUi(app) {
     // The guided run (#016), right under start; the same size as game info, so start stays the main action.
     const tutorialButton = el("button", "abs menu-btn tutorial-btn pixel-text", "tutorial");
     tutorialButton.dataset.tutorial = "";
-    titleLayer.append(el("h1", "abs pixel-text game-title", "commuter game"), el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`), startButton, tutorialButton, infoButton);
+    titleLayer.append(el("h1", "abs pixel-text game-title", "biyahe"), el("p", "abs tagline", `travel ${TOTAL_DISTANCE_KM} km without running out of energy or money`), startButton, tutorialButton, infoButton);
     // ----- select -----
     const selectLayer = el("div", "layer layer-select");
     selectLayer.append(el("h2", "abs pixel-text select-heading", "select character!"));

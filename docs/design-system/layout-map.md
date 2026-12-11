@@ -1,7 +1,7 @@
 # Stage Layout Map
 
 > Generated copy of `stage.css` at `a161d07`, from the audit record; rebuilt when the UI audit re-runs; don't edit by hand.
-> Part of the [Commuter Game design system](../DESIGN_SYSTEM.md) (§8). Coordinates are in wireframe pixels (`N * var(--px)`) on the `1920 × 1080` reference canvas.
+> Part of the [Biyahe design system](../DESIGN_SYSTEM.md) (§8). Coordinates are in wireframe pixels (`N * var(--px)`) on the `1920 × 1080` reference canvas.
 
 ## 1. Component Placement by Region
 

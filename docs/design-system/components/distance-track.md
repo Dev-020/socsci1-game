@@ -1,6 +1,6 @@
 # 7.6 Distance Track & Flags
 
-> Spec 7.6 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.6 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Displays remaining kilometers to the destination as both a text readout and a linear track with start-to-end progress flags.
 2. **When to use:** Displayed at the top-left of the turn screen throughout gameplay (`turn`, `moving`, `result`).

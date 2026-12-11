@@ -1,6 +1,6 @@
 # 7.4 Select Screen & Character Card
 
-> Spec 7.4 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.4 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Displays the character selection prompt and three commuter preset cards showing portrait art, starting pesos, and maximum energy.
 2. **When to use:** Shown after Start on the title screen (`data-screen="select"`) or after Play Again on the ending screen.

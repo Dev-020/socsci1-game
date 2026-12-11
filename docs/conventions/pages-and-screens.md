@@ -1,6 +1,6 @@
 # Pages and screens
 
-Definitions and guidelines for organizing HTML pages and in-page screens across the Commuter Game.
+Definitions and guidelines for organizing HTML pages and in-page screens across the Biyahe.
 
 ---
 

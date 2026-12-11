@@ -1,6 +1,6 @@
 # 7.3 Title Screen
 
-> Spec 7.3 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.3 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Opening screen presenting the game title, premise tagline, and Start trigger inside the arcade viewport.
 2. **When to use:** Initial entry screen (`data-screen="title"`). Transitions to the character select screen (`7.4`).

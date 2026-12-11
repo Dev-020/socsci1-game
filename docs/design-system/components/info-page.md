@@ -1,6 +1,6 @@
 # 7.20 Game Information Page
 
-> Spec 7.20 of the [Commuter Game design system](../../DESIGN_SYSTEM.md).
+> Spec 7.20 of the [Biyahe design system](../../DESIGN_SYSTEM.md).
 
 1. **Purpose:** Responsive reference page (`info.html`) listing every character, ride, random event and starting condition with its stats, plus a profile for each character: who they are (written by the team) and their researched background and lore. It never shows odds or counts of combinations, and it doesn't explain how to play beyond its Terms section.
 2. **When to use:** Opened from the title screen's game info button (`info-btn`, see [`title-screen.md`](title-screen.md)) and the plain view's link. Uses `base.css` + `info.css` only.

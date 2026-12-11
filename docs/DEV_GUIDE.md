@@ -1,4 +1,4 @@
-# Commuter Game: Developer Guide
+# Biyahe: Developer Guide
 
 Runtime lifecycle diagrams, game rules reference, core data models, quick-lookup recipes, and build/release workflow for the **Metro Manila Commuting Game** (SOCSCI1 Capstone).
 

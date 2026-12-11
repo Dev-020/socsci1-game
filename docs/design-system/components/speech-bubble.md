@@ -1,6 +1,6 @@
 # 7.9 Speech Bubble
 
-> Spec 7.9 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Shares its shell, clamp and **learn more...** tag with the reaction strip ([`7.22`](reaction-strip.md)).
+> Spec 7.9 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Shares its shell, clamp and **learn more...** tag with the reaction strip ([`7.22`](reaction-strip.md)).
 
 1. **Purpose:** Shows the commuter's thought for this turn: a line from the character's line bank (`src/chatter.ts`), or the opener *"saan kaya ako sasakay..?"* on turn 1 and whenever no line fits.
 2. **When to use:** `data-screen="turn"`. Hidden on `moving` and `result`, where `continue-btn` and `return-btn` take its slot.

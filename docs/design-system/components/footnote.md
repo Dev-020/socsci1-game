@@ -1,6 +1,6 @@
 # 7.14 Stage Footnote
 
-> Spec 7.14 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.14 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Renders the subtle bottom-margin strip below the console frame showing either the changelog navigation link on the title screen or the active deterministic run seed during gameplay and endings.
 2. **When to use:** Persistent container on `.stage`; displays content on `title`, `turn`, `moving`, `result`, and `ending` (blank on `select`).

@@ -1,6 +1,6 @@
 # 7.18 Life Row & Condition Tooltip
 
-> Spec 7.18 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.18 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Keeps the run's starting conditions in view during play. A third panel row shows one small icon per condition, and a tooltip gives its name, description and effects.
 2. **When to use:** On the turn and result screens, in the bottom panel (`7.10`) under the money and energy rows. Weather is left out because it already has its own box (`C20`).

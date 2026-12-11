@@ -87,7 +87,7 @@ function renderSelect(): void {
   ).join("");
 
   app.innerHTML = `
-    <h1>Commuter Game</h1>
+    <h1>Biyahe</h1>
     <p class="muted">Travel ${TOTAL_DISTANCE_KM} km without running out of energy or money.</p>
     <h2>Select a character</h2>
     ${buttons}

@@ -1,6 +1,6 @@
 # 7.7 Transit Option Card & Options Row
 
-> Spec 7.7 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.7 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Presents the turn's available transit choices (`options`) as clickable pill-and-stats columns (`option`) with desktop row and portrait swipe layouts.
 2. **When to use:** Shown only during `data-screen="turn"`. Hidden in `moving`, `result`, and `ending`.

@@ -1,4 +1,4 @@
-# Design System — Commuter Game
+# Design System — Biyahe
 
 > **Follows:** `convention/design-system` 0.1.0, split with `docs/design-system/` (§10, 2026-11-19) from scoped re-audit `2026-11-22-a161d07`. Tokens, outlines, focus behaviour, and near-miss alignments applied in `a161d07` (#013); the accepted contrast gaps are listed in §9.
 

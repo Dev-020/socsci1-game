@@ -1,6 +1,6 @@
 # 7.19 Stage Scroll Area
 
-> Spec 7.19 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.19 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** A box on the stage whose content scrolls up and down inside it when it is too long to fit, with a thin scrollbar that matches the game's look. It keeps long text inside its card instead of spilling over the screen border.
 2. **When to use:** Any fixed-size stage box whose text can be longer than the box. Today that is the condition card's text (`.cond-body`, `7.17`) and the ending stats (`.ending-stats`, `7.13`). Don't use it for the portrait swipe rows (`.options`, `.cond-row`): those scroll sideways and hide their scrollbar on purpose.

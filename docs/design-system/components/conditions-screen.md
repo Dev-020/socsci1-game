@@ -1,6 +1,6 @@
 # 7.17 Conditions Screen & Condition Card
 
-> Spec 7.17 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.17 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Shows the five starting conditions the game rolled for this run (weather, school or workplace, living situation, family, personal), one card each, with a short slot-machine reveal.
 2. **When to use:** Shown after a character card is picked (`data-screen="conditions"`), before the first turn.

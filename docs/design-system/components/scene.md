@@ -1,6 +1,6 @@
 # 7.2 Scene, Image Placeholder, Vehicle & Weather Box
 
-> Spec 7.2 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Scene files: [`asset-slots.md`](../asset-slots.md).
+> Spec 7.2 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Scene files: [`asset-slots.md`](../asset-slots.md).
 
 1. **Purpose:** Renders the stage's screen as a hole in the console (`scene`) showing a pixel-filtered place that changes every turn (#025), reusable asset placeholder boxes (`imgbox`), the animated transit vehicle (`vehicle`), and the current weather indicator (`weather-box`).
 2. **When to use:** Use `scene` as the shared stage viewport across all screens; use `imgbox` whenever displaying optional `assets/**/*.png` art with text fallback; use `vehicle` during move animation and `weather-box` on turn screens.

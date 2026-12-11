@@ -1,6 +1,6 @@
 # 7.23 Epilogue Screen
 
-> Spec 7.23 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Comes before the [ending screen](ending-screen.md) (`7.13`).
+> Spec 7.23 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Comes before the [ending screen](ending-screen.md) (`7.13`).
 
 1. **Purpose:** Tells the story of how the run ended, in one line from the character's `epilogue` lines in `src/chatter.ts`, before the run results.
 2. **When to use:** `data-screen="epilogue"`, after **continue >>** on the last `result` screen of a run that ended (win, burnout or stranded). The tutorial run skips it and goes straight to the ending screen.

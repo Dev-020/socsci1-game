@@ -1,6 +1,6 @@
 # 7.15 Plain UI (`?ui=plain`)
 
-> Spec 7.15 of the [Commuter Game design system](../../DESIGN_SYSTEM.md).
+> Spec 7.15 of the [Biyahe design system](../../DESIGN_SYSTEM.md).
 
 1. **Purpose:** Minimal, unstyled-cabinet wireframe mode (`?ui=plain`) for testing game rules, math, and accessibility without arcade graphics or `--px` scaling.
 2. **When to use:** Loaded by `src/ui.ts` when URL query `?ui=plain` is present (`style.css` replaces `stage.css`). Never mixed with stage components.

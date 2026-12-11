@@ -1,6 +1,6 @@
 # 7.8 Result Boxes
 
-> Spec 7.8 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.8 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Summarizes the completed move (`result-move`) and any triggered random event (`result-event`) inside white card overlays after the vehicle animation ends.
 2. **When to use:** Shown only in `data-screen="result"`; dismissed by `continue-btn` or `return-btn`.

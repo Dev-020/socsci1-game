@@ -1,6 +1,6 @@
 # 7.1 Console Shell
 
-> Spec 7.1 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.1 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Establishes the 16:9 arcade cabinet shell—scaled stage container, beveled outer bezel, and decorative side dials—that frames every screen of the stage UI.
 2. **When to use:** Always present as the persistent outer chrome of the stage UI (`index.html`). Do not use in plain mode (`?ui=plain`) or on the changelog page.

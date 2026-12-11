@@ -1,6 +1,6 @@
 # Patterns
 
-> Part of the [Commuter Game design system](../DESIGN_SYSTEM.md) (§8). Stage layout boxes live in [`layout-map.md`](layout-map.md).
+> Part of the [Biyahe design system](../DESIGN_SYSTEM.md) (§8). Stage layout boxes live in [`layout-map.md`](layout-map.md).
 
 ## 1. Stage Scaling & Safe Areas (`--px`)
 

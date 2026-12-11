@@ -1,6 +1,6 @@
 # 7.22 Reaction Strip
 
-> Spec 7.22 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Shares its shell, clamp and **learn more...** tag with the speech bubble ([`7.9`](speech-bubble.md)).
+> Spec 7.22 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md). Shares its shell, clamp and **learn more...** tag with the speech bubble ([`7.9`](speech-bubble.md)).
 
 1. **Purpose:** Shows the commuter's reaction to the ride just taken and to any event, from the character's `reaction` lines in `src/chatter.ts`, or the default line *"saan kaya ako sasakay..?"* when none fits.
 2. **When to use:** `data-screen="result"` only, under the result boxes (`7.8`).

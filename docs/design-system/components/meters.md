@@ -1,6 +1,6 @@
 # 7.11 Money & Energy Meters
 
-> Spec 7.11 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.11 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Displays the commuter's remaining pesos (`money-bar`, `money-value`) and stamina (`energy-bar`, `energy-value`) inside the bottom panel.
 2. **When to use:** Always shown inside `bottom-panel` during gameplay. Plain mode uses `plain-bar` (`7.15`) instead.

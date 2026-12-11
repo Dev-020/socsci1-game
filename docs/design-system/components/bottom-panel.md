@@ -1,6 +1,6 @@
 # 7.10 Bottom Panel
 
-> Spec 7.10 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
+> Spec 7.10 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Layout boxes: [`layout-map.md`](../layout-map.md).
 
 1. **Purpose:** Operational commuter dashboard anchored across the lower third of the viewport, holding the character portrait, name, optional pass badge, stat labels, meters (`7.11`), and turn controls (`7.9`, `7.12`).
 2. **When to use:** Persistent across all `turn-screen` sub-states (`turn`, `moving`, `result`) and visible underneath the ending scrim.

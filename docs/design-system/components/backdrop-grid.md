@@ -1,6 +1,6 @@
 # 7.24 Backdrop Grid
 
-> Spec 7.24 of the [Commuter Game design system](../../DESIGN_SYSTEM.md). Added in #024.
+> Spec 7.24 of the [Biyahe design system](../../DESIGN_SYSTEM.md). Added in #024.
 
 1. **Purpose:** A faint grid of small squares on the page backdrop that flicker at random and darken towards the edges of the window (a vignette), so the backdrop frames what the player is reading.
 2. **When to use:** Behind the game (`index.html`, stage version only), Game Information (`info.html`) and Changelog (`changelog.html`). **Not** in the plain version (`?ui=plain`), which has no design by intent.

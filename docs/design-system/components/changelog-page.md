@@ -1,6 +1,6 @@
 # 7.16 Changelog Page
 
-> Spec 7.16 of the [Commuter Game design system](../../DESIGN_SYSTEM.md).
+> Spec 7.16 of the [Biyahe design system](../../DESIGN_SYSTEM.md).
 
 1. **Purpose:** Responsive document (`changelog.html`) fetching `CHANGELOG.md` to render release cards, category tags, and a collapsible Unreleased card.
 2. **When to use:** Linked from stage footnote and plain select screen (`changelog.html`). Uses `base.css` + `changelog.css` only.
