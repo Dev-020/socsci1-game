@@ -1,5 +1,5 @@
 // Plain screens and click handling. All game rules live in game.ts.
-import { CHARACTERS, TOTAL_DISTANCE_KM, VERSION } from "./data.js";
+import { CHARACTERS, REPO_URL, TOTAL_DISTANCE_KM, VERSION } from "./data.js";
 import { Game } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, peso, seedFromLink, entropySeed } from "./format.js";
 import { pickEpilogue } from "./chatter.js";
@@ -82,7 +82,7 @@ function renderSelect() {
     <h2>Select a character</h2>
     ${buttons}
     <p><a href="info.html">Game info</a></p>
-    <p class="muted"><a href="changelog.html">v${VERSION} · changelog</a></p>`;
+    <p class="muted"><a href="changelog.html">v${VERSION} · changelog</a> · <a href="${REPO_URL}" target="_blank" rel="noopener">source code</a></p>`;
 }
 function offerButton(offer, index) {
     const { option, km, cost, drain, affordable, usesLeft } = offer;

@@ -1,6 +1,7 @@
 // Changelog page: fetches CHANGELOG.md, parses Keep a Changelog markdown,
 // and renders version cards and the Unreleased collapsible. Display only.
 import { columnOf, startBackdropGrid } from "./backdrop.js";
+import { REPO_URL } from "./data.js";
 function el(tag, className = "", text) {
     const node = document.createElement(tag);
     if (className)
@@ -108,20 +109,19 @@ export function parseChangelog(markdown) {
             releases.push(rel);
         }
     }
-    const repoUrl = "https://github.com/Dev-020/socsci1-game";
     for (let i = 0; i < releases.length; i++) {
         const rel = releases[i];
         if (i < releases.length - 1) {
             const prev = releases[i + 1].version;
-            rel.compareUrl = `${repoUrl}/compare/game@${prev}...game@${rel.version}`;
+            rel.compareUrl = `${REPO_URL}/compare/game@${prev}...game@${rel.version}`;
         }
         else {
-            rel.compareUrl = `${repoUrl}/tree/game@${rel.version}`;
+            rel.compareUrl = `${REPO_URL}/tree/game@${rel.version}`;
         }
     }
     if (unreleased && releases.length > 0) {
         const latest = releases[0].version;
-        unreleased.compareUrl = `${repoUrl}/compare/game@${latest}...master`;
+        unreleased.compareUrl = `${REPO_URL}/compare/game@${latest}...master`;
     }
     return { unreleased, releases };
 }

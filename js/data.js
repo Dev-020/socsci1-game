@@ -1,5 +1,7 @@
 // Game balance values, based on the masterlist and wireframe values.
-export const VERSION = "0.21.3";
+export const VERSION = "0.21.4";
+// Public GitHub repository linked from the title screen, info page, plain UI and changelog.
+export const REPO_URL = "https://github.com/Dev-020/socsci1-game";
 export const TOTAL_DISTANCE_KM = 20;
 export const EVENT_PROBABILITY = 0.35;
 export const OPTIONS_PER_TURN = 3; // Rides shown each turn, drawn from the ones available

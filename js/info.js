@@ -4,7 +4,7 @@
 // every number is read from data.ts (fares through game.ts's fare()), so the
 // page always matches the game. Never shows odds or counts of combinations.
 import { columnOf, startBackdropGrid } from "./backdrop.js";
-import { CHARACTERS, CONDITIONS, EVENTS, PWD_EXTRA_DRAIN, PWD_PENALTY_MODES, TOTAL_DISTANCE_KM, TRANSIT } from "./data.js";
+import { CHARACTERS, CONDITIONS, EVENTS, PWD_EXTRA_DRAIN, PWD_PENALTY_MODES, REPO_URL, TOTAL_DISTANCE_KM, TRANSIT } from "./data.js";
 import { conditionEffects, eventEffects, peso } from "./format.js";
 import { fare } from "./game.js";
 import { LORE } from "./lore.js";
@@ -278,7 +278,13 @@ fill("rides", RIDES.map(rideCard));
 fill("events", EVENTS.map(eventCard));
 fill("conditions", CONDITIONS.map(conditionCard));
 fill("lore", CHARACTERS.map(hubCard));
-document.getElementById("app")?.append(...CHARACTERS.map(profileScreen));
+const pageFooter = el("footer", "page-footer");
+const repoLink = el("a", "", "Source code on GitHub");
+repoLink.href = REPO_URL;
+repoLink.target = "_blank";
+repoLink.rel = "noopener";
+pageFooter.append(repoLink);
+document.getElementById("app")?.append(...CHARACTERS.map(profileScreen), pageFooter);
 window.addEventListener("hashchange", () => showScreen(true));
 showScreen(false);
 // Every card and line of text sits in the page's column: the grid's focus box.

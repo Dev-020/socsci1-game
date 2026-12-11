@@ -2,6 +2,7 @@
 // and renders version cards and the Unreleased collapsible. Display only.
 
 import { columnOf, startBackdropGrid } from "./backdrop.js";
+import { REPO_URL } from "./data.js";
 
 export interface ChangelogCategory {
   name: string;
@@ -143,21 +144,19 @@ export function parseChangelog(markdown: string): ChangelogData {
     }
   }
 
-  const repoUrl = "https://github.com/Dev-020/socsci1-game";
-
   for (let i = 0; i < releases.length; i++) {
     const rel = releases[i];
     if (i < releases.length - 1) {
       const prev = releases[i + 1].version;
-      rel.compareUrl = `${repoUrl}/compare/game@${prev}...game@${rel.version}`;
+      rel.compareUrl = `${REPO_URL}/compare/game@${prev}...game@${rel.version}`;
     } else {
-      rel.compareUrl = `${repoUrl}/tree/game@${rel.version}`;
+      rel.compareUrl = `${REPO_URL}/tree/game@${rel.version}`;
     }
   }
 
   if (unreleased && releases.length > 0) {
     const latest = releases[0].version;
-    unreleased.compareUrl = `${repoUrl}/compare/game@${latest}...master`;
+    unreleased.compareUrl = `${REPO_URL}/compare/game@${latest}...master`;
   }
 
   return { unreleased, releases };

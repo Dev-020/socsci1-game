@@ -6,6 +6,10 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 
+## [0.21.4] - 2026-12-11
+### Added
+- A **source code** link on the title screen, the Game Information page and the plain version now opens the game's GitHub repository, so anyone can find the code.
+
 ## [0.21.3] - 2026-12-11
 ### Changed
 - Behind the scenes, the tutorial guide, the edge of the scene and the Game Information cards now take their colours, borders, corners, shadows and layering from the game's shared style settings instead of typed-in numbers, so later style changes stay consistent. Nothing looks or works differently.

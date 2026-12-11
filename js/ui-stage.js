@@ -1,7 +1,7 @@
 // Stage screens: the console frame, scene, bottom panel and the screens inside.
 // All game rules live in game.ts. Fixed elements are built once and updated,
 // so CSS transitions can run.
-import { CHARACTERS, TOTAL_DISTANCE_KM, TRANSIT, TUTORIAL, VERSION } from "./data.js";
+import { CHARACTERS, REPO_URL, TOTAL_DISTANCE_KM, TRANSIT, TUTORIAL, VERSION } from "./data.js";
 import { Game } from "./game.js";
 import { categoryName, conditionEffects, eventEffects, fillWork, seedFromLink, entropySeed } from "./format.js";
 import { getCharacterTheme } from "./theme.js";
@@ -877,9 +877,13 @@ export function startStageUi(app) {
             delete stage.dataset.hasBadge;
             delete document.body.dataset.character;
             syncThemeColor();
-            const link = el("a", "", `v${VERSION} · changelog`);
-            link.href = "changelog.html";
-            footnote.replaceChildren(link);
+            const changelogLink = el("a", "", `v${VERSION} · changelog`);
+            changelogLink.href = "changelog.html";
+            const repoLink = el("a", "", "source code");
+            repoLink.href = REPO_URL;
+            repoLink.target = "_blank";
+            repoLink.rel = "noopener";
+            footnote.replaceChildren(changelogLink, " · ", repoLink);
         }
         else if (screen === "select") {
             delete stage.dataset.character;

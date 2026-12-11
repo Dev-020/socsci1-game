@@ -483,6 +483,28 @@ body {
   margin-top: var(--space-page-20);
 }
 
+/* ---------- Page Footer ---------- */
+
+.page-footer {
+  margin-top: var(--space-page-32);
+  font-size: var(--font-size-page-16);
+  color: var(--color-text-footnote);
+}
+
+.page-footer a {
+  display: inline-block;
+  min-height: var(--size-page-tap-target);
+  line-height: var(--size-page-tap-target);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--space-page-4);
+}
+
+.page-footer a:hover,
+.page-footer a:focus-visible {
+  color: var(--color-accent-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-card,
   .hub-card {
