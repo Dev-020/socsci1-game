@@ -1,19 +1,19 @@
 ---
 type: codemap
-audit-id: 2026-12-11-7cd2d47
-commit: 7cd2d47
-record: "local only (docs/audits/2026-12-11-7cd2d47/), not published"
+audit-id: 2026-12-11-cebf27c
+commit: cebf27c
+record: "local only (docs/audits/2026-12-11-cebf27c/), not published"
 date: 2026-12-11
 depth: file
-built-by: "Gemini 4 Neon (Antigravity, medium) Orca worker, full re-audit"
+built-by: "Gemini 4 Hydrogen (Antigravity, medium) Orca worker, scoped re-audit"
 ---
 
 # socsci1-game codemap
 
-Built from audit `2026-12-11-7cd2d47` at commit `7cd2d47`. To check freshness:
-`git diff --name-only 7cd2d47..HEAD`
+Built from audit `2026-12-11-cebf27c` at commit `cebf27c`. To check freshness:
+`git diff --name-only cebf27c..HEAD`
 
-> Built from a full re-audit (scoped-record chain reset to 0).
+> Built from a scoped re-audit (1st scoped record since the `2026-12-11-7cd2d47` full record).
 >
 > For runtime lifecycle diagrams, game formulas, data models, and build/test recipes, see [DEV_GUIDE.md](DEV_GUIDE.md). For UI component specs, variants, states, and raw values, see [COMPONENTS.md](COMPONENTS.md) and [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
@@ -161,7 +161,7 @@ No module units in the record.
 | `src/chatter.ts` | `game-ui` | What the commuter says and the epilogue, display only. The line bank (`CHATTER`) holds line groups for each character, for turn-screen thoughts, result-screen reactions and end-of-run epilogues. A thought or reaction group can be tied to a ride on offer, the ride taken, starting conditions, a low meter, a turn or an event, and some have a real-world source link. An epilogue group is tied to an outcome and can also ask for starting conditions, energy and money left, distance left, the number of turns, rides taken (any, mostly, last), events hit and the number of bad events. The line picker (`pickLine`) narrows reactions to the most specific level that fits, then picks one line by an FNV-1a hash of seed, turn and bubble, never the game's rolls. Turn 1's thought, and any bubble with no fitting line, says the default line. The epilogue picker (`pickEpilogue`) sorts the finished run into bands (`shareBand`, `distanceBand`, `turnsBand`, `badBand`), pools the fitting groups with the top `epilogueScore`, and picks one line by the same hash of seed and turns played; with no fitting line it says the outcome's `EPILOGUE_DEFAULTS` line. It imports only the `Outcome` type from `src/game.ts` | ★ 2/1 |
 | `src/tutorial.ts` | `game-ui` | Tutorial guide over the real stage screens, display only: 20 steps (explain then next, or wait for the player to press the highlighted thing) with their wording, a see-through guide bubble that places itself clear of the highlights and collapses to a tab, highlight rings, a dim layer on explanation steps, faded locked cards, a click lock that lets through only what each step allows, and skip tutorial; the scripted run itself is `TUTORIAL` in src/data.ts | ★ 1/5, ⟳ Y3 |
 | `src/ui-plain.ts` | `game-ui` | Minimal wireframe UI controller for ?ui=plain rules testing, including `plainName()` (`"PWD student"` for PWD), a starting-conditions list, Game info, changelog and `REPO_URL` source-code links on the select screen, and a run log with the run's epilogue line (the same line the stage shows) under the outcome heading | ★ 1/4 |
-| `src/format.ts` | `game-ui` | URL seed parsing, entropySeed generator, peso/signed formatters, event effect formatter, and starting-condition text helpers (effects text, `[work]` wording, category names) | ★ 5/1 |
+| `src/format.ts` | `game-ui` | URL seed parsing, entropySeed generator, peso/signed formatters, event effect formatter, and starting-condition text helpers (effects text, `[work]` and `[income]` wording, category names) | ★ 5/1 |
 | `src/theme.ts` | `game-ui` | CharacterTheme contracts (meter styles, optional badge), DEFAULT_THEME, and per-character theme lookup; colours live in CSS, not here | |
 | `stage.css` | `game-ui` | 16:9 arcade stage layout, --px scaling, the recessed scene frame and edge rim (`.scene`, `.scene > .imgbox::after`), GPU-stepped pixel scene sprite sheets (`img.scene-art`, `@keyframes scene-step`, frozen under `prefers-reduced-motion`), on-scene drop shadow and colour halo for items over the scene, stepped dark plates behind title menu buttons (`.menu-btn::before`) and ride stats (`.option-stats::before`), solid panel fill on `.panel-btn.begin-btn`, the title-screen tutorial button and game info link (`.tutorial-btn`, `.info-btn`), the ending buttons row, the epilogue layer (`.epilogue-scrim`, `.epilogue-box` with its win or lose border, the typed `.epilogue-text` with a blinking `.epilogue-cursor` while it types, the continue >> `.epilogue-btn` as `position: relative; left: auto`, and a `.visually-hidden` full line for screen readers), animations, the conditions screen reels, the life row and its tooltip (`.life-icon` clipping moved to `.life-icon > .imgbox`), transparent `::after` phone tap areas reading `--size-page-tap-target` on stage controls and links (with `.footnote a` as `inline-block`), the commuter's bubbles (a `.chatter` shell shared by the `.speech` thought bubble and the `.reaction` strip with its tail, the two-row cut and open state, and the `.chatter-source` learn more tag), shorter result boxes that leave room for the reaction strip, stage scroll areas, portrait swipe carousel, pixel-art rendering for the character and ride art (`.card-art`, `.portrait` and `.vehicle` images keep hard edges when scaled; a ride drops its frame and sky box once its art loads), the per-character colour themes (Worker and PWD override the panel, panel-hover and accent tokens on `[data-character]`), and the tutorial guide (`.tut-*` dim layer, rings, bubble and tab, placed over the whole window, styled with `base.css` tokens and sized from `--tut-font`) | ★ 4/1, ⟳ Y2 |
 | `style.css` | `game-ui` | Minimal light/dark stylesheet for ?ui=plain mode | |
@@ -247,7 +247,7 @@ Omitted: the map's depth is `file`. The record also holds 120 `symbol` units (UI
 
   They are left out of the dependency edges, so the cycle checks show only module and style coupling. The source-code links go to GitHub (`X6`), and the commuter's learn more links go to outside pages (`X9`).
 - **G3 (`module level`):** `src/` and `python/` are flat, with no `module` units, so central units and cycles were counted at `subsystem` and `file` level only.
-- **G4 (UI lens):** The UI lens (component status, raw style values, UI findings) wasn't re-run in this full structure audit.
+- **G4 (UI lens):** The UI lens (component status, raw style values, UI findings) wasn't re-run in this scoped structure audit.
 - **G5 (`assets/`):** The repository has 41 art files:
   - 19 condition icons in `assets/conditions/<category>/`, one for each starting-condition option, at the paths `src/ui-stage.ts:136` builds;
   - 3 characters in `assets/characters/` (Student, Worker and PWD), at the paths `src/ui-stage.ts:131` builds for the stage and `src/info.ts:171` builds for the Game Information portraits;
