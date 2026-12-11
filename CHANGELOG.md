@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+
+## [0.21.1] - 2026-12-11
 ### Changed
 - The game is now called Biyahe. The title screen, the plain version and the page titles all show the new name.
 ### Fixed
