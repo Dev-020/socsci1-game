@@ -5,6 +5,8 @@ All notable changes to the game. The format follows
 [Semantic Versioning 2.0.0](https://semver.org).
 
 ## [Unreleased]
+
+## [0.21.2] - 2026-12-11
 ### Fixed
 - On phones, the game's buttons, condition icons, tutorial buttons, "learn more" links and the changelog link are easier to tap: each now reacts to a tap at least 24 px across. Nothing looks different. The condition icons and the title's tutorial button sit close to their neighbours, so on the smallest phones they grow as far as the space allows.
 - The plain version now calls the PWD student "PWD student" on the character select and turn screens, like the main game.
