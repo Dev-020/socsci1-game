@@ -6,6 +6,10 @@ All notable changes to the game. The format follows
 
 ## [Unreleased]
 
+## [0.21.3] - 2026-12-11
+### Changed
+- Behind the scenes, the tutorial guide, the edge of the scene and the Game Information cards now take their colours, borders, corners, shadows and layering from the game's shared style settings instead of typed-in numbers, so later style changes stay consistent. Nothing looks or works differently.
+
 ## [0.21.2] - 2026-12-11
 ### Fixed
 - On phones, the game's buttons, condition icons, tutorial buttons, "learn more" links and the changelog link are easier to tap: each now reacts to a tap at least 24 px across. Nothing looks different. The condition icons and the title's tutorial button sit close to their neighbours, so on the smallest phones they grow as far as the space allows.
