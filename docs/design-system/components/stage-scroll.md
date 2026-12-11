@@ -19,8 +19,8 @@
    - The thumb is `3.00:1` on `color.surface.panel` (`3.0:1` needed, see [`contrast.md`](../contrast.md)).
    - A box that overflows is focusable, so keyboard users can scroll it with the arrow keys (WCAG 2.1.1).
    - The scrollbar stays visible rather than hidden, so players can see there is more to read.
-8. **Status:** `planned` (`C64`). Built in #009; the component list picks it up at its next audit.
+8. **Status:** `matches` (`C64`)
 
 **Copies today:**
-- `stage.css:479` (`.stage-scroll`), `:485` (scrollbar), `:493` (thumb), `:498` (Firefox)
-- `src/ui-stage.ts:119` (`syncScrollFocus`), `:472` (`.cond-body`), `:290` (`.ending-stats`)
+- `stage.css:712` (`.stage-scroll`), `:718` (scrollbar), `:726` (thumb), `:731` (Firefox)
+- `src/ui-stage.ts:174` (`syncScrollFocus`), `:571` (`.cond-body`), `:383` (`.ending-stats`)

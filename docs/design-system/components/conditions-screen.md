@@ -44,8 +44,8 @@
    - the card and reel borders are `8.69:1` on the sky and `3.00:1` on the panel (`3.0:1` needed).
    
    The rolled values also show as text, so the icons never carry meaning alone. A card whose text overflows becomes keyboard-focusable so it can be scrolled (`7.19`).
-8. **Status:** `planned` (`C62`). Built in #009; the component list picks it up at its next audit.
+8. **Status:** `matches` (`C62`, `C76`, `C79`)
 
 **Copies today:**
-- `src/ui-stage.ts:200` (layer), `:455` (`conditionCard`), `:484` (`placeStrip`), `:505` (`showConditions`)
-- `stage.css:370` (`.begin-btn`), `:379` (`.cond-row`), `:389` (`.cond-card`), `:435` (`.cond-body`)
+- `src/ui-stage.ts:273` (layer), `:554` (`conditionCard`), `:583` (`placeStrip`), `:604` (`showConditions`)
+- `stage.css:597` (`.begin-btn`), `:612` (`.cond-row`), `:622` (`.cond-card`), `:668` (`.cond-body`)

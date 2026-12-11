@@ -23,5 +23,5 @@
 8. **Status:** `matches` (`C21`, `C22`)
 
 **Copies today:**
-- `C21` (`options`): `src/ui-stage.ts:165`, `stage.css:435`
-- `C22` (`option`): `src/ui-stage.ts:256`, `stage.css:445`
+- `C21` (`options`): `src/ui-stage.ts:295`, `stage.css:807`
+- `C22` (`option`): `src/ui-stage.ts:421`, `stage.css:817`

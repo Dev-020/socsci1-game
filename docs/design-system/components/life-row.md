@@ -30,8 +30,8 @@
    - Each icon is a button with `aria-label` "category: option" and `aria-describedby` pointing at the tooltip (`role="tooltip"`), so keyboard and screen-reader users get the same text.
    - Contrast passes (see [`contrast.md`](../contrast.md)): the icon border is `3.00:1` on the panel, tooltip text is `4.91:1` and the tooltip title is `15.38:1`.
    - The plain UI lists the same conditions as text (`7.15`).
-8. **Status:** `planned` (`C63`). Built in #009; the component list picks it up at its next audit.
+8. **Status:** `matches` (`C78`), `drifts` (`C63`; see [`COMPONENTS.md`](../../COMPONENTS.md))
 
 **Copies today:**
-- `src/ui-stage.ts:251` (row and tooltip), `:569` (`fillLife`), `:584` (`showTip`)
-- `stage.css:831` (`.life-label`), `:836` (`.life-row`), `:845` (`.life-icon`), `:866` (`.cond-tip`)
+- `src/ui-stage.ts:326` (row and tooltip), `:668` (`fillLife`), `:683` (`showTip`)
+- `stage.css:1135` (`.life-label`), `:1140` (`.life-row`), `:1149` (`.life-icon`), `:1188` (`.cond-tip`)

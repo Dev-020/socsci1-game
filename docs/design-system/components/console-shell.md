@@ -12,13 +12,13 @@
    - `C1` character theme variants (`student`, `worker`, `pwd`), `energy-segmented` / `energy-continuous`, and `has-badge` via `data-*` attributes on `.stage`.
    - `C3` lateral placement variants: `knob-left` and `knob-right`.
 5. **States:**
-   - `C1` screen states (`title`, `select`, `turn`, `moving`, `result`, `ending`) driven by `data-screen` to show the active `.layer`.
+   - `C1` screen states (`title`, `select`, `conditions`, `turn`, `moving`, `result`, `epilogue`, `ending`) driven by `data-screen` to show the active `.layer`.
    - `C2` and `C3` are static chrome with no interactive states.
 6. **Behaviour:** Scales fluidly with viewport width and `100dvh` height constraint; user text selection is disabled on `.stage`.
 7. **Accessibility:** Purely decorative chrome (`C2`, `C3`); non-interactive, holds no focus, and carries no contrast-critical text.
 8. **Status:** `matches` (`C1`, `C2`, `C3`)
 
 **Copies today:**
-- `C1` (`stage`): `src/ui-stage.ts:107`, `stage.css:51`
-- `C2` (`frame`): `src/ui-stage.ts:118`, `stage.css:87`
-- `C3` (`knob`): `src/ui-stage.ts:118`, `stage.css:100`
+- `C1` (`stage`): `src/ui-stage.ts:217`, `stage.css:56`
+- `C2` (`frame`): `src/ui-stage.ts:233`, `stage.css:92`
+- `C3` (`knob`): `src/ui-stage.ts:233`, `stage.css:105`

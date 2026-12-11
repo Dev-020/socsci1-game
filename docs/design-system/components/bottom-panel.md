@@ -17,8 +17,8 @@
 8. **Status:** `matches` (`C26`, `C27`, `C28`, `C29`, `C30`)
 
 **Copies today:**
-- `C26` (`panel`): `src/ui-stage.ts:170`, `stage.css:544`
-- `C27` (`portrait`): `src/ui-stage.ts:171`, `stage.css:554`
-- `C28` (`player-name`): `src/ui-stage.ts:175`, `stage.css:564`
-- `C29` (`commuter-badge`): `src/ui-stage.ts:176`, `stage.css:575`
-- `C30` (`stat-label`): `src/ui-stage.ts:208`, `stage.css:594`
+- `C26` (`panel`): `src/ui-stage.ts:302`, `stage.css:987`
+- `C27` (`portrait`): `src/ui-stage.ts:303`, `stage.css:997`
+- `C28` (`player-name`): `src/ui-stage.ts:307`, `stage.css:1007`
+- `C29` (`commuter-badge`): `src/ui-stage.ts:308`, `stage.css:1018`
+- `C30` (`stat-label`): `src/ui-stage.ts:348`, `stage.css:1037`

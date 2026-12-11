@@ -18,7 +18,7 @@
 8. **Status:** `matches` (`C31`, `C32`, `C33`, `C34`)
 
 **Copies today:**
-- `C31` (`money-value`): `src/ui-stage.ts:180`, `stage.css:612`
-- `C32` (`energy-value`): `src/ui-stage.ts:191`, `stage.css:618`
-- `C33` (`money-bar`): `src/ui-stage.ts:178`, `stage.css:639`
-- `C34` (`energy-bar`): `src/ui-stage.ts:182`, `stage.css:655`
+- `C31` (`money-value`): `src/ui-stage.ts:312`, `stage.css:1072`
+- `C32` (`energy-value`): `src/ui-stage.ts:323`, `stage.css:1077`
+- `C33` (`money-bar`): `src/ui-stage.ts:310`, `stage.css:1082`
+- `C34` (`energy-bar`): `src/ui-stage.ts:314`, `stage.css:1098`

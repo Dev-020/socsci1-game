@@ -18,7 +18,7 @@
 8. **Status:** `matches` (`C23`, `C24`)
 
 **Copies today:**
-- `C23` (`result-move`): `src/ui-stage.ts`, `stage.css:1092`
-- `C24` (`result-event`): `src/ui-stage.ts`, `stage.css:1103`
+- `C23` (`result-move`): `src/ui-stage.ts:296`, `stage.css:1478`
+- `C24` (`result-event`): `src/ui-stage.ts:297`, `stage.css:1489`
 
 The ending screen reuses `.result-line` for its stats (`.ending-stats .result-line`), with its own size and line height, so the changes above don't reach it.

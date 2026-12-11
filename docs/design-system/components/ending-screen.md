@@ -19,6 +19,6 @@
 8. **Status:** `matches` (`C37`, `C38`, `C39`)
 
 **Copies today:**
-- `C37` (`ending-screen`): `src/ui-stage.ts:219`, `stage.css:234`
-- `C38` (`ending-scrim`): `src/ui-stage.ts:227`, `stage.css:883`
-- `C39` (`ending-box`): `src/ui-stage.ts:220`, `stage.css:892`
+- `C37` (`ending-screen`): `src/ui-stage.ts:379`, `stage.css:394`
+- `C38` (`ending-scrim`): `src/ui-stage.ts:392`, `stage.css:1599`
+- `C39` (`ending-box`): `src/ui-stage.ts:380`, `stage.css:1608`

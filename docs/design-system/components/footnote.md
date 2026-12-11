@@ -17,5 +17,5 @@
 8. **Status:** `matches` (`C7`, `C58`)
 
 **Copies today:**
-- `C7` (`footnote`): `src/ui-stage.ts:120`, `stage.css:286`
-- `C58` (`Browser <a> (stage footnote)`): `src/ui-stage.ts:463`, `stage.css:294`
+- `C7` (`footnote`): `src/ui-stage.ts:235`, `stage.css:502`
+- `C58` (`Browser <a> (stage footnote)`): `src/ui-stage.ts:1010`, `stage.css:512`

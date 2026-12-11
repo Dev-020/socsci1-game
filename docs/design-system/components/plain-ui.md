@@ -20,11 +20,11 @@
 8. **Status:** `matches` (`C41`, `C42`, `C43`, `C44`, `C45`, `C46`, `C47`, `C57`)
 
 **Copies today:**
-- `C41` (`plain-select-screen`): `src/ui-plain.ts:38`, `style.css:31`
-- `C42` (`plain-play-screen`): `src/ui-plain.ts:69`, `style.css:31`
-- `C43` (`plain-outcome-screen`): `src/ui-plain.ts:84`, `style.css:31`
-- `C44` (`plain-bar`): `src/ui-plain.ts:13`, `style.css:56`
-- `C45` (`plain-report`): `src/ui-plain.ts:21`, `style.css:77`
-- `C46` (`Browser <button> (plain offer)`): `src/ui-plain.ts:58`, `style.css:88`
-- `C47` (`Browser HTML elements (plain UI)`): `src/ui-plain.ts:41`, `style.css:37`
-- `C57` (`restart`): `src/ui-plain.ts:113`, `style.css:111`
+- `C41` (`plain-select-screen`): `src/ui-plain.ts:81`, `style.css:28`
+- `C42` (`plain-play-screen`): `src/ui-plain.ts:113`, `style.css:28`
+- `C43` (`plain-outcome-screen`): `src/ui-plain.ts:129`, `style.css:28`
+- `C44` (`plain-bar`): `src/ui-plain.ts:43`, `style.css:62`
+- `C45` (`plain-report`): `src/ui-plain.ts:51`, `style.css:74`
+- `C46` (`Browser <button> (plain offer)`): `src/ui-plain.ts:107`, `style.css:85`
+- `C47` (`Browser HTML elements (plain UI)`): `src/ui-plain.ts:81`, `style.css:34`
+- `C57` (`restart`): `src/ui-plain.ts:160`, `style.css:108`

@@ -22,5 +22,5 @@
 8. **Status:** `matches` (`C25`)
 
 **Copies today:**
-- `C25` (`speech`): `src/ui-stage.ts`, `stage.css:752`
-- Shared shell and tag (`.chatter`, `.chatter-source`): `stage.css:686`, `stage.css:720`
+- `C25` (`speech`): `src/ui-stage.ts`, `stage.css:969`
+- Shared shell and tag (`.chatter`, `.chatter-source`): `stage.css:903`, `stage.css:937`

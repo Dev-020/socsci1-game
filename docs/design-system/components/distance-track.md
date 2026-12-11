@@ -17,7 +17,7 @@
 8. **Status:** `matches` (`C16`, `C17`, `C18`, `C19`)
 
 **Copies today:**
-- `C16` (`distance-label`): `src/ui-stage.ts:152`, `stage.css:368`
-- `C17` (`distance-track`): `src/ui-stage.ts:156`, `stage.css:377`
-- `C18` (`flag-end`): `src/ui-stage.ts:157`, `stage.css:412`
-- `C19` (`flag-now`): `src/ui-stage.ts:153`, `stage.css:416`
+- `C16` (`distance-label`): `src/ui-stage.ts:282`, `stage.css:740`
+- `C17` (`distance-track`): `src/ui-stage.ts:286`, `stage.css:749`
+- `C18` (`flag-end`): `src/ui-stage.ts:287`, `stage.css:784`
+- `C19` (`flag-now`): `src/ui-stage.ts:283`, `stage.css:788`

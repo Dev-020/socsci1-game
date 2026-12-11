@@ -49,4 +49,4 @@
    - **Contrast:**
      - The bubble text passes even over the darkest ground behind the see-through bubble (`contrast.md`): ink `11.62:1`, muted `4.76:1`, accent `7.11:1`, button labels `9.42:1`, all against `4.5:1`.
      - The ring's light orange alone is below `3:1` on the sky and the panel, so its thin dark inner edge carries the contrast: `9.05:1` against the orange, `14.19:1` against the sky and `4.91:1` against the panel, all against `3:1`.
-8. **Status:** built in #016 (`C65`, planned until the next audit).
+8. **Status:** `matches` (`C80`), `drifts` (`C65`; see [`COMPONENTS.md`](../../COMPONENTS.md))

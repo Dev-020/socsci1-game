@@ -20,6 +20,6 @@
 8. **Status:** `matches` (`C8`, `C9`, `C10`)
 
 **Copies today:**
-- `C8` (`title-screen`): `src/ui-stage.ts:123`, `stage.css:228`
-- `C9` (`game-title`): `src/ui-stage.ts:127`, `stage.css:245`
-- `C10` (`tagline`): `src/ui-stage.ts:128`, `stage.css:257`
+- `C8` (`title-screen`): `src/ui-stage.ts:238`, `stage.css:385`
+- `C9` (`game-title`): `src/ui-stage.ts:248`, `stage.css:406`
+- `C10` (`tagline`): `src/ui-stage.ts:249`, `stage.css:418`

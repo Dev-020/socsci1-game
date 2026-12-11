@@ -19,7 +19,7 @@
 8. **Status:** `matches` (`C11`, `C35`, `C36`, `C40`)
 
 **Copies today:**
-- `C11` (`menu-btn`): `src/ui-stage.ts:124`, `stage.css:267`
-- `C35` (`continue-btn`): `src/ui-stage.ts:193`, `stage.css:704`
-- `C36` (`return-btn`): `src/ui-stage.ts:195`, `stage.css:708`
-- `C40` (`ending-btn`): `src/ui-stage.ts:224`, `stage.css:931`
+- `C11` (`menu-btn`): `src/ui-stage.ts:239`, `stage.css:428`
+- `C35` (`continue-btn`): `src/ui-stage.ts:332`, `stage.css:1234`
+- `C36` (`return-btn`): `src/ui-stage.ts:334`, `stage.css:1238`
+- `C40` (`ending-btn`): `src/ui-stage.ts:384`, `stage.css:1667`

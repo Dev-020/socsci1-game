@@ -21,6 +21,6 @@
 8. **Status:** `matches` (`C12`, `C13`, `C14`)
 
 **Copies today:**
-- `C12` (`select-screen`): `src/ui-stage.ts:133`, `stage.css:229`
-- `C13` (`select-heading`): `src/ui-stage.ts:134`, `stage.css:302`
-- `C14` (`character-card`): `src/ui-stage.ts:136`, `stage.css:311`
+- `C12` (`select-screen`): `src/ui-stage.ts:256`, `stage.css:386`
+- `C13` (`select-heading`): `src/ui-stage.ts:257`, `stage.css:528`
+- `C14` (`character-card`): `src/ui-stage.ts:259`, `stage.css:537`

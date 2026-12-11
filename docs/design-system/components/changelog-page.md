@@ -16,12 +16,12 @@
 8. **Status:** `matches` (`C48`, `C49`, `C50`, `C51`, `C52`, `C53`, `C54`, `C55`, `C56`)
 
 **Copies today:**
-- `C48` (`changelog-page`): `src/changelog.ts:241`, `changelog.css:18`
-- `C49` (`back-link`): `changelog.html:14`, `changelog.css:31`
-- `C50` (`version-card`): `src/changelog.ts:181`, `changelog.css:73`
-- `C51` (`unreleased-card`): `src/changelog.ts:213`, `changelog.css:128`
-- `C52` (`category-block`): `src/changelog.ts:164`, `changelog.css:190`
-- `C53` (`code-inline`): `src/changelog.ts:44`, `changelog.css:249`
-- `C54` (`item-link`): `src/changelog.ts:49`, `changelog.css:259`
-- `C55` (`error-card`): `src/changelog.ts:262`, `changelog.css:277`
-- `C56` (`compare-link`): `src/changelog.ts:198`, `changelog.css:113`
+- `C48` (`changelog-page`): `src/changelog.ts:278`, `changelog.css:18`
+- `C49` (`back-link`): `changelog.html:14`, `changelog.css:34`
+- `C50` (`version-card`): `src/changelog.ts:184`, `changelog.css:76`
+- `C51` (`unreleased-card`): `src/changelog.ts:216`, `changelog.css:131`
+- `C52` (`category-block`): `src/changelog.ts:169`, `changelog.css:193`
+- `C53` (`code-inline`): `src/changelog.ts:46`, `changelog.css:252`
+- `C54` (`item-link`): `src/changelog.ts:51`, `changelog.css:262`
+- `C55` (`error-card`): `src/changelog.ts:264`, `changelog.css:280`
+- `C56` (`compare-link`): `src/changelog.ts:200`, `changelog.css:116`

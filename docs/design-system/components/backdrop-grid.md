@@ -18,7 +18,7 @@
    - **Randomness:** every number comes from the game's `seededRoll` (`src/game.ts`), which keeps no state, so the grid can never change a run. The seed is the page's `?seed=` when it has one (a seed link repeats the grid too), otherwise a random one per page load. The grid's purpose numbers start at 1000, clear of the game's.
    - **Rebuilds** (new sizes, new focus boxes, new pattern) on a window resize, when the canvas changes size without one (a page's scrollbar appearing), and once the fonts have loaded.
 7. **Accessibility:** Decorative and hidden from screen readers; takes no clicks, taps or focus. **Rule:** anything with text or borders drawn straight on the backdrop must sit inside a focus box, so it's always on squares no darker than `opacity.backdrop-grid.max`. `contrast.md` checks every backdrop pair again on that darkest square (`color.surface.backdrop-grid` at `opacity.backdrop-grid.max` over `color.surface.backdrop`); all pass. The footnote keeps its line's height when empty (`min-height: 1lh`) so its box is right on every screen. The tutorial bubble may sit over the orange outside the frame: its 86%-white fill keeps its faintest text at `5.51:1` and its border at `3.12:1` even over a fully opaque square.
-8. **Status:** `planned` (new in #024; gets its `C` id at the next UI audit).
+8. **Status:** `matches` (`C69`)
 
 **Tokens:**
 
