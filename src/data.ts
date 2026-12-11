@@ -7,6 +7,7 @@ export interface Character {
   energy: number;
   discount: boolean; // Student / PWD fares
   pwdPenalty: boolean; // Extra energy drain for mobility barriers
+  attends: "school" | "work"; // Where the character goes each day
 }
 
 export interface TransitOption {
@@ -41,7 +42,7 @@ export interface ConditionOption {
 export interface ConditionCategory {
   key: string;
   name: string;
-  studentName?: string; // the category's name when playing the Student
+  studentName?: string; // the category's name for characters who attend school
   options: ConditionOption[];
 }
 
@@ -91,7 +92,8 @@ export const CHARACTERS: Character[] = [
     maxEnergy: 100,
     energy: 100,
     discount: true,
-    pwdPenalty: false
+    pwdPenalty: false,
+    attends: "school"
   },
   {
     name: "Worker",
@@ -99,7 +101,8 @@ export const CHARACTERS: Character[] = [
     maxEnergy: 50,
     energy: 50,
     discount: false,
-    pwdPenalty: false
+    pwdPenalty: false,
+    attends: "work"
   },
   {
     name: "PWD",
@@ -107,7 +110,8 @@ export const CHARACTERS: Character[] = [
     maxEnergy: 50,
     energy: 50,
     discount: true,
-    pwdPenalty: true
+    pwdPenalty: true,
+    attends: "school"
   }
 ];
 

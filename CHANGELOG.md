@@ -7,6 +7,8 @@ All notable changes to the game. The format follows
 ## [Unreleased]
 ### Changed
 - The game is now called Biyahe. The title screen, the plain version and the page titles all show the new name.
+### Fixed
+- Playing the PWD student, today's conditions now say "school" instead of "workplace" and "work", like the Student's. The Game Information page names both students.
 
 ## [0.21.0] - 2026-12-09
 ### Changed

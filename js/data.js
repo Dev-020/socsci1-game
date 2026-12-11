@@ -14,7 +14,8 @@ export const CHARACTERS = [
         maxEnergy: 100,
         energy: 100,
         discount: true,
-        pwdPenalty: false
+        pwdPenalty: false,
+        attends: "school"
     },
     {
         name: "Worker",
@@ -22,7 +23,8 @@ export const CHARACTERS = [
         maxEnergy: 50,
         energy: 50,
         discount: false,
-        pwdPenalty: false
+        pwdPenalty: false,
+        attends: "work"
     },
     {
         name: "PWD",
@@ -30,7 +32,8 @@ export const CHARACTERS = [
         maxEnergy: 50,
         energy: 50,
         discount: true,
-        pwdPenalty: true
+        pwdPenalty: true,
+        attends: "school"
     }
 ];
 export const TRANSIT = {

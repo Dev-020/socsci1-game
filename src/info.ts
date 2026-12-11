@@ -135,7 +135,10 @@ function effectKind(option: ConditionOption): EffectKind {
 }
 
 function conditionCard(category: ConditionCategory): HTMLElement {
-  const title = category.studentName ? `${category.name} (${category.studentName} for the Student)` : category.name;
+  const students = CHARACTERS.filter((c) => c.attends === "school").map(characterTitle);
+  const title = category.studentName && students.length > 0
+    ? `${category.name} (${category.studentName} for the ${students.join(" and ")})`
+    : category.name;
   const box = card(title);
   const list = el("ul", "option-list");
   for (const option of category.options) {
