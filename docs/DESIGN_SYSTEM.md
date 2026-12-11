@@ -58,6 +58,7 @@
 | `color.fill.*` | meter-track, hover-light, badge |
 | `color.shadow.*` | frame-glow |
 | `color.theme.*` | worker-panel (`#c39b6a`), worker-panel-hover (`#cfaf88`), worker-edge (`#6b6247`), pwd-panel (`#fb6070`), pwd-panel-hover (`#fc808d`), pwd-edge (`#c2095a`) (§5) |
+| `color.tutorial.*` | dim, ring, ring-edge, glow, bubble (§7.21) |
 | `color.stat.*` | money, money-edge, money-edge-deep (`#7b4700`), energy, energy-edge, energy-edge-deep (`#415e2f`), km-on-scene (`#b9c6ff`), uses-on-scene (`#dcbcff`) |
 | `color.track.*` | bar (`#e24e58`), pole (`#a57a45`) |
 | `color.surface.card-band` | `#ffdcaf` (backdrop mixed 50% with white): default title band on Game Information cards |
@@ -76,15 +77,16 @@
 | `radius.page.*` | 4, 8, 12 |
 | `border.width.stage.*` | 3, 4, 5, 7, 8, 9, 10, 12 |
 | `border.width.page.*` | 1, 2, 3, band (`12px`, a hub card's character band) |
+| `size.stage.*` | scrollbar (stage scroll area, §7.19) |
 | `size.page.*` | portrait-hub (`96px`), portrait-profile (`160px`): character portraits on the Game Information page (#020); tap-target (`24px`): the smallest tap area a stage control gets on a phone, through a transparent `::after` (WCAG 2.2 SC 2.5.8, #033) |
 | `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel |
 | `shadow.page.*` | card |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
-| `motion.*` | scene-fps (`3`, a number: scene frames or pan steps a second), duration.{fast,normal,slow,none,drive,epilogue-char}, delay.swipe-settle, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest}, backdrop-grid.{flicker,tick} (§7.24) |
-| `opacity.*` | disabled, visible, backdrop-grid.{max,max-edge,min-edge} (§7.24) |
+| `motion.*` | scene-fps (`3`, a number: scene frames or pan steps a second), duration.{fast,normal,slow,none,drive,epilogue-char,reel-spin-up,reel-spin,reel-stop,tutorial-pulse}, delay.{swipe-settle,reel-hold,reel-stagger}, rate-reel, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest}, backdrop-grid.{flicker,tick} (§7.24) |
+| `opacity.*` | disabled, visible, tutorial-faded, backdrop-grid.{max,max-edge,min-edge} (§7.24) |
 | `size.backdrop-grid.*`, `space.backdrop-grid.*` | square, vignette; gap: unitless wireframe units read by `src/backdrop.ts` (§7.24) |
 | Scene (#025, §7.2) | `size.stage.scene-wall`, `size.stage.scene-rim`, `opacity.scene-rim.{outer,inner}`, `shadow.on-scene.drop`, `size.on-scene.halo`, `opacity.on-scene-halo.{inner,outer}`, `size.scene-plate.step`, `pad.scene-plate.{x,y}`, `pad.stats-plate.x`, `fill.scene-plate` |
-| `layout.*` | scene-art.h (`768`), scene-open.h (`440`), screen.{x,y,w,h}, panel-col.x, panel-row-top.y, stat-bar.{x,w}, stat-money.y, stat-energy.y, btn.h, turn-content.x |
+| `layout.*` | scene-art.h (`768`), scene-open.h (`440`), screen.{x,y,w,h}, panel-col.x, panel-row-top.y, stat-bar.{x,w}, stat-money.y, stat-energy.y, stat-life.y, btn.h, turn-content.x |
 <!-- /generated:token-names -->
 
 ## 4. Tokens: other
@@ -94,9 +96,9 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
 ## 5. Themes
 
 **Rule:** Themes override semantic tokens only and carry their own WCAG AA contrast checks.
-- **Stage default:** `base.css` + `DEFAULT_THEME` (`src/theme.ts:16-21`), holding `id`, `name`, `energyBarStyle`, and `moneyDisplayStyle` (colour overrides live in the `stage.css:4-28` `[data-character]` blocks).
+- **Stage default:** `base.css` + `DEFAULT_THEME` (`src/theme.ts:16-23`), holding `id`, `name`, `energyBarStyle`, and `moneyDisplayStyle` (colour overrides live in the `stage.css:11-32` `[data-character]` blocks).
 - **Plain UI:** Light (`style.css:1-3`) and `@media (prefers-color-scheme: dark)` (`style.css:5-13`) using `color.plain.*` tokens.
-- **Student, Worker, PWD (#007, from the team's Canva mockups):** each theme overrides three tokens on `.stage[data-character]` and `body[data-character]` (`stage.css:4-28`): `color.surface.panel`, `color.surface.panel-hover` and `color.accent.primary`. Everything drawn with them follows (panel, ride pills, frames, life icons, tooltip, speech bubble, reaction strip, result box, placeholder labels, scrollbar thumb). The console frame, sky, knobs, track and meters stay shared. Meter styles and badges stay at `DEFAULT_THEME` (`src/theme.ts:24-40`).
+- **Student, Worker, PWD (#007, from the team's Canva mockups):** each theme overrides three tokens on `.stage[data-character]` and `body[data-character]` (`stage.css:11-32`): `color.surface.panel`, `color.surface.panel-hover` and `color.accent.primary`. Everything drawn with them follows (panel, ride pills, frames, life icons, tooltip, speech bubble, reaction strip, result box, placeholder labels, scrollbar thumb). The console frame, sky, knobs, track and meters stay shared. Meter styles and badges stay at `DEFAULT_THEME` (`src/theme.ts:25-41`).
 
   | Theme | Fill | Hover | Edge |
   |---|---|---|---|
@@ -113,19 +115,19 @@ Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, 
 
 | What moves | Tokens | Where |
 |---|---|---|
-| Hover & focus lift / scale | `motion.duration.fast`, `motion.lift.{card,option}`, `motion.scale.hover` | `stage.css:278,325,458` |
-| Layer fade & modal pop | `motion.duration.normal`, `motion.scale.{pop-start,rest}`, `opacity.visible` | `stage.css:959-990` |
-| Flag, money, energy bars | `motion.duration.slow` | `stage.css:416,652,674` |
-| Vehicle drive & fallback | `motion.duration.drive`, `motion.timeout.move` | `stage.css:980`, `src/ui-stage.ts:18` |
-| Portrait swipe settle | `motion.delay.swipe-settle` | `src/ui-stage.ts:19` |
+| Hover & focus lift / scale | `motion.duration.fast`, `motion.lift.{card,option}`, `motion.scale.hover` | `stage.css:441,551,830` |
+| Layer fade & modal pop | `motion.duration.normal`, `motion.scale.{pop-start,rest}`, `opacity.visible` | `stage.css:1892-1916` |
+| Flag, money, energy bars | `motion.duration.slow` | `stage.css:790,1095,1117` |
+| Vehicle drive & fallback | `motion.duration.drive`, `motion.timeout.move` | `stage.css:1903-1905`, `src/ui-stage.ts:22` |
+| Portrait swipe settle | `motion.delay.swipe-settle` | `src/ui-stage.ts:23` |
 | Backdrop grid flicker | `motion.backdrop-grid.{tick,flicker}` | `src/backdrop.ts` (§7.24); still under reduced motion |
 | Scene clips and pans | `motion.scene-fps` | `stage.css` `scene-step` (§7.2); still under reduced motion |
 
-**Reduced motion:** `@media (prefers-reduced-motion: reduce)` sets `transition-duration: 0s !important` and `animation-duration: 0s !important` (`stage.css:733-738`).
+**Reduced motion:** `@media (prefers-reduced-motion: reduce)` sets `transition-duration: var(--motion-duration-none) !important` and `animation-duration: var(--motion-duration-none) !important` (`stage.css:1379-1384`).
 
 ## 7. Components
 
-All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Button states: `hover` and `focus` (`:focus-visible` shares the button's hover effect with `outline: none` at `stage.css:81-83`; portrait `.option:not(:disabled):focus-visible` keeps its lift), `disabled` (`not-allowed`, `stage.css:77-79`).
+82 built components (`C1`–`C82`, 0 planned; see [`COMPONENTS.md`](COMPONENTS.md) for current match/drift status). Button states: `hover` and `focus` (`:focus-visible` shares the button's hover effect with `outline: none` at `stage.css:86-88`; portrait `.option:not(:disabled):focus-visible` keeps its lift), `disabled` (`not-allowed`, `stage.css:82-84`).
 
 | § | Spec | `C` IDs |
 |---|---|---|
@@ -145,14 +147,14 @@ All 58 components (`C1`–`C58`) match their specs (`2026-11-22-a161d07`). Butto
 | 7.14 | [Footnote](design-system/components/footnote.md) | C7, C58 |
 | 7.15 | [Plain UI](design-system/components/plain-ui.md) | C41–C47, C57 |
 | 7.16 | [Changelog page](design-system/components/changelog-page.md) | C48–C56 |
-| 7.17 | [Conditions screen](design-system/components/conditions-screen.md) | C62 (planned) |
-| 7.18 | [Life row & tooltip](design-system/components/life-row.md) | C63 (planned) |
-| 7.19 | [Stage scroll area](design-system/components/stage-scroll.md) | C64 (planned) |
-| 7.20 | [Game Information page](design-system/components/info-page.md) | C59 (planned), C11 copy `info-btn` |
-| 7.21 | [Tutorial guide](design-system/components/tutorial-guide.md) | C65 (planned), C11 copy `tutorial-btn` |
-| 7.22 | [Reaction strip](design-system/components/reaction-strip.md) | C61 (planned) |
-| 7.23 | [Epilogue screen](design-system/components/epilogue-screen.md) | C66–C68 (planned) |
-| 7.24 | [Backdrop grid](design-system/components/backdrop-grid.md) | planned (#024) |
+| 7.17 | [Conditions screen](design-system/components/conditions-screen.md) | C62, C76, C79 (built) |
+| 7.18 | [Life row & tooltip](design-system/components/life-row.md) | C63, C78 (built) |
+| 7.19 | [Stage scroll area](design-system/components/stage-scroll.md) | C64 (built) |
+| 7.20 | [Game Information page](design-system/components/info-page.md) | C59, C70–C73 (built), C75 `info-btn` |
+| 7.21 | [Tutorial guide](design-system/components/tutorial-guide.md) | C65, C80 (built), C74 `tutorial-btn` |
+| 7.22 | [Reaction strip](design-system/components/reaction-strip.md) | C61 (built) |
+| 7.23 | [Epilogue screen](design-system/components/epilogue-screen.md) | C66–C68, C77 (built) |
+| 7.24 | [Backdrop grid](design-system/components/backdrop-grid.md) | C69 (built, #024) |
 
 ## 8. Patterns
 
