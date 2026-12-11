@@ -74,13 +74,15 @@
 | `space.stage.*` | 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 34, 40, 54, 62, 160, pill-gap |
 | `space.page.*` | 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 48, plain-max, changelog-max |
 | `radius.stage.*` | 8, 10, 16, 24, 30, 34, 38, 44, 48, 62, 65 |
-| `radius.page.*` | 4, 8, 12 |
+| `radius.page.*` | 4, 8, 12, pill (`999px`) |
 | `border.width.stage.*` | 3, 4, 5, 7, 8, 9, 10, 12 |
-| `border.width.page.*` | 1, 2, 3, band (`12px`, a hub card's character band) |
+| `border.width.page.*` | 1, 2, 3, 4, band (`12px`, a hub card's character band) |
 | `size.stage.*` | scrollbar (stage scroll area, §7.19) |
 | `size.page.*` | portrait-hub (`96px`), portrait-profile (`160px`): character portraits on the Game Information page (#020); tap-target (`24px`): the smallest tap area a stage control gets on a phone, through a transparent `::after` (WCAG 2.2 SC 2.5.8, #033) |
 | `shadow.stage.*` | text-sm, text-outline-ink, text-outline-ink-thin, text-outline-money-edge, text-outline-energy-edge, text-md, text-lg, text-xl, frame-bevel, frame-glow, knob-bevel |
 | `shadow.page.*` | card |
+| `shadow.tutorial.*` | ring (`0 0 6px 2px` glow + inset `2px` ring edge), ring-pulse (`0 0 18px 8px` glow + inset `2px` ring edge, the pulse keyframe) (§7.21) |
+| `z.tutorial.*` | backdrop (`1000`), ring (`1001`), top (`1002`) (§7.21) |
 | `breakpoint.*` | page.mobile (`480px`), stage.portrait (`700px`) |
 | `motion.*` | scene-fps (`3`, a number: scene frames or pan steps a second), duration.{fast,normal,slow,none,drive,epilogue-char,reel-spin-up,reel-spin,reel-stop,tutorial-pulse}, delay.{swipe-settle,reel-hold,reel-stagger}, rate-reel, timeout.move, lift.{card,option}, scale.{hover,pop-start,rest}, backdrop-grid.{flicker,tick} (§7.24) |
 | `opacity.*` | disabled, visible, tutorial-faded, backdrop-grid.{max,max-edge,min-edge} (§7.24) |
@@ -91,7 +93,9 @@
 
 ## 4. Tokens: other
 
-Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, and shared `layout.*` tokens appear in §3. One-off stage coordinates live in [`layout-map.md`](design-system/layout-map.md) without tokens; stacking uses DOM order (no `z-index` tokens). The exceptions: the backdrop grid's canvas (`z-index: 0`) with the content pages' columns above it (`z-index: 1`), §7.24; and on the scene (§7.2), the edge rim (`z-index: 1` inside the picture), the plates (`z-index: -1` inside their text's box, which sets `isolation: isolate` so they stay above the scene) and the ride pill above its stats plate (`z-index: 1`).
+Radius, border, shadow, breakpoint (`700px` portrait; `480px` mobile), opacity, and shared `layout.*` tokens appear in §3. One-off stage coordinates live in [`layout-map.md`](design-system/layout-map.md) without tokens; stacking uses DOM order (except the tutorial guide's `z.tutorial.*` tokens). The other exceptions: the backdrop grid's canvas (`z-index: 0`) with the content pages' columns above it (`z-index: 1`), §7.24; and on the scene (§7.2), the edge rim (`z-index: 1` inside the picture), the plates (`z-index: -1` inside their text's box, which sets `isolation: isolate` so they stay above the scene) and the ride pill above its stats plate (`z-index: 1`).
+
+The tutorial guide (§7.21) sits outside `.stage` in three fixed layers above the rest of the page: `z.tutorial.backdrop` (`1000`) for the dimming scrim (`.tut-dim`) on explanation steps; `z.tutorial.ring` (`1001`) for the pulsing highlight ring (`.tut-ring`), above the scrim so the target stands out; and `z.tutorial.top` (`1002`) for the guide bubble (`.tut-bubble`) and its collapsed tab (`.tut-tab`), so text and controls are never covered by the ring or its glow.
 
 ## 5. Themes
 
